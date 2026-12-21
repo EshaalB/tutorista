@@ -1,6 +1,6 @@
 /* Tutorista design system: tokens, type, shared primitives.
    Signature motif is the "flowing page" from the logo: layered cobalt and gold
-   page curves and a gold highlight. See docs/REDESIGN.md. */
+   page curves and a gold highlight. */
 
 /* Bricolage Grotesque for headings (optical size follows the font size), Hanken Grotesk for text */
 @font-face {
@@ -69,7 +69,8 @@
 
   --shadow-1: 0 1px 2px rgb(35 54 83 / 6%), 0 10px 28px -14px rgb(35 54 83 / 28%);
   --shadow-2: 0 2px 4px rgb(35 54 83 / 6%), 0 24px 48px -20px rgb(35 54 83 / 35%);
-  --ease: cubic-bezier(.2, .7, .2, 1);
+  /* one easing curve for the whole site; hover 150ms, menus and panels 200 to 300ms */
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 /* Urdu: Nastaliq needs room and must never be letter-spaced */
@@ -161,9 +162,9 @@ h1 em, h2 em { font-style: normal; color: var(--cobalt); }
   min-height: 48px; padding: 12px 22px; border-radius: var(--r-btn);
   font-weight: 600; font-size: var(--step-0); line-height: 1.2; white-space: nowrap;
   border: 0; box-shadow: inset 0 0 0 1.5px var(--ring, transparent);
-  transition: background-color .2s ease, color .2s ease, box-shadow .2s ease, transform .1s ease;
+  transition: background-color .15s var(--ease), color .15s var(--ease), box-shadow .15s var(--ease), transform .1s var(--ease);
 }
-.btn svg { width: 1.15em; height: 1.15em; flex: none; transition: transform .2s ease; }
+.btn svg { width: 1.15em; height: 1.15em; flex: none; transition: transform .15s var(--ease); }
 .btn:hover svg { transform: translateX(3px); }
 :dir(rtl) .btn svg { transform: scaleX(-1); }
 :dir(rtl) .btn:hover svg { transform: scaleX(-1) translateX(3px); }
@@ -203,8 +204,6 @@ h1 em, h2 em { font-style: normal; color: var(--cobalt); }
 .frame--card { border-radius: var(--r-card); }
 .frame--box { border-radius: var(--r-box); }
 .frame--circle { border-radius: 50%; }
-.zoom > img, .zoom > video { transition: transform .8s var(--ease); }
-.zoom:hover > img, .zoom:hover > video { transform: scale(1.04); }
 
 .list-check { display: grid; gap: 12px; }
 .list-check li { display: flex; gap: 12px; align-items: flex-start; }
@@ -215,9 +214,10 @@ h1 em, h2 em { font-style: normal; color: var(--cobalt); }
   position: absolute; inset-inline-end: 12px; bottom: 12px; z-index: 2;
   width: 40px; height: 40px; display: grid; place-items: center; border-radius: var(--r-btn);
   background: rgb(254 249 232 / 90%); color: var(--cobalt);
-  opacity: .85; transition: opacity .2s var(--ease), transform .2s var(--ease);
+  opacity: .85; transition: opacity .15s var(--ease);
 }
-.video__toggle:hover, .video__toggle:focus-visible { opacity: 1; transform: scale(1.06); }
+.video__toggle:hover, .video__toggle:focus-visible { opacity: 1; }
+.video__toggle:active { transform: scale(.97); }
 .video__toggle svg { width: 18px; height: 18px; }
 
 /* legal pages */

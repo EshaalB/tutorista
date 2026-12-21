@@ -1,10 +1,8 @@
-import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { RiArrowRightLine } from 'react-icons/ri'
 import { PhotoTile } from '../components/Motifs'
 import { requestLink } from '../content/site'
 import { useLang } from '../i18n'
-import { usePageMotion } from '../motion/usePageMotion'
 import { usePageMeta } from '../hooks/usePageMeta'
 import './About.css'
 
@@ -16,14 +14,12 @@ const team = [
 ]
 
 export default function About() {
-  const { t, lang } = useLang()
+  const { t } = useLang()
   const a = t.about
-  const scope = useRef(null)
   usePageMeta(t.meta.about)
-  usePageMotion(scope, lang)
 
   return (
-    <div ref={scope}>
+    <div>
       <section className="about-hero">
         <div className="container">
           <p className="kicker">{a.hero.kicker}</p>
@@ -39,7 +35,7 @@ export default function About() {
 
       <section className="section section--cream story">
         <div className="container story__grid">
-          <PhotoTile src="/img/pk-classroom.webp" frame="page" alt={a.story.alt} size={800} small={480} sizes="(max-width: 960px) 90vw, 480px" className="story__media" data-mask />
+          <PhotoTile src="/img/pk-classroom.webp" frame="page" alt={a.story.alt} size={800} small={480} sizes="(max-width: 960px) 90vw, 480px" className="story__media" />
           <div>
             <p className="kicker">{a.story.kicker}</p>
             <h2 className="t-title">{a.story.title}</h2>
@@ -71,8 +67,8 @@ export default function About() {
           </div>
           <ul className="team__grid">
             {team.map(m => (
-              <li key={m.id} className="team__card" data-reveal>
-                <PhotoTile src={`/founders/${m.id}.webp`} frame="card" alt={m.name} size={520} sizes="(max-width: 960px) 45vw, 270px" className="zoom" />
+              <li key={m.id} className="team__card">
+                <PhotoTile src={`/founders/${m.id}.webp`} frame="card" alt={m.name} size={520} sizes="(max-width: 960px) 45vw, 270px" />
                 <h3 dir="ltr">{m.name}</h3>
                 <p className="team__role">{a.team.members[m.id].role}</p>
                 <p className="team__focus">{a.team.members[m.id].focus}</p>

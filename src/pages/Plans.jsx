@@ -1,24 +1,20 @@
-import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { RiArrowRightLine, RiCheckLine } from 'react-icons/ri'
 import { PhotoTile } from '../components/Motifs'
 import { requestLink } from '../content/site'
 import { useLang } from '../i18n'
 import { useAuthModal } from '../auth'
-import { usePageMotion } from '../motion/usePageMotion'
 import { usePageMeta } from '../hooks/usePageMeta'
 import './Plans.css'
 
 export default function Plans() {
-  const { t, lang } = useLang()
+  const { t } = useLang()
   const p = t.plans
   const auth = useAuthModal()
-  const scope = useRef(null)
   usePageMeta(t.meta.plans)
-  usePageMotion(scope, lang)
 
   return (
-    <div ref={scope}>
+    <div>
       <section className="plans-hero">
         <div className="container plans-hero__grid">
           <div>
@@ -34,25 +30,51 @@ export default function Plans() {
 
       <section className="section plans">
         <div className="container">
-          <ul className="plans__grid">
-            {p.items.map(plan => (
-              <li key={plan.id} className={`plan plan--${plan.id}`} data-reveal>
-                {plan.badge && <span className="plan__badge">{plan.badge}</span>}
-                <h2 className="plan__name">{plan.name}</h2>
-                <p className="plan__desc">{plan.desc}</p>
-                <p className="plan__price">
-                  <span className="plan__unit">{plan.unit}</span>
-                  <strong>{plan.price}</strong>
-                </p>
-                <ul className="list-check">
-                  {plan.points.map(pt => <li key={pt}><RiCheckLine aria-hidden="true" />{pt}</li>)}
-                </ul>
-                <button type="button" onClick={() => auth.open('signup', { plan: plan.id })} className={`btn ${plan.id === 'monthly' ? 'btn--gold' : 'btn--primary'} btn--block`}>
-                  {plan.cta} <RiArrowRightLine aria-hidden="true" />
-                </button>
-              </li>
-            ))}
-          </ul>
+          <div className="compare" role="region" aria-label={p.compare.caption} tabIndex={0}>
+            <table className="compare__table">
+              <caption className="sr-only">{p.compare.caption}</caption>
+              <thead>
+                <tr>
+                  <th scope="col" className="compare__corner"><span className="sr-only">{p.compare.feature}</span></th>
+                  {p.items.map(plan => (
+                    <th key={plan.id} scope="col" className={`compare__plan ${plan.id === 'monthly' ? 'is-featured' : ''}`}>
+                      <span className="compare__name">{plan.name}</span>
+                      {plan.badge && <span className="compare__badge">{plan.badge}</span>}
+                      <span className="compare__desc">{plan.desc}</span>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {p.compare.rows.map(row => (
+                  <tr key={row.label}>
+                    <th scope="row">{row.label}</th>
+                    {row.values.map((v, i) => (
+                      <td key={p.items[i].id} className={p.items[i].id === 'monthly' ? 'is-featured' : ''}>
+                        {v === true ? <><RiCheckLine className="compare__yes" aria-hidden="true" /><span className="sr-only">{p.compare.yes}</span></>
+                          : v === false ? <><span className="compare__no" aria-hidden="true">–</span><span className="sr-only">{p.compare.no}</span></>
+                          : v}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row"><span className="sr-only">{p.compare.feature}</span></th>
+                  {p.items.map(plan => (
+                    <td key={plan.id} className={plan.id === 'monthly' ? 'is-featured' : ''}>
+                      <p className="compare__price"><strong>{plan.price}</strong> <span>{plan.unit}</span></p>
+                      <button type="button" onClick={() => auth.open('signup', { plan: plan.id })} className={`btn ${plan.id === 'monthly' ? 'btn--primary' : 'btn--ghost'} btn--block`}>
+                        {plan.cta}
+                      </button>
+                    </td>
+                  ))}
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+          <p className="t-small plans__note">{p.note}</p>
         </div>
       </section>
 

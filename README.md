@@ -8,7 +8,7 @@ Marketing website for Tutorista, an online one-to-one tutoring service in Pakist
 | --- | --- |
 | Framework | React 19, React Router 7 |
 | Build | Vite 7 |
-| Motion | GSAP 3 (scroll and text animation), Lenis (smooth scroll) |
+| Motion | CSS transitions, Lenis (smooth scroll) |
 | Icons | react-icons (Remix Icon set) |
 | Hosting | Vercel, with a single-page rewrite in `vercel.json` |
 
@@ -45,7 +45,7 @@ src/
   auth/         Sign-in and sign-up dialog with form validation
   i18n/         All page copy: en.js and ur.js (missing Urdu keys fall back to English)
   a11y/         Reading preferences: text size, contrast, simpler font, underlined links, reduced motion
-  motion/       Smooth scrolling and GSAP scroll animations, driven by data-* attributes
+  motion/       Smooth scrolling
   content/      Business details in one place: contact info, social links, subjects, exam boards
   index.css     Design tokens (colour, type, spacing, radius) and shared primitives
 public/

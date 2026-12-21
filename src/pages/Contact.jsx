@@ -1,9 +1,8 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { RiArrowRightLine, RiMailSendLine, RiWhatsappLine, RiMailLine, RiFileEditLine } from 'react-icons/ri'
 import { site, catalog, subjectInfo } from '../content/site'
 import { useLang, dictionaries } from '../i18n'
-import { usePageMotion } from '../motion/usePageMotion'
 import { usePageMeta } from '../hooks/usePageMeta'
 import './Contact.css'
 
@@ -33,9 +32,8 @@ export default function ContactRoute() {
 }
 
 function Contact({ params }) {
-  const { t, lang } = useLang()
+  const { t } = useLang()
   const c = t.contact
-  const scope = useRef(null)
   const [role, setRole] = useState(roleIds.includes(params.get('role')) ? params.get('role') : 'parent')
   const [sent, setSent] = useState(null)
   const isLearner = role === 'parent' || role === 'student'
@@ -43,7 +41,6 @@ function Contact({ params }) {
   const levelParam = params.get('level')
 
   usePageMeta({ title: role === 'tutor' ? t.meta.contact.tutorTitle : t.meta.contact.title, desc: t.meta.contact.desc })
-  usePageMotion(scope, lang)
 
   const handleSubmit = (e) => {
     e.preventDefault()
@@ -62,7 +59,7 @@ function Contact({ params }) {
   )
 
   return (
-    <section className="request" ref={scope}>
+    <section className="request">
       <div className="container">
         <header className="request__head">
           <p className="kicker">{c.kicker[kind]}</p>

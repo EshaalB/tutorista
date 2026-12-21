@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { RiArrowRightLine, RiPauseFill, RiPlayFill, RiPlayCircleLine, RiDoubleQuotesL } from 'react-icons/ri'
+import { RiArrowRightLine, RiPauseFill, RiPlayFill, RiPlayCircleLine } from 'react-icons/ri'
 import { useLang } from '../i18n'
 import { useMotionAllowed } from '../a11y'
 import TactileHighlight from '../components/ui/tactile-highlight'
 import LogoMarquee from '../components/LogoMarquee'
 import DragScroller from '../components/DragScroller'
-import { usePageMotion } from '../motion/usePageMotion'
+import Tabs from '../components/Tabs'
+import { PhotoTile } from '../components/Motifs'
 import { usePageMeta } from '../hooks/usePageMeta'
 import './Home.css'
 
@@ -36,7 +37,6 @@ function HeroVideo({ label }) {
       <video
         ref={ref}
         className="vhero__video"
-        data-parallax="0.25"
         muted
         loop
         playsInline
@@ -68,26 +68,25 @@ function SectionIntro({ id, label, title, light = false }) {
   )
 }
 
+// Each step is a card that sticks under the header; the next one slides up over it,
+// leaving the earlier ones' tops showing like a stack of index cards. CSS only.
 function Journey({ data }) {
   return (
     <section className="journey-map" aria-labelledby="journey-title">
       <div className="container">
         <SectionIntro id="journey-title" label={data.label} title={data.title} light />
-        <div className="journey-map__track" data-journey>
-          <span className="journey-map__rail" aria-hidden="true" />
-          <ol className="journey-map__list">
-            {data.steps.map((s, i) => (
-              <li key={s.pill} className={`jstep jstep--${i % 2 ? 'up' : 'down'}`}>
-                <span className="jstep__pill">{s.pill}</span>
-                <span className="jstep__line" aria-hidden="true" />
-                <div className={`jstep__card jstep__card--${s.tone}`}>
-                  <p className="jstep__head">{s.head}</p>
-                  <p className="jstep__body">{s.body}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
+        <ol className="stack">
+          {data.steps.map((s, i) => (
+            <li key={s.pill} className={`stack__card stack__card--${s.tone}`} style={{ '--i': i }}>
+              <p className="stack__pill">{s.pill}</p>
+              <div className="stack__text">
+                <h3 className="stack__head">{s.head}</h3>
+                <p className="stack__body">{s.body}</p>
+              </div>
+              <span className="stack__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   )
@@ -133,29 +132,32 @@ function Why({ data }) {
   )
 }
 
-// Questions families raise before starting, each answered plainly. Real, consented
-// testimonials can replace these later using the same cards.
+// Questions families raise before starting, one tab each, answered plainly. Real,
+// consented testimonials can take the same shape later: a tab per family, quote and photo.
+const questionPhotos = ['/img/pk-notes.webp', '/img/pk-reading.webp', '/img/pk-classroom.webp', '/img/pk-uniform.webp', '/img/pk-class-wide.webp']
+
 function Testimonials({ data }) {
   return (
     <section className="section testimonials" aria-labelledby="tm-title">
       <div className="container">
         <SectionIntro id="tm-title" label={data.label} title={data.title} />
-      </div>
-      <div className="testimonials__rail">
-        <DragScroller label={data.label} dragLabel={data.drag} className="testimonials__track">
-          {data.items.map((item, i) => (
-            <figure key={item.quote} className={`tcard tcard--${i % 5}`}>
-              <RiDoubleQuotesL className="tcard__mark" aria-hidden="true" />
-              <blockquote>“{item.quote}”</blockquote>
-              <figcaption>
-                <span className="tcard__tag">{item.tag}</span>
-                <p>{item.answer}</p>
-              </figcaption>
-            </figure>
-          ))}
-        </DragScroller>
-      </div>
-      <div className="container">
+        <Tabs
+          label={data.title}
+          className="questions"
+          tabs={data.items.map(item => ({ id: item.tag, label: item.tag }))}
+          renderPanel={(i) => {
+            const item = data.items[i]
+            return (
+              <figure className="questions__panel">
+                <PhotoTile src={questionPhotos[i % questionPhotos.length]} frame="card" alt="" size={800} small={480} sizes="(max-width: 860px) 92vw, 440px" className="questions__media" />
+                <div className="questions__text">
+                  <blockquote className="questions__quote">“{item.quote}”</blockquote>
+                  <figcaption className="questions__answer">{item.answer}</figcaption>
+                </div>
+              </figure>
+            )
+          }}
+        />
         <Link to="/services#faq" className="link-arrow testimonials__more">{data.more} <RiArrowRightLine aria-hidden="true" /></Link>
       </div>
     </section>
@@ -163,14 +165,12 @@ function Testimonials({ data }) {
 }
 
 export default function Home() {
-  const { t, lang } = useLang()
+  const { t } = useLang()
   const h = t.home
-  const scope = useRef(null)
   usePageMeta(t.meta.home)
-  usePageMotion(scope, lang)
 
   return (
-    <div ref={scope}>
+    <div>
       <section className="vhero">
         <HeroVideo label={h.hero.videoAlt} />
         <div className="vhero__shade" aria-hidden="true" />
@@ -204,7 +204,7 @@ export default function Home() {
       <section className="section who">
         <div className="container who__grid">
           <p className="intro__label">{h.about.label}</p>
-          <p className="who__text" data-reveal>
+          <p className="who__text">
             {h.about.before} <TactileHighlight direction="left" delay={0.2}>{h.about.em}</TactileHighlight> {h.about.after}
           </p>
         </div>

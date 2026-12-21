@@ -1,12 +1,12 @@
 import { useState, useId } from 'react'
 import './Accordion.css'
 
-export default function Accordion({ items, numbered = false }) {
+export default function Accordion({ items, numbered = false, marker = false }) {
   const [openIndex, setOpenIndex] = useState(0)
   const baseId = useId()
 
   return (
-    <div className="accordion">
+    <div className={`accordion ${marker ? 'accordion--marker' : ''}`}>
       {items.map((item, index) => {
         const isOpen = openIndex === index
         const id = `${baseId}-${index}`

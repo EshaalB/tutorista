@@ -25,3 +25,12 @@
 .accordion__q { flex: 1; }
 .accordion__icon { background: var(--cobalt); }
 .accordion__icon::before, .accordion__icon::after { background: var(--on-primary); }
+
+/* a small gold square beside each question, filled once it is open */
+.accordion--marker .accordion__q { display: flex; align-items: baseline; gap: 14px; }
+.accordion--marker .accordion__q::before {
+  content: ''; flex: none; width: 10px; height: 10px; border-radius: 2px; transform: translateY(-1px);
+  box-shadow: inset 0 0 0 1.5px var(--gold-600); transition: background-color .15s var(--ease);
+}
+.accordion--marker .is-open .accordion__q::before { background: var(--gold); box-shadow: none; }
+.accordion--marker .accordion__panel p { padding-inline-start: 24px; }

@@ -62,7 +62,7 @@
 .form__seg input:checked + span { background: var(--cobalt); border-color: var(--cobalt); color: var(--on-primary); }
 .form__seg input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
 
-.request__sent { display: grid; gap: 14px; justify-items: start; animation: sent-in .5s var(--ease); }
+.request__sent { display: grid; gap: 14px; justify-items: start; animation: sent-in .3s var(--ease); }
 @keyframes sent-in { from { opacity: 0; transform: translateY(10px); } }
 .request__sent-icon { width: 48px; height: 48px; color: var(--emerald); }
 .request__summary {

@@ -1,25 +1,24 @@
-import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { RiArrowRightLine, RiCheckLine } from 'react-icons/ri'
 import Accordion from '../components/Accordion'
+import Tabs from '../components/Tabs'
 import { PhotoTile, LoopVideo } from '../components/Motifs'
 import { catalog, requestLink, subjectName } from '../content/site'
 import { useLang } from '../i18n'
-import { usePageMotion } from '../motion/usePageMotion'
 import { usePageMeta } from '../hooks/usePageMeta'
 import './Services.css'
+
+const stepPhotos = ['/img/pk-notes.webp', '/img/pk-class-wide.webp', '/img/pk-lab.webp', '/img/pk-uniform.webp']
 
 const sections = { process: 'process', checks: 'vetting', subjects: 'subjects', pricing: 'pricing', faq: 'faq' }
 
 export default function Services() {
   const { t, lang } = useLang()
   const s = t.how
-  const scope = useRef(null)
   usePageMeta(t.meta.how)
-  usePageMotion(scope, lang)
 
   return (
-    <div ref={scope}>
+    <div>
       <section className="how-hero">
         <div className="container how-hero__grid">
           <div>
@@ -42,23 +41,20 @@ export default function Services() {
             <p className="t-lead">{s.process.lead}</p>
             <Link to="/contact" className="btn btn--primary">{s.process.cta} <RiArrowRightLine aria-hidden="true" /></Link>
           </div>
-          <div className="journey__track">
-            <svg className="journey__line" viewBox="0 0 4 100" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M2 0V100" stroke="#e6dbba" strokeWidth="2" vectorEffect="non-scaling-stroke" />
-              <path data-path d="M2 0V100" stroke="#254d91" strokeWidth="2" vectorEffect="non-scaling-stroke" />
-            </svg>
-            <ol className="journey__list">
-              {s.process.steps.map((j, i) => (
-                <li key={j.title} className="journey__step">
-                  <span className="journey__num" aria-hidden="true">{i + 1}</span>
-                  <div>
-                    <h3 className="t-sub">{j.title}</h3>
-                    <p>{j.desc}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
+          <Tabs
+            vertical
+            label={s.process.title}
+            className="steps"
+            tabs={s.process.steps.map((j, i) => ({ id: j.title, label: <><span className="steps__n" aria-hidden="true">{i + 1}</span>{j.title}</> }))}
+            renderPanel={(i) => (
+              <div className="steps__panel">
+                <p className="steps__count">{s.process.stepOf.replace('{n}', i + 1).replace('{total}', s.process.steps.length)}</p>
+                <h3 className="t-sub">{s.process.steps[i].title}</h3>
+                <p className="steps__desc">{s.process.steps[i].desc}</p>
+                <PhotoTile src={stepPhotos[i]} frame="card" alt="" size={800} small={480} sizes="(max-width: 860px) 92vw, 640px" className="steps__media" />
+              </div>
+            )}
+          />
         </div>
       </section>
 
@@ -72,7 +68,7 @@ export default function Services() {
               <p>{s.formats.online.desc}</p>
             </article>
             <article className="format format--offset">
-              <PhotoTile src="/img/pk-reading.webp" frame="card" alt={s.formats.homeAlt} size={800} small={480} sizes="(max-width: 640px) 92vw, 520px" className="format__media" data-mask />
+              <PhotoTile src="/img/pk-reading.webp" frame="card" alt={s.formats.homeAlt} size={800} small={480} sizes="(max-width: 640px) 92vw, 520px" className="format__media" />
               <h3 className="t-sub">{s.formats.home.title}</h3>
               <p>{s.formats.home.desc}</p>
             </article>
@@ -158,8 +154,9 @@ export default function Services() {
               <span className="aside-ur" lang={lang === 'ur' ? 'ur' : 'ur-Latn'}>{s.faq.lead}</span>{' '}
               <Link to="/contact" className="faq__link">{s.faq.link}</Link>
             </p>
+            <PhotoTile src="/img/pk-reading.webp" frame="card" alt="" size={800} small={480} sizes="(max-width: 960px) 0px, 360px" className="faq__media" />
           </div>
-          <Accordion items={s.faq.items} />
+          <Accordion items={s.faq.items} marker />
         </div>
       </section>
     </div>

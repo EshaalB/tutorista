@@ -1,19 +1,15 @@
-import { useRef } from 'react'
 import { site } from '../content/site'
 import { useLang } from '../i18n'
-import { usePageMotion } from '../motion/usePageMotion'
 import { usePageMeta } from '../hooks/usePageMeta'
 
 // Privacy policy and terms share one layout; `doc` picks the copy.
 export default function Legal({ doc }) {
-  const { t, lang } = useLang()
+  const { t } = useLang()
   const page = t[doc]
-  const scope = useRef(null)
   usePageMeta(t.meta[doc])
-  usePageMotion(scope, `${doc}-${lang}`)
 
   return (
-    <section className="section" ref={scope}>
+    <section className="section">
       <div className="container legal">
         <h1 className="t-title">{page.title}</h1>
         <p className="t-small legal__updated">{page.updated}</p>

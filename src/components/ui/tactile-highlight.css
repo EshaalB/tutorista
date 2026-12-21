@@ -7,7 +7,7 @@
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
   background-image: linear-gradient(var(--gold), var(--gold));
   background-repeat: no-repeat; background-position: left center; background-size: 0% 100%;
-  transition: background-size .8s cubic-bezier(.3, 1.15, .5, 1) var(--tactile-delay, .1s);
+  transition: background-size .45s var(--ease) var(--tactile-delay, .1s);
 }
 .tactile--right { background-position: right center; }
 .tactile--top { background-position: center top; background-size: 100% 0%; }

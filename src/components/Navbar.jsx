@@ -175,11 +175,14 @@ export default function Navbar() {
 
       {open && (
         <div className="nav__mobile" id="mobile-menu">
-          <nav aria-label={t.nav.main} onClick={(e) => e.target.closest('a') && setOpen(false)}>
-            <button type="button" className="nav__mobile-search" onClick={openSearch}>
-              <RiSearchLine aria-hidden="true" /> {t.nav.search}
-            </button>
-            <LangSwitch className="nav__mobile-lang" />
+          <nav className="nav__mobile-main" aria-label={t.nav.main} onClick={(e) => e.target.closest('a') && setOpen(false)}>
+            <ul className="nav__mobile-links">
+              <li style={{ '--i': 0 }}><Link to="/contact">{t.nav.find}</Link></li>
+              <li style={{ '--i': 1 }}><NavLink to="/services">{t.nav.how}</NavLink></li>
+              <li style={{ '--i': 2 }}><NavLink to="/plans">{t.nav.plans}</NavLink></li>
+              <li style={{ '--i': 3 }}><NavLink to="/about">{t.nav.about}</NavLink></li>
+              <li style={{ '--i': 4 }}><Link to={requestLink({ role: 'tutor' })}>{t.nav.teach}</Link></li>
+            </ul>
             <p className="nav__mobile-label">{t.nav.subjects}</p>
             {catalog.map(c => (
               <details key={c.id} className="nav__mobile-group">
@@ -191,17 +194,20 @@ export default function Navbar() {
                 </ul>
               </details>
             ))}
-            <ul className="nav__mobile-links">
-              <li><NavLink to="/about">{t.nav.about}</NavLink></li>
-              <li><NavLink to="/services">{t.nav.how}</NavLink></li>
-              <li><NavLink to="/plans">{t.nav.plans}</NavLink></li>
-              <li><Link to={requestLink({ role: 'tutor' })}>{t.nav.teach}</Link></li>
-            </ul>
+            <div className="nav__mobile-tools">
+              <button type="button" className="nav__mobile-search" onClick={openSearch}>
+                <RiSearchLine aria-hidden="true" /> {t.nav.search}
+              </button>
+              <LangSwitch className="nav__mobile-lang" />
+            </div>
             <div className="nav__mobile-cta">
               <button type="button" className="btn btn--ghost" onClick={() => { setOpen(false); auth.open('login') }}>{t.nav.login}</button>
               <button type="button" className="btn btn--primary" onClick={() => { setOpen(false); auth.open('signup') }}>{t.nav.signup}</button>
             </div>
           </nav>
+          <figure className="nav__mobile-photo" aria-hidden="true">
+            <img src="/img/pk-class-wide-s.webp" alt="" width="480" height="320" />
+          </figure>
         </div>
       )}
 

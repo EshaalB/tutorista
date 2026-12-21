@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import './Preloader.css'
 
-// First visit in a session only: the mark, the wordmark filling in, then the curtain lifts.
-// About 1.3s in total; skipped entirely under reduced motion or Lite mode.
+// First visit in a session only. The name sits on a cobalt curtain, then the curtain
+// splits and opens onto the page behind it. About 1.2s; skipped under reduced motion or Lite mode.
 const KEY = 'tutorista-intro-seen'
 
 function shouldShow() {
@@ -15,21 +15,22 @@ function shouldShow() {
 }
 
 export default function Preloader() {
-  const [stage, setStage] = useState(() => (shouldShow() ? 'fill' : 'done'))
+  const [stage, setStage] = useState(() => (shouldShow() ? 'hold' : 'done'))
 
   useEffect(() => {
-    if (stage !== 'fill') return
+    if (stage !== 'hold') return
     try { sessionStorage.setItem(KEY, '1') } catch { /* storage blocked */ }
-    const lift = setTimeout(() => setStage('lift'), 950)
-    const done = setTimeout(() => setStage('done'), 1500)
-    return () => { clearTimeout(lift); clearTimeout(done) }
+    const open = setTimeout(() => setStage('open'), 700)
+    const done = setTimeout(() => setStage('done'), 1250)
+    return () => { clearTimeout(open); clearTimeout(done) }
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   if (stage === 'done') return null
   return (
     <div className={`preloader preloader--${stage}`} aria-hidden="true">
-      <img src="/brand/mark.webp" alt="" width="53" height="80" />
-      <span className="preloader__word" data-word="Tutorista">Tutorista</span>
+      <span className="preloader__half preloader__half--top" />
+      <span className="preloader__half preloader__half--bottom" />
+      <span className="preloader__word">Tutorista</span>
     </div>
   )
 }

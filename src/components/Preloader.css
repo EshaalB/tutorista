@@ -1,19 +1,20 @@
-.preloader {
-  position: fixed; inset: 0; z-index: 200; display: grid; place-content: center; justify-items: center; gap: 14px;
-  background: var(--ivory); transition: transform .55s cubic-bezier(.7, 0, .2, 1);
+/* two cobalt halves meet at the middle with the name on the seam, then part like a curtain */
+.preloader { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; pointer-events: none; }
+.preloader__half {
+  position: absolute; inset-inline: 0; height: 50.5%; background: var(--cobalt-900);
+  transition: transform .5s var(--ease);
 }
-.preloader img { width: 53px; height: 80px; animation: pre-mark .5s var(--ease) both; }
-@keyframes pre-mark { from { opacity: 0; transform: translateY(8px) scale(.94); } }
+.preloader__half--top { top: 0; }
+.preloader__half--bottom { bottom: 0; }
 
-/* the wordmark is drawn in outline, then a cobalt fill sweeps across it */
 .preloader__word {
-  position: relative; font-family: var(--font-display); font-weight: 600; font-size: clamp(2rem, 7vw, 3rem);
-  color: transparent; -webkit-text-stroke: 1px var(--line); line-height: 1;
+  position: relative; font-family: 'Bricolage', var(--font-display); font-weight: 500; letter-spacing: -0.01em;
+  font-size: clamp(2.5rem, 9vw, 6rem); line-height: 1; color: var(--on-primary);
+  animation: pre-word .4s var(--ease) both;
+  transition: opacity .25s var(--ease), transform .5s var(--ease);
 }
-.preloader__word::after {
-  content: attr(data-word); position: absolute; inset: 0; color: var(--cobalt); -webkit-text-stroke: 0;
-  clip-path: inset(0 100% 0 0); animation: pre-fill .7s .15s cubic-bezier(.6, 0, .2, 1) forwards;
-}
-@keyframes pre-fill { to { clip-path: inset(0 0 0 0); } }
+@keyframes pre-word { from { opacity: 0; transform: translateY(12px); } }
 
-.preloader--lift { transform: translateY(-100%); }
+.preloader--open .preloader__half--top { transform: translateY(-100%); }
+.preloader--open .preloader__half--bottom { transform: translateY(100%); }
+.preloader--open .preloader__word { opacity: 0; transform: scale(.98); }

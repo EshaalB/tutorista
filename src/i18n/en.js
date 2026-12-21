@@ -164,6 +164,19 @@ export default {
       { id: 'monthly', name: 'Monthly', price: 'Rs 10,000', unit: 'per month, from', badge: 'Steady progress', desc: 'Eight lessons a month with the same tutor.', points: ['8 lessons, twice a week', 'A progress note every month', 'Pause or stop any month'], cta: 'Choose monthly' },
       { id: 'sprint', name: 'Exam sprint', price: 'Rs 18,000', unit: 'for 4 weeks, from', desc: 'Daily practice before MDCAT, ECAT or board exams.', points: ['16 focused lessons in 4 weeks', 'Past papers marked by your tutor', 'A mock test in the final week'], cta: 'Plan a sprint' },
     ],
+    compare: {
+      caption: 'The three plans side by side',
+      feature: 'Plan',
+      yes: 'Included', no: 'Not included',
+      rows: [
+        { label: 'Lessons', values: ['One at a time', '8 a month, twice a week', '16 in 4 weeks'] },
+        { label: 'Same tutor every lesson', values: [false, true, true] },
+        { label: 'Progress note', values: [false, 'Every month', false] },
+        { label: 'Past papers marked by your tutor', values: [false, false, true] },
+        { label: 'Mock test in the final week', values: [false, false, true] },
+        { label: 'Stop when you like', values: ['After any lesson', 'Any month', 'After the 4 weeks'] },
+      ],
+    },
     included: { title: 'Every plan includes', points: ['A tutor who passed all five checks', 'The rate shown before you book', 'No sign-up fee and no contract', 'A different tutor if it isn’t working'] },
     tutors: { title: 'Teaching instead?', body: 'Tutors set their own rates and keep 85% of every fee.', cta: 'Apply to teach' },
     image: 'Students at their desks in a Pakistani school',
@@ -200,6 +213,7 @@ export default {
       title: 'The process',
       lead: 'Most of it happens over email. You never pay before you have chosen a tutor.',
       cta: 'Start a request',
+      stepOf: 'Step {n} of {total}',
       steps: [
         { title: 'Send a request', desc: 'Subject, level, board, goals and when you are free. Parents can request for a child, students for themselves.' },
         { title: 'Get a shortlist', desc: 'We reply with tested tutors who teach that syllabus and have time for you, each with their rate.' },

@@ -49,8 +49,8 @@ function NotFound() {
   )
 }
 
-// Pages remount when the language or Lite mode changes: GSAP SplitText rewrites
-// heading DOM, so React must render fresh nodes rather than patch the split ones.
+// Pages remount when the language or Lite mode changes, so every page starts
+// from a clean state in the new language or motion setting.
 function Pages() {
   const { lang } = useLang()
   const { prefs } = usePreferences()
