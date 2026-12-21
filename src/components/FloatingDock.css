@@ -23,3 +23,14 @@
 .dock__top svg { width: 22px; height: 22px; transition: transform .2s var(--ease); }
 .dock__top:hover { background: var(--sky); color: var(--ink); }
 .dock__top:hover svg { transform: translateY(-3px); }
+
+.dock__request { display: none; }
+@media (max-width: 760px) {
+  .dock { inset-inline-start: 76px; }
+  .dock__top { display: none; }
+  .dock__request {
+    display: flex; align-items: center; justify-content: center; gap: 8px; flex: 1; min-height: 52px;
+    border-radius: 999px; background: var(--ink); color: #fff; font-weight: 500; box-shadow: var(--shadow-2);
+  }
+  :dir(rtl) .dock__request svg { transform: scaleX(-1); }
+}

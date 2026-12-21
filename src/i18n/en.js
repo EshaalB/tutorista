@@ -30,7 +30,7 @@ export default {
     other: 'Other',
   },
 
-  dock: { find: 'Find a tutor', top: 'Back to top' },
+  dock: { find: 'Find a tutor', top: 'Back to top', request: 'Request a tutor, free' },
   video: { pause: 'Pause video', play: 'Play video' },
 
   a11y: {
@@ -67,8 +67,8 @@ export default {
       ],
       kicker: 'For O & A Levels, Matric, FSc and entry tests',
       heroAlt: 'A student in a white hijab reading at her desk',
-      titleA: 'Connecting students with',
-      titleB: 'the right tutors',
+      titleA: 'Tutors who passed five checks,',
+      titleB: 'at a fee you see first',
       lead: 'Verified one-to-one tutors for O and A Levels, Matric, FSc and entry tests. See each tutor’s qualifications and rate before you book.',
       cta: 'Find your tutor',
       secondary: 'How it works',

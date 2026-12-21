@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react'
-import { RiArrowUpLine } from 'react-icons/ri'
+import { Link } from 'react-router-dom'
+import { RiArrowUpLine, RiArrowRightLine } from 'react-icons/ri'
+import { requestLink } from '../content/site'
 import { useLang } from '../i18n'
 import './FloatingDock.css'
 
-// Back-to-top button that appears once the hero is out of view.
+// Back-to-top button that appears once the hero is out of view; on phones, a request
+// button sits along the bottom instead.
 export default function FloatingDock() {
   const { t } = useLang()
   const [shown, setShown] = useState(false)
@@ -24,6 +27,7 @@ export default function FloatingDock() {
 
   return (
     <div className={`dock ${shown ? 'is-shown' : ''}`} inert={!shown}>
+      <Link to={requestLink()} className="dock__request">{t.dock.request} <RiArrowRightLine aria-hidden="true" /></Link>
       <button type="button" className="dock__top" onClick={toTop} aria-label={t.dock.top} title={t.dock.top}>
         <RiArrowUpLine aria-hidden="true" />
       </button>

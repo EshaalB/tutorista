@@ -6,11 +6,24 @@ import {
 } from 'react-icons/ri'
 import { useLang } from '../i18n'
 import { useMotionAllowed } from '../a11y'
-import { PhotoTile } from '../components/Motifs'
 import { examLogos, requestLink } from '../content/site'
-import TeamShowcase from '../components/TeamShowcase'
 import { usePageMeta } from '../hooks/usePageMeta'
 import './Home.css'
+
+// Sections and cards marked data-reveal fade and rise once as they scroll into view.
+// With motion off (Lite mode or the OS setting) everything is simply shown.
+function useReveal() {
+  const motionOk = useMotionAllowed()
+  useEffect(() => {
+    const els = [...document.querySelectorAll('[data-reveal]')]
+    if (!motionOk) { els.forEach(el => el.classList.add('is-in')); return }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target) } })
+    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' })
+    els.forEach(el => io.observe(el))
+    return () => io.disconnect()
+  }, [motionOk])
+}
 
 // One calm photo, the promise on the quiet side of it, one action, and four small
 // figures along the bottom edge. The details come further down the page.
@@ -72,7 +85,7 @@ function Join({ data }) {
   return (
     <section className="section join" aria-labelledby="join-title">
       <div className="container">
-        <div className="join__card">
+        <div className="join__card" data-reveal>
           <div className="join__media" aria-hidden="true">
             <img key={role} src={role === 'student' ? '/img/pk-uniform.webp' : '/video/hero.webp'} alt="" loading="lazy" />
           </div>
@@ -130,28 +143,16 @@ function CountUp({ value }) {
   return <span ref={ref} aria-label={value}><span aria-hidden="true">{match[1]}{n}{match[3]}</span></span>
 }
 
-function Statement({ about }) {
-  return (
-    <section className="section statement" aria-label={about.label}>
-      <div className="container">
-        <p className="statement__text">
-          {about.before} <em>{about.em}</em> {about.after}
-        </p>
-      </div>
-    </section>
-  )
-}
-
 // How it works as three cards, each with a small picture of that step (after Preply).
 function Works({ data }) {
   const scores = [54, 61, 66, 73, 81]
   return (
     <section className="section works" aria-labelledby="works-title">
       <div className="container">
-        <h2 id="works-title" className="works__title">{data.title}</h2>
+        <h2 id="works-title" className="works__title" data-reveal>{data.title}</h2>
         <ol className="works__grid">
           {data.steps.map((step, i) => (
-            <li key={step.title} className={`works__card works__card--${i + 1}`}>
+            <li key={step.title} className={`works__card works__card--${i + 1}`} data-reveal style={{ '--i': i }}>
               <span className="works__num" aria-hidden="true">{i + 1}</span>
               <h3>{step.title}</h3>
               <p>{step.body}</p>
@@ -203,35 +204,13 @@ function Works({ data }) {
   )
 }
 
-// Real reasons people come, on real photos (Hale's "each with their own motivation").
-function Who({ data }) {
-  return (
-    <section className="section who" aria-labelledby="who-title">
-      <div className="container">
-        <h2 id="who-title" className="t-title who__title">{data.title}</h2>
-        <ul className="who__grid">
-          {data.items.map(item => (
-            <li key={item.title} className="who__item">
-              <div className="who__photo">
-                <PhotoTile src={item.img} frame="card" alt={item.alt} size={800} small={480} sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 280px" />
-                <span className="who__tag">{item.title}</span>
-              </div>
-              <p>{item.body}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  )
-}
-
 // One clean list of questions that open in place (after Maqsad).
 function Questions({ data, items }) {
   return (
     <section className="section faqs" aria-labelledby="q-title">
       <div className="container faqs__inner">
-        <h2 id="q-title" className="faqs__title">{data.titleA} <em>{data.titleEm}</em></h2>
-        <div className="faqs__list">
+        <h2 id="q-title" className="faqs__title" data-reveal>{data.titleA} <em>{data.titleEm}</em></h2>
+        <div className="faqs__list" data-reveal>
           {items.slice(0, 6).map(item => (
             <details key={item.q} className="faqs__item">
               <summary>{item.q}<RiArrowDownSLine aria-hidden="true" /></summary>
@@ -245,41 +224,19 @@ function Questions({ data, items }) {
   )
 }
 
-// Three photos with one sentence running across them.
-function Closing({ words }) {
-  const photos = [['/img/pk-classroom.webp', '50% 35%'], ['/img/pk-reading.webp', '40% 50%'], ['/img/pk-uniform.webp', '50% 25%']]
-  return (
-    <section className="closing" aria-label={words.join(' ')}>
-      <div className="closing__grid" aria-hidden="true">
-        {photos.map(([src, pos], i) => (
-          <figure key={src} className="closing__item">
-            <img src={src} alt="" loading="lazy" style={{ objectPosition: pos }} />
-            <figcaption>{words[i]}</figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  )
-}
-
 export default function Home() {
   const { t } = useLang()
   const h = t.home
   usePageMeta(t.meta.home)
+  useReveal()
 
   return (
     <div>
-      <Hero h={h.hero} stats={h.about.stats} />
+      <Hero h={h.hero} stats={h.about.stats.slice(0, 3)} />
       <Institutes label={h.marquee} />
-      <Statement about={h.about} />
-      <Join data={h.join} />
       <Works data={h.works} />
-      <Who data={h.why} />
-      <TeamShowcase>
-        <Link to="/about" className="link-arrow tshow__more">{t.about.team.more} <RiArrowRightLine aria-hidden="true" /></Link>
-      </TeamShowcase>
+      <Join data={h.join} />
       <Questions data={h.faq} items={t.how.faq.items} />
-      <Closing words={h.closing} />
     </div>
   )
 }
