@@ -24,7 +24,10 @@ export default function Footer() {
     <footer className="footer">
       <div className="container">
         <div className="footer__top">
-          <p className="footer__tagline">{f.tagline}</p>
+          <div className="footer__brand">
+            <img src="/brand/logo.webp" alt="Tutorista" width="271" height="182" loading="lazy" />
+            <p className="footer__tagline">{f.tagline}</p>
+          </div>
           <button type="button" className="btn btn--primary" onClick={() => auth.open('signup')}>{f.cta} <RiArrowRightLine aria-hidden="true" /></button>
         </div>
 

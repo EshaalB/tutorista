@@ -180,8 +180,8 @@ export default function Navbar() {
     <header ref={header} className={`nav ${overlay ? 'nav--overlay' : ''}`}>
       <div className="container nav__inner">
         <Link to="/" className="nav__brand" aria-label="Tutorista" onClick={() => setOpen(false)}>
-          <img src="/brand/mark.webp" alt="" width="27" height="40" />
-          <span>Tutorista</span>
+          <img className="nav__logo nav__logo--dark" src="/brand/logo.webp" alt="" width="271" height="182" />
+          <img className="nav__logo nav__logo--light" src="/brand/logo-light.webp" alt="" width="271" height="182" />
         </Link>
 
         <nav className="nav__desktop" aria-label={t.nav.main}>

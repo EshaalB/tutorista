@@ -24,3 +24,7 @@
   .footer__grid { grid-template-columns: minmax(0, 1fr); }
 }
 .footer a { overflow-wrap: anywhere; }
+
+.footer__brand { display: flex; align-items: center; gap: 20px; }
+.footer__brand img { height: 64px; width: auto; flex: none; }
+@media (max-width: 560px) { .footer__brand { flex-direction: column; align-items: flex-start; gap: 12px; } }
