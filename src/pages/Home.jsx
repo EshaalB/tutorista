@@ -1,8 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { RiArrowRightLine, RiPauseFill, RiPlayFill, RiPlayCircleLine } from 'react-icons/ri'
+import { RiArrowRightLine } from 'react-icons/ri'
 import { useLang } from '../i18n'
-import { useMotionAllowed } from '../a11y'
 import TactileHighlight from '../components/ui/tactile-highlight'
 import LogoMarquee from '../components/LogoMarquee'
 import DragScroller from '../components/DragScroller'
@@ -11,50 +10,54 @@ import { PhotoTile } from '../components/Motifs'
 import { usePageMeta } from '../hooks/usePageMeta'
 import './Home.css'
 
-// Full-bleed classroom footage behind the hero. Poster only under Lite mode,
-// reduced motion or Save-Data; always pausable.
-function HeroVideo({ label }) {
-  const { t } = useLang()
-  const allowed = useMotionAllowed()
-  const ref = useRef(null)
-  const [playing, setPlaying] = useState(false)
-  const play = allowed && !navigator.connection?.saveData
+// Real classroom photos scattered around the headline like prints on a desk.
+// x and y place each print's centre as a share of the stage; r tilts it.
+const prints = [
+  { src: '/img/pk-classroom', x: 11, y: 20, w: 200, r: -6 },
+  { src: '/img/pk-notes', x: 21, y: 58, w: 150, r: 5 },
+  { src: '/img/pk-reading', x: 8, y: 84, w: 170, r: -3 },
+  { src: '/img/pk-lab', x: 88, y: 16, w: 180, r: 5 },
+  { src: '/img/pk-uniform', x: 80, y: 52, w: 140, r: -5 },
+  { src: '/img/pk-class-wide', x: 91, y: 82, w: 210, r: 3 },
+]
 
-  useEffect(() => {
-    const video = ref.current
-    if (!play) { video.pause(); return }
-    video.play().catch(() => {})
-  }, [play])
-
-  const toggle = () => {
-    const video = ref.current
-    if (video.paused) video.play().catch(() => {})
-    else video.pause()
-  }
-
+function Hero({ h }) {
   return (
-    <>
-      <video
-        ref={ref}
-        className="vhero__video"
-        muted
-        loop
-        playsInline
-        preload={play ? 'auto' : 'none'}
-        poster="/video/hero.webp"
-        aria-label={label}
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-      >
-        <source src="/video/hero-mobile.mp4" type="video/mp4" media="(max-width: 640px)" />
-        <source src="/video/hero.mp4" type="video/mp4" />
-      </video>
-      <div className="vhero__media">
-        <button type="button" className="vhero__toggle" onClick={toggle} aria-label={playing ? t.video.pause : t.video.play}>
-          {playing ? <RiPauseFill aria-hidden="true" /> : <RiPlayFill aria-hidden="true" />}
-        </button>
+    <section className="chero" aria-labelledby="hero-title">
+      <div className="chero__prints" aria-hidden="true">
+        {prints.map((p, i) => (
+          <img
+            key={p.src}
+            className="chero__print"
+            src={`${p.src}-s.webp`}
+            alt=""
+            width="480"
+            height="360"
+            fetchPriority={i < 2 ? 'high' : undefined}
+            style={{ '--x': `${p.x}%`, '--y': `${p.y}%`, '--w': `${p.w}px`, '--r': `${p.r}deg`, '--i': i }}
+          />
+        ))}
       </div>
-    </>
+      <div className="container chero__inner">
+        <p className="chero__kicker">{h.kicker}</p>
+        <h1 id="hero-title" className="chero__title">
+          <span>{h.titleA}</span> <span className="chero__accent">{h.titleB}</span>
+        </h1>
+        <p className="chero__lead">{h.lead}</p>
+        <div className="chero__actions">
+          <Link to="/contact" className="btn btn--primary">{h.cta} <RiArrowRightLine aria-hidden="true" /></Link>
+          <Link to="/services" className="btn btn--ghost">{h.secondary}</Link>
+        </div>
+        <dl className="chero__facts">
+          {h.stats.map(s => (
+            <div key={s.label}>
+              <dt>{s.num}</dt>
+              <dd>{s.label}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
   )
 }
 
@@ -171,33 +174,7 @@ export default function Home() {
 
   return (
     <div>
-      <section className="vhero">
-        <HeroVideo label={h.hero.videoAlt} />
-        <div className="vhero__shade" aria-hidden="true" />
-        <div className="container vhero__inner">
-          <div className="vhero__grid">
-            <div className="vhero__main">
-              <h1 className="vhero__title">
-                <span>{h.hero.titleA}</span>
-                <span className="vhero__title-gold">{h.hero.titleB}</span>
-              </h1>
-              <p className="vhero__lead">{h.hero.lead}</p>
-              <div className="vhero__actions">
-                <Link to="/contact" className="btn btn--gold">{h.hero.cta} <RiArrowRightLine aria-hidden="true" /></Link>
-                <Link to="/services" className="btn vhero__ghost"><RiPlayCircleLine aria-hidden="true" /> {h.hero.secondary}</Link>
-              </div>
-            </div>
-          </div>
-          <dl className="vhero__stats">
-            {h.hero.stats.map(s => (
-              <div key={s.label}>
-                <dt>{s.num}</dt>
-                <dd>{s.label}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
+      <Hero h={h.hero} />
 
       <LogoMarquee />
 

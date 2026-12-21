@@ -49,6 +49,7 @@ export default {
 
   home: {
     hero: {
+      kicker: 'One-to-one online tutoring across Pakistan',
       titleA: 'A better tutor.',
       titleB: 'A fairer price.',
       lead: 'Verified tutors for O Levels, A Levels, Matric, FSc and entry tests. Live online lessons, built around your goals.',
@@ -65,8 +66,6 @@ export default {
         { num: '100% online', label: 'Anywhere in Pakistan' },
         { num: '5 checks', label: 'Before anyone teaches' },
       ],
-      media: 'On screen: a teacher taking a college class in Pakistan. Stock footage from Pexels.',
-      videoAlt: 'A teacher explaining a lesson to a college class in Pakistan',
     },
     announce: [
       'Every tutor passes five checks before teaching',
