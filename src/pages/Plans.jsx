@@ -18,7 +18,6 @@ export default function Plans() {
       <section className="plans-hero">
         <div className="container plans-hero__grid">
           <div>
-            <p className="kicker">{p.kicker}</p>
             <h1 className="t-display">
               {p.titleA} {p.titleB}
             </h1>

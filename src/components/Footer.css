@@ -1,9 +1,7 @@
-/* cobalt gradient with a faint dot grid, ending in a giant wordmark cut by the page edge */
+/* deep cobalt, ending in a giant wordmark cut by the page edge */
 .footer {
   position: relative; overflow: hidden; color: var(--on-primary);
-  background:
-    radial-gradient(circle, rgb(254 249 232 / 14%) 1px, transparent 1.2px) 0 0 / 22px 22px,
-    linear-gradient(180deg, var(--cobalt) 0%, var(--cobalt-700) 55%, var(--cobalt-900) 100%);
+  background: var(--cobalt-900);
   padding-top: clamp(48px, 7vw, 88px);
 }
 .footer__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; }

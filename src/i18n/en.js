@@ -50,18 +50,18 @@ export default {
   home: {
     hero: {
       lines: [
-        'Every tutor passes five checks before teaching.',
-        'You see the fee before you book.',
-        'One teacher who knows your syllabus.',
-        'Pay per lesson. Stop whenever you like.',
+        'Every tutor passes five checks before teaching',
+        'You see the fee before you book',
+        'One teacher who knows your syllabus',
+        'Pay per lesson and stop whenever you like',
       ],
       linesLabel: 'What you can count on',
       showLine: 'Show line {n}',
       pause: 'Pause', play: 'Play',
       videoAlt: 'A teacher explaining a lesson to a college class in Pakistan',
       photoAlt: 'Students in uniform working at their desks in a Pakistani classroom',
-      titleA: 'A better tutor.',
-      titleB: 'A fairer price.',
+      titleA: 'A better tutor,',
+      titleB: 'a fairer price',
       lead: 'Verified tutors for O Levels, A Levels, Matric, FSc and entry tests. Live online lessons, built around your goals.',
       cta: 'Find your tutor',
       secondary: 'How it works',
@@ -107,7 +107,7 @@ export default {
         { title: 'Board students', img: '/img/pk-classroom.webp', alt: 'Students at their desks in a Pakistani school', body: 'Matric and FSc students get a tutor who knows the Punjab or Federal Board paper pattern, the marking, and which chapters carry the most marks.' },
         { title: 'Cambridge students', img: '/img/pk-reading.webp', alt: 'A student reading in class', body: 'O and A Level students work paper by paper with someone who has sat the same exams, with past papers marked against the real scheme.' },
         { title: 'Entry test candidates', img: '/img/pk-lab.webp', alt: 'Students working in a school lab', body: 'MDCAT, ECAT, NET and university tests need speed as much as knowledge. Your tutor builds both, with timed practice every week.' },
-        { title: 'Busy families', img: '/img/pk-uniform.webp', alt: 'A smiling student in school uniform', body: 'No travel, no academy timings. Lessons fit around school and family, and parents can sit in on any lesson from their own phone.' },
+        { title: 'Busy families', img: '/img/pk-uniform.webp', alt: 'A smiling student in school uniform', body: 'Lessons happen at home and fit around school and family. Parents can sit in on any lesson from their own phone.' },
       ],
     },
     testimonials: {
@@ -130,8 +130,8 @@ export default {
     about: {
       label: 'Why we exist',
       before: 'Tutorista is an online tutoring service from Lahore, built on one idea:',
-      em: 'the best teacher gets the job,',
-      after: 'not the best connected one. We test every tutor, show every fee, and match students with people who teach their exact syllabus.',
+      em: 'the best teacher should get the job,',
+      after: 'whoever they know. Every tutor is tested, and every fee is shown before you book.',
       stats: [
         { num: '30+', label: 'Subjects and entry tests' },
         { num: '5', label: 'Checks before anyone teaches' },
@@ -166,13 +166,13 @@ export default {
 
   plans: {
     kicker: 'Plans',
-    titleA: 'Pay for lessons,',
-    titleB: 'not for packages',
+    titleA: 'Pay by the lesson,',
+    titleB: 'stop when you like',
     lead: 'Start with one lesson. Move to a monthly plan only if it suits you. Every plan uses the same tested tutors.',
     note: 'Example prices for this concept. Real rates depend on the tutor, subject and level.',
     items: [
       { id: 'single', name: 'Single lessons', price: 'Rs 1,500', unit: 'per lesson, from', desc: 'For a tricky chapter or the week before an exam.', points: ['Book one lesson at a time', 'Live online, from anywhere', 'Change tutor whenever you like'], cta: 'Start free' },
-      { id: 'monthly', name: 'Monthly', price: 'Rs 10,000', unit: 'per month, from', badge: 'Steady progress', desc: 'Eight lessons a month with the same tutor.', points: ['8 lessons, twice a week', 'A progress note every month', 'Pause or stop any month'], cta: 'Choose monthly' },
+      { id: 'monthly', name: 'Monthly', price: 'Rs 10,000', unit: 'per month, from', badge: 'Same tutor all month', desc: 'Eight lessons a month with the same tutor.', points: ['8 lessons, twice a week', 'A progress note every month', 'Pause or stop any month'], cta: 'Choose monthly' },
       { id: 'sprint', name: 'Exam sprint', price: 'Rs 18,000', unit: 'for 4 weeks, from', desc: 'Daily practice before MDCAT, ECAT or board exams.', points: ['16 focused lessons in 4 weeks', 'Past papers marked by your tutor', 'A mock test in the final week'], cta: 'Plan a sprint' },
     ],
     compare: {
@@ -200,7 +200,7 @@ export default {
     google: 'Continue with Google', apple: 'Continue with Apple', or: 'or use your email',
     errors: { email: 'Enter a valid email address.', password: 'Use at least 8 characters, including a number.', name: 'Please enter your name.', terms: 'Please accept the terms to continue.' },
     aside: { note: 'acha ustaad, munasib fees', caption: 'A student reading in class in Pakistan' },
-    login: { title: 'Welcome back', lead: 'Log in to see your lessons and messages.', remember: 'Keep me logged in', forgot: 'Forgot password?', forgotNote: 'On the live site this sends a reset link to your email.', submit: 'Log in', switchText: 'New to Tutorista?', switchLink: 'Create an account', done: 'You’re logged in (demo)' },
+    login: { title: 'Log in', lead: 'Log in to see your lessons and messages.', remember: 'Keep me logged in', forgot: 'Forgot password?', forgotNote: 'On the live site this sends a reset link to your email.', submit: 'Log in', switchText: 'New to Tutorista?', switchLink: 'Create an account', done: 'You’re logged in (demo)' },
     signup: {
       title: 'Create your account', lead: 'Free to join. You only pay for lessons you book.',
       role: 'I am', roles: { student: 'A student', parent: 'A parent', tutor: 'A tutor' },
@@ -216,7 +216,7 @@ export default {
       kicker: 'How it works',
       titleA: 'Simple to start,',
       titleB: 'easy to stop',
-      lead: 'No sign-up fee, no package, no contract. Tell us what you need, we find tutors who fit, and you pay only for the lessons you take.',
+      lead: 'There is no sign-up fee or contract. Tell us what you need and we send tutors who fit. You pay only for the lessons you take.',
       toc: { process: 'Process', checks: 'Tutor checks', subjects: 'Subjects', pricing: 'Fees', faq: 'Questions' },
       tocLabel: 'On this page',
     },
@@ -235,7 +235,7 @@ export default {
     formats: {
       title: 'Live, online, one-to-one',
       online: { title: 'Live video lessons', desc: 'Live video lessons from home or a hostel room. Good for late evenings, and when the right tutor lives across town.' },
-      home: { title: 'From anywhere in Pakistan', desc: 'All you need is a phone or laptop and a steady connection. Parents can sit in on any lesson.' },
+      home: { title: 'From anywhere in Pakistan', desc: 'All you need is a phone or laptop and a working internet connection. Parents can sit in on any lesson.' },
       onlineAlt: 'A student taking notes during an online lesson',
       homeAlt: 'A young student writing in his notebook',
     },
@@ -245,9 +245,9 @@ export default {
       lead: 'The same steps for every tutor, whatever their degree or who they know.',
       items: [
         { title: 'Identity', desc: 'CNIC checked against the person who turns up to teach.' },
-        { title: 'Qualifications', desc: 'Degrees and certificates verified, not taken on trust.' },
+        { title: 'Qualifications', desc: 'We check every degree and certificate.' },
         { title: 'Subject test', desc: 'A written test in every subject and level they want to teach.' },
-        { title: 'Interview', desc: 'We look at how clearly they explain, not only what they know.' },
+        { title: 'Interview', desc: 'We watch how clearly they explain a topic.' },
         { title: 'Trial lesson', desc: 'A supervised lesson with a real student before they go live.' },
       ],
       cta: 'Apply to teach',
@@ -266,7 +266,7 @@ export default {
       items: [
         { q: 'How much does a tutor cost?', a: 'Tutors set their own rates based on experience, subject and level. You see the rate before you book and nothing is added on top. Tutors pay a 15% service fee from their earnings.' },
         { q: 'Do I have to commit to a number of lessons?', a: 'No. Book one lesson before an exam, a weekly slot for the year, or anything in between. Stop whenever you like.' },
-        { q: 'Are lessons online or in person?', a: 'Only online. Tutorista is an online service, so lessons are live video calls you can join from anywhere in Pakistan with a steady connection.' },
+        { q: 'Are lessons online or in person?', a: 'Only online. Tutorista is an online service, so lessons are live video calls you can join from anywhere in Pakistan with a working internet connection.' },
         { q: 'How do I pay?', a: 'EasyPaisa, JazzCash, debit or credit card, or bank transfer. You pay per lesson.' },
         { q: 'What if the tutor isn’t the right fit?', a: 'Tell us after any lesson and we will suggest another tutor. Finding the right person sometimes takes a second try.' },
         { q: 'Can I teach with Tutorista?', a: 'Yes, if you pass the five checks. Apply through the form and choose “I want to teach”.' },
@@ -280,7 +280,7 @@ export default {
       titleA: 'A good teacher shouldn’t depend on',
       titleB: 'who you know',
       p1: 'Most families find tutors through a cousin, a neighbour or an agency. Word of mouth is hit and miss, and agencies often take a large cut while telling parents little about who is teaching.',
-      p2: 'Tutorista puts merit first. Every tutor is tested and verified, fees are shown upfront, and a tutor’s reputation is built on how well they teach.',
+      p2: 'Tutorista puts merit first. Every tutor is tested and verified, and fees are shown upfront. A tutor’s reputation comes from how well they teach.',
     },
     story: {
       kicker: 'What we want',
@@ -339,7 +339,7 @@ export default {
     preferEmail: 'Prefer plain email?',
     privacy: 'How we use your details',
     follow: 'Follow us',
-    sent: { title: 'Shukriya! Your email is ready to send', body: 'Your email app should have opened with everything filled in. Press send there and we’ll take it from here.', fallback: 'If nothing opened, copy this and email it to', edit: 'Edit my details' },
+    sent: { title: 'Shukriya. Your email is ready to send', body: 'Your email app should have opened with everything filled in. Press send there and we’ll take it from here.', fallback: 'If nothing opened, copy this and email it to', edit: 'Edit my details' },
   },
 
   privacy: {
@@ -370,8 +370,8 @@ export default {
   },
 
   footer: {
-    tagline: 'Every student’s journey is unique.',
-    cta: 'Start now, it’s free!',
+    tagline: 'A tested tutor for your exact board and exam',
+    cta: 'Request a tutor for free',
     subjects: 'Subjects',
     company: 'Tutorista',
     support: 'Support',

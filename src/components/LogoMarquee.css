@@ -1,8 +1,6 @@
 .marquee {
   padding-block: clamp(28px, 4vw, 44px);
-  background:
-    radial-gradient(ellipse 50% 120% at 50% -10%, rgb(37 77 145 / 85%), transparent 70%),
-    linear-gradient(180deg, #13254a, var(--cobalt-900));
+  background: var(--cobalt-900);
 }
 .marquee__viewport { overflow: hidden; direction: ltr; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
 .marquee__track { display: flex; width: max-content; animation: marquee 50s linear infinite; }

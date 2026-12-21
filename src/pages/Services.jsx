@@ -22,7 +22,6 @@ export default function Services() {
       <section className="how-hero">
         <div className="container how-hero__grid">
           <div>
-            <p className="kicker">{s.hero.kicker}</p>
             <h1 className="t-display">{s.hero.titleA} {s.hero.titleB}</h1>
           </div>
           <div>
@@ -80,7 +79,6 @@ export default function Services() {
         <div className="container">
           <div className="checks__head">
             <div className="section-head">
-              <p className="kicker">{s.checks.kicker}</p>
               <h2 className="t-title">{s.checks.title}</h2>
               <p className="t-lead">{s.checks.lead}</p>
             </div>

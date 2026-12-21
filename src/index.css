@@ -158,10 +158,7 @@ h1 em, h2 em { font-style: normal; color: var(--cobalt); }
 .t-lead { font-size: var(--step-1); color: var(--muted); max-width: 54ch; }
 .section--blue .t-lead { color: var(--on-primary-muted); }
 .t-small { font-size: var(--step--1); color: var(--muted); }
-.kicker { display: inline-flex; align-items: center; gap: 10px; font-size: var(--step--1); font-weight: 500; color: var(--muted); margin-bottom: 12px; }
-.kicker::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); flex: none; }
-.section--blue .kicker { color: var(--on-primary-muted); }
-/* Roman Urdu asides, set in italic like a margin note */
+/* Roman Urdu asides, set apart in green */
 .aside-ur { font-family: var(--font-body); font-weight: 500; color: var(--emerald); }
 .section-head { max-width: 680px; margin-bottom: clamp(32px, 5vw, 56px); }
 .section-head .t-lead { margin-top: 14px; }

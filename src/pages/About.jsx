@@ -22,7 +22,6 @@ export default function About() {
     <div>
       <section className="about-hero">
         <div className="container">
-          <p className="kicker">{a.hero.kicker}</p>
           <h1 className="t-display about-hero__title">
             {a.hero.titleA} {a.hero.titleB}
           </h1>
@@ -37,7 +36,6 @@ export default function About() {
         <div className="container story__grid">
           <PhotoTile src="/img/pk-classroom.webp" frame="page" alt={a.story.alt} size={800} small={480} sizes="(max-width: 960px) 90vw, 480px" className="story__media" />
           <div>
-            <p className="kicker">{a.story.kicker}</p>
             <h2 className="t-title">{a.story.title}</h2>
             <p className="t-lead story__body">{a.story.body}</p>
           </div>
@@ -62,7 +60,6 @@ export default function About() {
       <section className="section section--cream team">
         <div className="container">
           <div className="section-head">
-            <p className="kicker">{a.team.kicker}</p>
             <h2 className="t-title">{a.team.title}</h2>
           </div>
           <ul className="team__grid">

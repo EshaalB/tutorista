@@ -62,7 +62,6 @@ function Contact({ params }) {
     <section className="request">
       <div className="container">
         <header className="request__head">
-          <p className="kicker">{c.kicker[kind]}</p>
           <h1 key={kind} className="t-title">{c.title[kind]}</h1>
           <p className="t-lead">{c.lead[kind]}</p>
         </header>

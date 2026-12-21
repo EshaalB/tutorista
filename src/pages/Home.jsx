@@ -54,9 +54,8 @@ function Hero({ h }) {
       <div className="fhero__shade" aria-hidden="true" />
 
       <div className="container fhero__inner">
-        <h1 id="hero-title" className="fhero__title">
-          <span className="fhero__dot" aria-hidden="true" />
-          {h.titleA} <span className="fhero__gold">{h.titleB}</span>
+        <h1 id="hero-title" className="sr-only">
+          {h.titleA} {h.titleB}
         </h1>
 
         <div
@@ -155,9 +154,8 @@ function Statement({ about, photoAlt }) {
   ]
 
   return (
-    <section className="section statement" aria-labelledby="statement-label">
+    <section className="section statement" aria-label={about.label}>
       <div className="container">
-        <p id="statement-label" className="intro__label">{about.label}</p>
         <p className="statement__text" ref={words} style={{ '--n': parts.length }}>
           <span className="sr-only">{about.before} {about.em} {about.after}</span>
           <span aria-hidden="true">
@@ -174,11 +172,10 @@ function Statement({ about, photoAlt }) {
   )
 }
 
-// Every story section opens the same way: a small label, then one statement.
-function SectionIntro({ id, label, title, light = false }) {
+// Every story section opens the same way: one plain heading.
+function SectionIntro({ id, title, light = false }) {
   return (
     <div className={`intro ${light ? 'intro--light' : ''}`}>
-      <p className="intro__label">{label}</p>
       <h2 id={id} className="intro__title">{title}</h2>
     </div>
   )
@@ -190,7 +187,7 @@ function Journey({ data }) {
   return (
     <section className="journey-map" aria-labelledby="journey-title">
       <div className="container">
-        <SectionIntro id="journey-title" label={data.label} title={data.title} light />
+        <SectionIntro id="journey-title" title={data.title} light />
         <ol className="stack">
           {data.steps.map((s, i) => (
             <li key={s.pill} className={`stack__card stack__card--${s.tone}`} style={{ '--i': i }}>
@@ -213,7 +210,7 @@ function Why({ data }) {
   return (
     <section className="section why" aria-labelledby="why-title">
       <div className="container">
-        <SectionIntro id="why-title" label={data.label} title={data.title} />
+        <SectionIntro id="why-title" title={data.title} />
       </div>
       <div className="container why__grid">
         <div className="why__deck" aria-hidden="true">
@@ -256,7 +253,7 @@ function Testimonials({ data }) {
   return (
     <section className="section testimonials" aria-labelledby="tm-title">
       <div className="container">
-        <SectionIntro id="tm-title" label={data.label} title={data.title} />
+        <SectionIntro id="tm-title" title={data.title} />
         <Tabs
           label={data.title}
           className="questions"
