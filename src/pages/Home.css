@@ -191,7 +191,7 @@ html[data-motion='off'] .marquee__group + .marquee__group { display: none; }
 .works__card {
   position: relative; display: flex; flex-direction: column; overflow: hidden; min-height: 600px;
   padding: clamp(24px, 3vw, 40px) clamp(24px, 3vw, 40px) 0; border-radius: 6px;
-  background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--ink);
+  background: var(--paper); border: 1.5px solid var(--ink);
 }
 .works__num { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 4px; font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; }
 .works__card--1 .works__num { background: var(--sky-100); color: var(--cobalt); }
@@ -208,7 +208,7 @@ html[data-motion='off'] .marquee__group + .marquee__group { display: none; }
   border-radius: 10px; background: var(--paper); box-shadow: inset 0 0 0 1px rgb(18 31 61 / 22%);
 }
 .tcard + .tcard { margin-top: -18px; margin-inline-start: 18px; position: relative; }
-.tcard:nth-child(3) { margin-inline-start: 36px; margin-bottom: -30px; }
+.tcard:nth-child(3) { margin-inline-start: 36px; margin-bottom: -24px; }
 .tcard:nth-child(1) { position: relative; z-index: 3; }
 .tcard:nth-child(2) { z-index: 2; }
 .tcard__avatar { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 8px; background: var(--sky-100); color: var(--cobalt); font-weight: 600; }
@@ -222,7 +222,7 @@ html[data-motion='off'] .marquee__group + .marquee__group { display: none; }
 .tcard__meta b { display: inline-flex; align-items: center; gap: 4px; font-size: 0.9375rem; }
 .tcard__meta b svg { color: var(--ink); }
 
-.call { position: relative; height: 300px; margin-bottom: -2px; border-radius: 10px 10px 0 0; overflow: hidden; box-shadow: inset 0 0 0 1.5px var(--ink); }
+.call { position: relative; height: 300px; border-radius: 10px 10px 0 0; overflow: hidden; box-shadow: inset 0 0 0 1.5px var(--ink); }
 .call img { width: 100%; height: 100%; object-fit: cover; object-position: 55% 35%; }
 .call__self { position: absolute; top: 16px; inset-inline-end: 16px; width: 38% !important; height: 62% !important; border-radius: 8px; object-position: 30% 30% !important; box-shadow: 0 0 0 1.5px var(--ink); }
 .call__live { position: absolute; top: 16px; inset-inline-start: 16px; padding: 3px 10px; border-radius: 6px; background: #fff; font-size: 0.8125rem; font-weight: 600; }
