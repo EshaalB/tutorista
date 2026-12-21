@@ -8,7 +8,7 @@
 .preloader__half--bottom { bottom: 0; }
 
 .preloader__word {
-  position: relative; font-family: 'Bricolage', var(--font-display); font-weight: 500; letter-spacing: -0.01em;
+  position: relative; font-family: 'Newsreader', Georgia, serif; font-weight: 300; letter-spacing: -0.02em;
   font-size: clamp(2.5rem, 9vw, 6rem); line-height: 1; color: var(--on-primary);
   animation: pre-word .4s var(--ease) both;
   transition: opacity .25s var(--ease), transform .5s var(--ease);

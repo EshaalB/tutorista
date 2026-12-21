@@ -49,7 +49,7 @@ src/
   content/      Business details in one place: contact info, social links, subjects, exam boards
   index.css     Design tokens (colour, type, spacing, radius) and shared primitives
 public/
-  fonts/        Self-hosted Bricolage Grotesque, Hanken Grotesk and Gulzar (Urdu)
+  fonts/        Self-hosted Newsreader, Schibsted Grotesk and Gulzar (Urdu)
   img/, founders/  WebP images, each with a smaller -s variant for srcset
   video/        Short muted background loops with poster frames
   logos/        Exam board and university logos
@@ -69,7 +69,7 @@ The site targets WCAG 2.2 AA. It respects the visitor's reduced-motion and colou
 
 | Asset | Source | Licence |
 | --- | --- | --- |
-| Bricolage Grotesque, Hanken Grotesk, Gulzar | Google Fonts | SIL Open Font License 1.1 (see `public/fonts/OFL-*.txt`) |
+| Newsreader, Schibsted Grotesk, Gulzar | Google Fonts | SIL Open Font License 1.1 (see `public/fonts/OFL-*.txt`) |
 | Background videos | Pexels | Pexels License |
 | Photography | Unsplash | Unsplash License |
 | Exam board and university logos | The institutions' public logo files | Trademarks of their owners, used only to name the exams students prepare for. Tutorista is not affiliated with them. |

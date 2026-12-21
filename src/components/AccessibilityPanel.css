@@ -18,17 +18,17 @@
 @keyframes a11y-in { from { opacity: 0; transform: translateY(8px); } }
 .a11y__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
 .a11y__head h2 { font-size: var(--step-1); outline: none; }
-.a11y__close { width: 40px; height: 40px; display: grid; place-items: center; border-radius: var(--r-btn); color: var(--muted); }
+.a11y__close { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; color: var(--muted); }
 .a11y__close:hover { background: var(--cream); color: var(--ink); }
-.a11y__label { display: block; font-weight: 600; font-size: 0.9375rem; }
+.a11y__label { display: block; font-weight: 500; font-size: 0.9375rem; }
 .a11y__hint { display: block; font-size: 0.8125rem; color: var(--muted); line-height: 1.4; }
 
 .a11y__group { padding: 10px 0 14px; border-bottom: 1px solid var(--line); }
 .a11y__sizes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
 .a11y__sizes button {
   display: grid; place-items: center; gap: 2px; min-height: 64px; border-radius: var(--r-btn);
-  border: 1.5px solid var(--line); font-family: var(--font-display); line-height: 1;
-  transition: border-color .2s var(--ease), background-color .2s var(--ease);
+  background: var(--tint); font-family: var(--font-display); line-height: 1;
+  transition: background-color .15s var(--ease);
 }
 .a11y__sizes button:hover { border-color: var(--cobalt); }
 .a11y__sizes button[aria-pressed='true'] { background: var(--cobalt); border-color: var(--cobalt); color: var(--on-primary); }
@@ -48,4 +48,4 @@
 :dir(rtl) .a11y__switch[aria-checked='true'] span { transform: translateX(-20px); }
 
 .a11y__read { display: grid; gap: 6px; padding: 14px 0 6px; }
-.a11y__reset { justify-self: start; padding: 8px 0; font-size: var(--step--1); font-weight: 600; color: var(--cobalt); text-decoration: underline; text-underline-offset: 3px; }
+.a11y__reset { justify-self: start; padding: 8px 0; font-size: var(--step--1); font-weight: 500; color: var(--cobalt); text-decoration: underline; text-underline-offset: 3px; }

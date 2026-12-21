@@ -1,5 +1,5 @@
-.accordion { border-top: 1.5px solid var(--ink); }
-.accordion__item { border-bottom: 1px solid var(--line); }
+.accordion { border-top: 1px solid var(--hairline); }
+.accordion__item { border-bottom: 1px solid var(--hairline); }
 .accordion__item h3 { font-size: inherit; letter-spacing: 0; line-height: inherit; }
 .accordion__trigger {
   width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 24px;

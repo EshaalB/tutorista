@@ -17,6 +17,8 @@ export default {
     search: 'Search subjects', searchLabel: 'Search subjects and pages', searchHint: 'Try “physics”, “MDCAT” or “fees”',
     noResults: 'Nothing matched. Ask us anyway, we may still have a tutor.', groupSubjects: 'Subjects', groupPages: 'Pages',
     prev: 'Previous', next: 'Next', openMenu: 'Open menu', closeMenu: 'Close menu', language: 'Language', seeAll: 'See every subject', close: 'Close',
+    levelsTitle: 'Levels', shortcuts: 'Get started', subjectCount: '{n} subjects',
+    quick: { request: 'Request a tutor', requestDesc: 'Free, takes two minutes', plans: 'Plans and fees', plansDesc: 'Rates shown before you book', faq: 'Questions parents ask', faqDesc: 'Straight answers', teach: 'Teach with us', teachDesc: 'Keep 85% of every fee' },
   },
 
   levels: {

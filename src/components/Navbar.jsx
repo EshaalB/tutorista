@@ -1,6 +1,10 @@
 import { useState, useEffect, useRef } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
-import { RiMenuLine, RiCloseLine, RiArrowDownSLine, RiArrowRightSLine, RiSearchLine } from 'react-icons/ri'
+import {
+  RiMenuLine, RiCloseLine, RiArrowDownSLine, RiArrowRightSLine, RiSearchLine,
+  RiBookOpenLine, RiGraduationCapLine, RiTrophyLine, RiTranslate2,
+  RiUserSearchLine, RiPriceTag3Line, RiQuestionLine, RiUserStarLine,
+} from 'react-icons/ri'
 import { catalog, requestLink, subjectName } from '../content/site'
 import { useLang, languages } from '../i18n'
 import SearchDialog from './SearchDialog'
@@ -20,11 +24,16 @@ function LangSwitch({ className = '' }) {
   )
 }
 
+const levelIcons = { cambridge: RiBookOpenLine, board: RiGraduationCapLine, entry: RiTrophyLine, language: RiTranslate2 }
+
+// Sphere-style panel: level cards on the left (hover or focus one to see its subjects
+// underneath), shortcuts on the right. Opens on click or hover; Esc and outside clicks close it.
 function SubjectsMenu() {
   const { t, lang } = useLang()
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(catalog[0].id)
   const ref = useRef(null)
+  const timer = useRef(null)
 
   useEffect(() => {
     if (!open) return
@@ -38,44 +47,74 @@ function SubjectsMenu() {
     }
   }, [open])
 
+  const hover = (next) => (e) => {
+    if (e.pointerType !== 'mouse') return
+    clearTimeout(timer.current)
+    timer.current = setTimeout(() => setOpen(next), next ? 80 : 180)
+  }
+
   const group = catalog.find(c => c.id === active)
+  const q = t.nav.quick
+  const shortcuts = [
+    { to: '/contact', icon: RiUserSearchLine, label: q.request, desc: q.requestDesc },
+    { to: '/plans', icon: RiPriceTag3Line, label: q.plans, desc: q.plansDesc },
+    { to: '/services#faq', icon: RiQuestionLine, label: q.faq, desc: q.faqDesc },
+    { to: requestLink({ role: 'tutor' }), icon: RiUserStarLine, label: q.teach, desc: q.teachDesc },
+  ]
 
   return (
-    <div className="mega" ref={ref}>
+    <div className="mega" ref={ref} onPointerEnter={hover(true)} onPointerLeave={hover(false)}>
       <button className="nav__link mega__trigger" aria-expanded={open} aria-controls="mega-panel" onClick={() => setOpen(o => !o)}>
         {t.nav.subjects} <RiArrowDownSLine aria-hidden="true" />
       </button>
       {open && (
         <div className="mega__panel" id="mega-panel" onClick={(e) => e.target.closest('a') && setOpen(false)}>
-          <ul className="mega__groups">
-            {catalog.map(c => (
-              <li key={c.id}>
-                <button
-                  className={`mega__group ${c.id === active ? 'is-active' : ''}`}
-                  aria-pressed={c.id === active}
-                  onMouseEnter={() => setActive(c.id)}
-                  onFocus={() => setActive(c.id)}
-                  onClick={() => setActive(c.id)}
-                >
-                  <span>
-                    <strong>{t.levels[c.id].label}</strong>
-                    <small>{t.levels[c.id].blurb}</small>
-                  </span>
-                  <RiArrowRightSLine aria-hidden="true" />
-                </button>
-              </li>
-            ))}
-          </ul>
-          <div className="mega__subjects">
-            <p className="mega__heading">{t.levels[group.id].label}</p>
-            <ul key={group.id}>
+          <div className="mega__main">
+            <p className="mega__heading">{t.nav.levelsTitle}</p>
+            <ul className="mega__levels">
+              {catalog.map(c => {
+                const Icon = levelIcons[c.id]
+                return (
+                  <li key={c.id}>
+                    <button
+                      type="button"
+                      className={`mega__level ${c.id === active ? 'is-active' : ''}`}
+                      aria-pressed={c.id === active}
+                      onPointerEnter={() => setActive(c.id)}
+                      onFocus={() => setActive(c.id)}
+                      onClick={() => setActive(c.id)}
+                    >
+                      <span className="mega__icon" aria-hidden="true"><Icon /></span>
+                      <strong>{t.levels[c.id].label}</strong>
+                      <small>{t.levels[c.id].blurb}</small>
+                      <small className="mega__count">{t.nav.subjectCount.replace('{n}', c.subjects.length)}</small>
+                    </button>
+                  </li>
+                )
+              })}
+            </ul>
+            <ul className="mega__subjects" key={group.id} aria-label={t.levels[group.id].label}>
               {group.subjects.map(s => (
                 <li key={s}><Link to={requestLink({ level: group.id, subject: s })}>{subjectName(s, lang)}</Link></li>
               ))}
+              <li><Link to="/services#subjects" className="mega__all">{t.nav.seeAll} <RiArrowRightSLine aria-hidden="true" /></Link></li>
             </ul>
-            <Link to="/services#subjects" className="link-arrow mega__all">
-              {t.nav.seeAll} <RiArrowRightSLine aria-hidden="true" />
-            </Link>
+          </div>
+          <div className="mega__side">
+            <p className="mega__heading">{t.nav.shortcuts}</p>
+            <ul>
+              {shortcuts.map(item => {
+                const Icon = item.icon
+                return (
+                  <li key={item.label}>
+                    <Link to={item.to} className="mega__shortcut">
+                      <Icon aria-hidden="true" />
+                      <span><strong>{item.label}</strong><small>{item.desc}</small></span>
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
           </div>
         </div>
       )}
@@ -146,17 +185,15 @@ export default function Navbar() {
         </Link>
 
         <nav className="nav__desktop" aria-label={t.nav.main}>
-          <NavLink to="/about" className="nav__link">{t.nav.about}</NavLink>
-          <NavLink to="/services" className="nav__link">{t.nav.how}</NavLink>
           <SubjectsMenu />
+          <NavLink to="/services" className="nav__link">{t.nav.how}</NavLink>
           <NavLink to="/plans" className="nav__link">{t.nav.plans}</NavLink>
+          <NavLink to="/about" className="nav__link">{t.nav.about}</NavLink>
         </nav>
 
         <div className="nav__actions">
           <button type="button" className="nav__search" onClick={openSearch} aria-label={t.nav.searchLabel}>
             <RiSearchLine aria-hidden="true" />
-            <span className="nav__search-text">{t.nav.search}</span>
-            <kbd aria-hidden="true">/</kbd>
           </button>
           <LangSwitch className="nav__lang" />
           <button type="button" className="nav__link nav__teach" onClick={() => auth.open('login')}>{t.nav.login}</button>

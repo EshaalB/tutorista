@@ -1,7 +1,7 @@
 .how-hero { padding: clamp(48px, 7vw, 104px) 0 clamp(40px, 5vw, 64px); border-bottom: 1px solid var(--line); }
 .how-hero__grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px 64px; align-items: end; }
 .how-hero__toc { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 24px; }
-.how-hero__toc a { min-height: 40px; min-width: 44px; justify-content: center; display: inline-flex; align-items: center; font-weight: 500; color: var(--cobalt); border-bottom: 1.5px solid transparent; transition: border-color .2s var(--ease); }
+.how-hero__toc a { min-height: 40px; min-width: 44px; justify-content: center; display: inline-flex; align-items: center; font-weight: 500; color: var(--cobalt); border-bottom: 1px solid transparent; transition: border-color .2s var(--ease); }
 .how-hero__toc a:hover { border-color: var(--gold); }
 
 /* process: one tab per step, a photo and the detail beside it */
@@ -37,7 +37,7 @@
 /* subjects */
 .subjects__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 24px; }
 .subjects__group h3 { font-size: var(--step-1); }
-.subjects__group ul { margin-top: 14px; border-top: 1.5px solid var(--ink); }
+.subjects__group ul { margin-top: 14px; border-top: 1px solid var(--hairline); }
 .subjects__group li a { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-weight: 500; transition: color .2s var(--ease); }
 .subjects__group li a svg { color: var(--cobalt); opacity: 0; transform: translateX(-6px); transition: opacity .2s var(--ease), transform .25s var(--ease); }
 :dir(rtl) .subjects__group li a svg { transform: scaleX(-1) translateX(-6px); }
@@ -50,7 +50,7 @@
 .pricing__lead { margin-top: 14px; }
 .price { background: var(--paper); border-radius: var(--r-card); padding: clamp(24px, 3vw, 36px); display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
 .price--tutors { border-radius: var(--r-feature); background: var(--gold-100); }
-.price__who { font-weight: 600; color: var(--emerald); }
+.price__who { font-weight: 500; color: var(--emerald); }
 .price__amount { font-family: var(--font-display); font-size: var(--step-4); color: var(--cobalt); line-height: 1; }
 .price__amount span { display: block; margin-top: 10px; font-family: var(--font-body); font-size: var(--step-0); color: var(--muted); }
 .price .btn { margin-top: auto; }
@@ -59,7 +59,7 @@
 .faq__grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 40px 80px; align-items: start; }
 .faq__lead { margin-top: 16px; font-size: var(--step-1); }
 .faq__media { margin-top: 32px; aspect-ratio: 4 / 5; max-width: 360px; }
-.faq__link { color: var(--cobalt); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.faq__link { color: var(--cobalt); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
 
 @media (max-width: 960px) {
   .how-hero__grid, .journey__grid, .faq__grid { grid-template-columns: 1fr; }

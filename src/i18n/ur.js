@@ -17,6 +17,8 @@ export default {
     search: 'مضمون تلاش کریں', searchLabel: 'مضامین اور صفحات تلاش کریں', searchHint: '"فزکس"، "MDCAT" یا "فیس" لکھ کر دیکھیں',
     noResults: 'کچھ نہیں ملا۔ پھر بھی پوچھ لیں، شاید ٹیوٹر مل جائے۔', groupSubjects: 'مضامین', groupPages: 'صفحات',
     prev: 'پچھلا', next: 'اگلا', openMenu: 'مینو کھولیں', closeMenu: 'مینو بند کریں', language: 'زبان', seeAll: 'تمام مضامین دیکھیں', close: 'بند کریں',
+    levelsTitle: 'لیول', shortcuts: 'شروع کریں', subjectCount: '{n} مضامین',
+    quick: { request: 'ٹیوٹر کی درخواست', requestDesc: 'مفت، صرف دو منٹ', plans: 'پلان اور فیس', plansDesc: 'بکنگ سے پہلے ریٹ دیکھیں', faq: 'والدین کے سوالات', faqDesc: 'سیدھے جواب', teach: 'ہمارے ساتھ پڑھائیں', teachDesc: 'ہر فیس کا ۸۵ فیصد آپ کا' },
   },
 
   levels: {

@@ -20,8 +20,8 @@
 .dragger__controls { display: flex; gap: 8px; margin-top: 20px; }
 .dragger__controls button {
   width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%;
-  border: 1.5px solid var(--ink); color: var(--ink); transition: background-color .2s ease, color .2s ease, opacity .2s ease;
+  background: var(--tint); color: var(--ink); transition: background-color .15s var(--ease), opacity .15s var(--ease);
 }
-.dragger__controls button:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
-.dragger__controls button:active:not(:disabled) { transform: scale(.94); }
+.dragger__controls button:hover:not(:disabled) { background: var(--tint-2); }
+.dragger__controls button:active:not(:disabled) { transform: scale(.97); }
 .dragger__controls button:disabled { opacity: .3; cursor: default; }
