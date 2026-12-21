@@ -5,12 +5,12 @@
 .tabs--vertical .tabs__list { flex-direction: column; flex-wrap: nowrap; border-inline-start: 1px solid var(--hairline); }
 
 .tabs__tab {
-  position: relative; min-height: 44px; padding: 10px 18px; border-radius: var(--r-pill);
+  position: relative; min-height: 44px; padding: 10px 16px; border-radius: var(--r-btn);
   font-weight: 500; color: var(--muted); text-align: start;
   transition: background-color .15s var(--ease), color .15s var(--ease);
 }
 .tabs__tab:hover { color: var(--ink); background: var(--tint); }
-.tabs__tab[aria-selected='true'] { color: var(--on-primary); background: var(--cobalt-900); }
+.tabs__tab[aria-selected="true"] { color: #fff; background: var(--cobalt); }
 .tabs--vertical .tabs__tab { border-radius: 0; padding-inline-start: 20px; }
 .tabs--vertical .tabs__tab:hover { background: none; }
 .tabs--vertical .tabs__tab::before {

@@ -10,8 +10,8 @@
 .am__close { position: absolute; top: 12px; inset-inline-end: 12px; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; color: var(--muted); }
 .am__close:hover { background: var(--cream); color: var(--ink); }
 
-.am__tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: var(--r-pill); background: var(--tint); margin-bottom: 18px; }
-.am__tabs button { min-height: 36px; padding: 0 16px; border-radius: var(--r-pill); font-size: var(--step--1); font-weight: 500; color: var(--muted); }
+.am__tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--tint); margin-bottom: 18px; }
+.am__tabs button { min-height: 36px; padding: 0 16px; border-radius: 8px; font-size: var(--step--1); font-weight: 500; color: var(--muted); }
 .am__tabs button[aria-selected='true'] { background: var(--paper); color: var(--ink); box-shadow: 0 1px 2px rgb(35 54 83 / 12%); }
 .am__title { font-size: var(--step-2); font-weight: var(--head-weight); }
 .am__lead { margin: 4px 0 18px; color: var(--muted); font-size: var(--step--1); }
@@ -19,7 +19,7 @@
 .am__providers { display: grid; gap: 10px; }
 .am-provider {
   display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 0 16px;
-  border-radius: var(--r-pill); border: 0; background: var(--tint);
+  border-radius: var(--r-btn); border: 0; background: var(--tint);
   font-weight: 500; transition: background-color .15s var(--ease);
 }
 .am-provider svg { width: 20px; height: 20px; flex: none; }

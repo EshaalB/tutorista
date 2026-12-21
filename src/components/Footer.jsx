@@ -25,7 +25,7 @@ export default function Footer() {
       <div className="container">
         <div className="footer__top">
           <p className="footer__tagline">{f.tagline}</p>
-          <button type="button" className="btn btn--gold" onClick={() => auth.open('signup')}>{f.cta} <RiArrowRightLine aria-hidden="true" /></button>
+          <button type="button" className="btn btn--primary" onClick={() => auth.open('signup')}>{f.cta} <RiArrowRightLine aria-hidden="true" /></button>
         </div>
 
         <div className="footer__grid">
@@ -49,10 +49,6 @@ export default function Footer() {
 
         <p className="footer__legal">© {new Date().getFullYear()} Tutorista™. {f.rights}</p>
       </div>
-
-      <p className="footer__word" aria-hidden="true">
-        {'Tutorista'.split('').map((ch, i) => <span key={i}>{ch}</span>)}
-      </p>
     </footer>
   )
 }

@@ -9,7 +9,6 @@ import { catalog, requestLink, subjectName } from '../content/site'
 import { useLang, languages } from '../i18n'
 import SearchDialog from './SearchDialog'
 import { useAuthModal } from '../auth'
-import AnnouncementBar from './AnnouncementBar'
 import './Navbar.css'
 
 // One compact toggle: shows the language you would switch to.
@@ -143,7 +142,7 @@ export default function Navbar() {
   const auth = useAuthModal()
   const header = useRef(null)
 
-  // the ticker scrolls away under the sticky nav, so the drawer opens from wherever the nav ends
+  // the drawer opens from wherever the nav ends
   const toggleMenu = () => {
     header.current?.style.setProperty('--drawer-top', `${header.current.getBoundingClientRect().bottom}px`)
     setOpen(o => !o)
@@ -177,7 +176,6 @@ export default function Navbar() {
 
   return (
     <header ref={header} className={`nav ${overlay ? 'nav--overlay' : ''}`}>
-      <AnnouncementBar />
       <div className="container nav__inner">
         <Link to="/" className="nav__brand" aria-label="Tutorista" onClick={() => setOpen(false)}>
           <img src="/brand/mark.webp" alt="" width="27" height="40" />

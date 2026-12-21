@@ -81,8 +81,8 @@ export default function Plans() {
         <div className="container included__grid">
           <h2 className="t-title">{p.included.title}</h2>
           <ul className="included__list">
-            {p.included.points.map((pt, i) => (
-              <li key={pt}><span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{pt}</li>
+            {p.included.points.map(pt => (
+              <li key={pt}><span aria-hidden="true"><RiCheckLine /></span>{pt}</li>
             ))}
           </ul>
           <div className="included__tutor">

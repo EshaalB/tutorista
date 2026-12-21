@@ -26,13 +26,12 @@
 /* checks */
 .checks__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 0 32px; margin-bottom: clamp(32px, 5vw, 56px); }
 .checks__head .section-head { margin-bottom: 0; }
-.checks__row { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid rgb(254 249 232 / 22%); }
-.checks__row li { padding: 22px 20px 8px 0; border-inline-end: 1px solid rgb(254 249 232 / 22%); margin-inline-end: 20px; }
-:dir(rtl) .checks__row li { padding: 22px 0 8px 20px; }
-.checks__row li:last-child { border-inline-end: 0; margin-inline-end: 0; }
-.checks__n { display: block; font-family: var(--font-display); font-size: 1.6rem; color: var(--gold); margin-bottom: 14px; }
+.checks__row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.checks__row li { padding: 20px; border-radius: var(--r-card); background: var(--paper); box-shadow: 0 0 0 1px var(--hairline); }
+.checks__n { display: grid; place-items: center; width: 32px; height: 32px; margin-bottom: 16px; border-radius: 50%; background: var(--cobalt-50); color: var(--cobalt); }
+.checks__n svg { width: 18px; height: 18px; }
 .checks__row h3 { font-size: var(--step-1); margin-bottom: 6px; }
-.checks__row p { font-size: 0.9375rem; }
+.checks__row p { font-size: 0.9375rem; color: var(--muted); }
 
 /* subjects */
 .subjects__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 24px; }
@@ -68,8 +67,8 @@
   .journey__aside .btn { grid-column: 1; grid-row: auto; }
   .pricing__grid { grid-template-columns: 1fr 1fr; }
   .pricing__grid > div:first-child { grid-column: 1 / -1; }
-  .checks__row { grid-template-columns: 1fr; border-top: 0; }
-  .checks__row li, :dir(rtl) .checks__row li { display: grid; grid-template-columns: 48px 1fr; column-gap: 12px; padding: 16px 0; margin: 0; border-inline-end: 0; border-bottom: 1px solid rgb(254 249 232 / 22%); }
+  .checks__row { grid-template-columns: 1fr; gap: 8px; }
+  .checks__row li { display: grid; grid-template-columns: 32px 1fr; column-gap: 14px; padding: 16px; }
   .checks__n { grid-row: span 2; margin: 0; }
   .subjects__grid { grid-template-columns: 1fr 1fr; }
 }

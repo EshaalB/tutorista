@@ -1,34 +1,25 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { RiArrowRightLine, RiPauseFill, RiPlayFill } from 'react-icons/ri'
+import {
+  RiArrowRightLine, RiPauseFill, RiPlayFill,
+  RiShieldCheckLine, RiPriceTag3Line, RiWallet3Line, RiComputerLine,
+  RiBookOpenLine, RiGraduationCapLine, RiTrophyLine, RiTranslate2,
+} from 'react-icons/ri'
 import { useLang } from '../i18n'
 import { useMotionAllowed } from '../a11y'
-import LogoMarquee from '../components/LogoMarquee'
-import DragScroller from '../components/DragScroller'
-import Tabs from '../components/Tabs'
 import { PhotoTile } from '../components/Motifs'
+import { catalog, examLogos, requestLink } from '../content/site'
 import { usePageMeta } from '../hooks/usePageMeta'
 import './Home.css'
 
-// forpeople-style hero: classroom footage behind one large line at a time. The lines sit
-// on a sideways track, the next ones faded at the edges, and move along every few seconds.
-// Rotation pauses on hover or focus, has its own pause button (WCAG 2.2.2), and never
-// starts on its own with reduced motion or Lite mode.
-function Hero({ h }) {
+// A real classroom inside a framed panel, the headline on its calm lower-left side
+// (Hale), and a yellow strip of plain promises under it (Cambly). The video only plays
+// when motion is allowed and always has a pause button.
+function Hero({ h, trust }) {
   const motionOk = useMotionAllowed()
-  const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
-  const [held, setHeld] = useState(false)
-  const n = h.lines.length
-  const running = motionOk && !paused && !held
-
-  useEffect(() => {
-    if (!running) return
-    const id = setInterval(() => setActive(a => (a + 1) % n), 4200)
-    return () => clearInterval(id)
-  }, [running, n])
-
   const videoRef = useRef(null)
+
   useEffect(() => {
     const v = videoRef.current
     if (!v) return
@@ -36,242 +27,255 @@ function Hero({ h }) {
     else v.pause()
   }, [motionOk, paused])
 
+  const icons = [RiShieldCheckLine, RiPriceTag3Line, RiWallet3Line, RiComputerLine]
+
   return (
-    <section className="fhero" aria-labelledby="hero-title">
-      <video
-        ref={videoRef}
-        className="fhero__video"
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        poster="/video/hero.webp"
-        aria-label={h.videoAlt}
-      >
-        <source src="/video/hero-mobile.mp4" type="video/mp4" media="(max-width: 640px)" />
-        <source src="/video/hero.mp4" type="video/mp4" />
-      </video>
-      <div className="fhero__shade" aria-hidden="true" />
-
-      <div className="container fhero__inner">
-        <h1 id="hero-title" className="sr-only">
-          {h.titleA} {h.titleB}
-        </h1>
-
-        <div
-          className="fhero__lines"
-          role="group"
-          aria-roledescription="carousel"
-          aria-label={h.linesLabel}
-          onPointerEnter={() => setHeld(true)}
-          onPointerLeave={() => setHeld(false)}
-          onFocus={() => setHeld(true)}
-          onBlur={() => setHeld(false)}
+    <section className="hhero" aria-labelledby="hero-title">
+      <div className="hhero__frame">
+        <video
+          ref={videoRef}
+          className="hhero__video"
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          poster="/video/hero.webp"
+          aria-label={h.videoAlt}
         >
-          {h.lines.map((line, i) => {
-            let off = (i - active + n) % n
-            if (off > n / 2) off -= n
-            return (
-              <p
-                key={line}
-                className={`fhero__line ${Math.abs(off) > 1 ? 'is-far' : ''}`}
-                style={{ '--off': off }}
-                aria-hidden={off !== 0}
-              >
-                {line}
-              </p>
-            )
-          })}
+          <source src="/video/hero-mobile.mp4" type="video/mp4" media="(max-width: 640px)" />
+          <source src="/video/hero.mp4" type="video/mp4" />
+        </video>
+        <div className="hhero__shade" aria-hidden="true" />
+
+        <div className="hhero__body">
+          <h1 id="hero-title" className="hhero__title">
+            {h.titleA} <em>{h.titleB}</em>
+          </h1>
+          <p className="hhero__lead">{h.lead}</p>
+          <div className="hhero__actions">
+            <Link to="/contact" className="btn btn--gold">{h.cta} <RiArrowRightLine aria-hidden="true" /></Link>
+            <Link to="/services" className="btn hhero__ghost">{h.secondary}</Link>
+          </div>
         </div>
 
-        <p className="fhero__lead">{h.lead}</p>
-        <div className="fhero__actions">
-          <Link to="/contact" className="btn btn--gold">{h.cta} <RiArrowRightLine aria-hidden="true" /></Link>
-          <Link to="/services" className="btn fhero__ghost">{h.secondary}</Link>
-        </div>
-
-        <div className="fhero__controls">
-          {h.lines.map((line, i) => (
-            <button
-              key={line}
-              type="button"
-              className={`fhero__pip ${i === active ? 'is-active' : ''}`}
-              aria-label={h.showLine.replace('{n}', i + 1)}
-              aria-current={i === active}
-              onClick={() => setActive(i)}
-            />
-          ))}
-          {motionOk && (
-            <button type="button" className="fhero__pause" onClick={() => setPaused(p => !p)} aria-label={paused ? h.play : h.pause}>
-              {paused ? <RiPlayFill aria-hidden="true" /> : <RiPauseFill aria-hidden="true" />}
-            </button>
-          )}
-        </div>
+        {motionOk && (
+          <button type="button" className="hhero__pause" onClick={() => setPaused(p => !p)} aria-label={paused ? h.play : h.pause}>
+            {paused ? <RiPlayFill aria-hidden="true" /> : <RiPauseFill aria-hidden="true" />}
+          </button>
+        )}
       </div>
+
+      <ul className="trust" aria-label={trust.label}>
+        {trust.items.map((item, i) => {
+          const Icon = icons[i]
+          return <li key={item}><Icon aria-hidden="true" />{item}</li>
+        })}
+      </ul>
     </section>
   )
 }
 
-// Casa Momo-style statement: the sentence lights up word by word as it scrolls through
-// the screen, then a classroom photo opens out from an arched window. Both read one
-// scroll value, --p (0 to 1), written straight to the element, so React never re-renders.
-function useScrollProgress(ref, { start = 0.85, end = 0.25 } = {}) {
-  const motionOk = useMotionAllowed()
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    if (!motionOk) { el.style.setProperty('--p', 1); return }
-    let frame = 0
-    const update = () => {
-      frame = 0
-      const r = el.getBoundingClientRect()
-      const vh = window.innerHeight
-      const p = (vh * start - r.top) / (vh * start - vh * end + r.height * 0.4)
-      el.style.setProperty('--p', Math.min(1, Math.max(0, p)).toFixed(3))
-    }
-    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update) }
-    update()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
-    return () => {
-      cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
-    }
-  }, [ref, motionOk, start, end])
+const levelIcons = { cambridge: RiBookOpenLine, board: RiGraduationCapLine, entry: RiTrophyLine, language: RiTranslate2 }
+
+// Start from the exam, like Maqsad: one card per level, straight into a request for it.
+function Exams({ data, levels, subjectCount, logos }) {
+  return (
+    <section className="section exams" aria-labelledby="exams-title">
+      <div className="container">
+        <div className="exams__head">
+          <h2 id="exams-title" className="t-title">{data.title}</h2>
+          <p className="t-lead">{data.lead}</p>
+        </div>
+        <ul className="exams__grid">
+          {catalog.map(c => {
+            const Icon = levelIcons[c.id]
+            return (
+              <li key={c.id}>
+                <Link to={requestLink({ level: c.id })} className="exam">
+                  <span className="exam__icon" aria-hidden="true"><Icon /></span>
+                  <span className="exam__text">
+                    <strong>{levels[c.id].label}</strong>
+                    <small>{levels[c.id].blurb}</small>
+                  </span>
+                  <span className="exam__count">{subjectCount.replace('{n}', c.subjects.length)}</span>
+                  <RiArrowRightLine className="exam__arrow" aria-hidden="true" />
+                </Link>
+              </li>
+            )
+          })}
+        </ul>
+
+        <div className="boards">
+          <p className="boards__label">{logos.label}</p>
+          <ul className="boards__list">
+            {examLogos.map(l => (
+              <li key={l.src}><img src={l.src} alt={l.alt} height="32" loading="lazy" /></li>
+            ))}
+          </ul>
+          <p className="boards__note">{logos.note}</p>
+        </div>
+      </div>
+    </section>
+  )
 }
 
 function Statement({ about, photoAlt }) {
-  const words = useRef(null)
-  const photo = useRef(null)
-  useScrollProgress(words)
-  useScrollProgress(photo, { start: 1, end: 0.15 })
-
-  const parts = [
-    ...about.before.split(' ').map(w => [w, false]),
-    ...about.em.split(' ').map(w => [w, true]),
-    ...about.after.split(' ').map(w => [w, false]),
-  ]
-
   return (
     <section className="section statement" aria-label={about.label}>
       <div className="container">
-        <p className="statement__text" ref={words} style={{ '--n': parts.length }}>
-          <span className="sr-only">{about.before} {about.em} {about.after}</span>
-          <span aria-hidden="true">
-            {parts.map(([w, em], i) => (
-              <span key={i} className={`statement__word ${em ? 'is-em' : ''}`} style={{ '--i': i }}>{w} </span>
-            ))}
-          </span>
+        <p className="statement__text">
+          {about.before} <em>{about.em}</em> {about.after}
         </p>
-        <figure className="statement__photo" ref={photo}>
-          <img src="/img/pk-class-wide.webp" alt={photoAlt} width="800" height="533" loading="lazy" />
-        </figure>
+        <PhotoTile src="/img/pk-class-wide.webp" frame="card" alt={photoAlt} size={800} small={480} sizes="320px" className="statement__photo" />
       </div>
     </section>
   )
 }
 
-// Every story section opens the same way: one plain heading.
-function SectionIntro({ id, title, light = false }) {
+// Small, believable screens for each step, fanned out like Brilliant's lesson cards.
+function StepScreen({ i, ui }) {
+  const rate = (n) => ui.rate.replace('{n}', n)
+  switch (i) {
+    case 0:
+      return (
+        <div className="scr">
+          <p className="scr__label">{ui.request}</p>
+          <dl className="scr__fields">
+            <div><dt>{ui.subject}</dt><dd>{ui.subjectVal}</dd></div>
+            <div><dt>{ui.level}</dt><dd>{ui.levelVal}</dd></div>
+            <div><dt>{ui.exam}</dt><dd>{ui.examVal}</dd></div>
+          </dl>
+        </div>
+      )
+    case 1:
+      return (
+        <div className="scr">
+          <p className="scr__label">{ui.shortlist}</p>
+          <ul className="scr__people">
+            {[['AR', 'Ayesha R.', '2,000'], ['BS', 'Bilal S.', '1,800'], ['ZM', 'Zara M.', '2,500']].map(([ini, name, n]) => (
+              <li key={ini}><span className="scr__av">{ini}</span><span dir="ltr">{name}</span><b>{rate(n)}</b></li>
+            ))}
+          </ul>
+        </div>
+      )
+    case 2:
+      return (
+        <div className="scr">
+          <p className="scr__label">{ui.trial}</p>
+          <ul className="scr__days">
+            {ui.days.map((d, k) => <li key={d} className={k === 2 ? 'is-on' : ''}>{d}</li>)}
+          </ul>
+          <p className="scr__time">{ui.time}</p>
+        </div>
+      )
+    case 3:
+      return (
+        <div className="scr scr--call">
+          <p className="scr__label"><span className="scr__dot" aria-hidden="true" />{ui.live}</p>
+          <div className="scr__tiles">
+            <span className="scr__tile">AR</span>
+            <span className="scr__tile scr__tile--you">S</span>
+          </div>
+        </div>
+      )
+    case 4:
+      return (
+        <div className="scr">
+          <p className="scr__label">{ui.note}</p>
+          <p className="scr__note">{ui.noteBody}</p>
+        </div>
+      )
+    default:
+      return (
+        <div className="scr">
+          <p className="scr__label">{ui.score}</p>
+          <p className="scr__score">78<small>%</small></p>
+          <p className="scr__sub">{ui.up}</p>
+          <div className="scr__bars" aria-hidden="true">
+            {[52, 58, 66, 78].map(v => <i key={v} style={{ height: `${v}%` }} />)}
+          </div>
+        </div>
+      )
+  }
+}
+
+function Journey({ data, ui }) {
+  const mid = (data.steps.length - 1) / 2
   return (
-    <div className={`intro ${light ? 'intro--light' : ''}`}>
-      <h2 id={id} className="intro__title">{title}</h2>
-    </div>
+    <section className="section journey" aria-labelledby="journey-title">
+      <div className="container">
+        <h2 id="journey-title" className="t-title journey__title">{data.title}</h2>
+      </div>
+      <ol className="fan">
+        {data.steps.map((s, i) => (
+          <li key={s.pill} className="fan__card" style={{ '--d': i - mid }}>
+            <StepScreen i={i} ui={ui} />
+            <div className="fan__text">
+              <h3>{s.pill}</h3>
+              <p>{s.body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p className="container journey__note">{ui.example}</p>
+    </section>
   )
 }
 
-// Each step is a card that sticks under the header; the next one slides up over it,
-// leaving the earlier ones' tops showing like a stack of index cards. CSS only.
-function Journey({ data }) {
+// Real reasons people come, on real photos (Hale's "each with their own motivation").
+function Who({ data }) {
   return (
-    <section className="journey-map" aria-labelledby="journey-title">
+    <section className="section who" aria-labelledby="who-title">
       <div className="container">
-        <SectionIntro id="journey-title" title={data.title} light />
-        <ol className="stack">
-          {data.steps.map((s, i) => (
-            <li key={s.pill} className={`stack__card stack__card--${s.tone}`} style={{ '--i': i }}>
-              <p className="stack__pill">{s.pill}</p>
-              <div className="stack__text">
-                <h3 className="stack__head">{s.head}</h3>
-                <p className="stack__body">{s.body}</p>
+        <h2 id="who-title" className="t-title who__title">{data.title}</h2>
+        <ul className="who__grid">
+          {data.items.map(item => (
+            <li key={item.title} className="who__item">
+              <div className="who__photo">
+                <PhotoTile src={item.img} frame="card" alt={item.alt} size={800} small={480} sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 280px" />
+                <span className="who__tag">{item.title}</span>
               </div>
-              <span className="stack__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <p>{item.body}</p>
             </li>
           ))}
-        </ol>
+        </ul>
       </div>
     </section>
   )
 }
 
-function Why({ data }) {
-  const [active, setActive] = useState(0)
+function Questions({ data }) {
   return (
-    <section className="section why" aria-labelledby="why-title">
+    <section className="section questions" aria-labelledby="q-title">
       <div className="container">
-        <SectionIntro id="why-title" title={data.title} />
-      </div>
-      <div className="container why__grid">
-        <div className="why__deck" aria-hidden="true">
-          {data.items.map((item, i) => {
-            const offset = (i - active + data.items.length) % data.items.length
-            return (
-              <img
-                key={item.img}
-                src={item.img}
-                alt=""
-                width="800"
-                height="600"
-                loading="lazy"
-                className="why__card"
-                style={{ '--o': offset, zIndex: data.items.length - offset }}
-              />
-            )
-          })}
-        </div>
-        <div className="why__text">
-          <DragScroller label={data.hint} dragLabel={data.drag} onActiveChange={setActive} className="why__track">
-            {data.items.map((item, i) => (
-              <article key={item.title} className={`why__col ${i === active ? 'is-active' : ''}`}>
-                <h3>{item.title}</h3>
-                <p>{item.body}</p>
-              </article>
-            ))}
-          </DragScroller>
-        </div>
+        <h2 id="q-title" className="t-title questions__title">{data.title}</h2>
+        <ul className="questions__grid">
+          {data.items.map(item => (
+            <li key={item.tag} className="qcard">
+              <p className="qcard__tag">{item.tag}</p>
+              <p className="qcard__q">{item.quote}</p>
+              <p className="qcard__a">{item.answer}</p>
+            </li>
+          ))}
+        </ul>
+        <Link to="/services#faq" className="link-arrow questions__more">{data.more} <RiArrowRightLine aria-hidden="true" /></Link>
       </div>
     </section>
   )
 }
 
-// Questions families raise before starting, one tab each, answered plainly. Real,
-// consented testimonials can take the same shape later: a tab per family, quote and photo.
-const questionPhotos = ['/img/pk-notes.webp', '/img/pk-reading.webp', '/img/pk-classroom.webp', '/img/pk-uniform.webp', '/img/pk-class-wide.webp']
-
-function Testimonials({ data }) {
+// Three photos with one sentence running across them.
+function Closing({ words }) {
+  const photos = [['/img/pk-classroom.webp', '50% 35%'], ['/img/pk-reading.webp', '40% 50%'], ['/img/pk-uniform.webp', '50% 25%']]
   return (
-    <section className="section testimonials" aria-labelledby="tm-title">
-      <div className="container">
-        <SectionIntro id="tm-title" title={data.title} />
-        <Tabs
-          label={data.title}
-          className="questions"
-          tabs={data.items.map(item => ({ id: item.tag, label: item.tag }))}
-          renderPanel={(i) => {
-            const item = data.items[i]
-            return (
-              <figure className="questions__panel">
-                <PhotoTile src={questionPhotos[i % questionPhotos.length]} frame="card" alt="" size={800} small={480} sizes="(max-width: 860px) 92vw, 440px" className="questions__media" />
-                <div className="questions__text">
-                  <blockquote className="questions__quote">“{item.quote}”</blockquote>
-                  <figcaption className="questions__answer">{item.answer}</figcaption>
-                </div>
-              </figure>
-            )
-          }}
-        />
-        <Link to="/services#faq" className="link-arrow testimonials__more">{data.more} <RiArrowRightLine aria-hidden="true" /></Link>
+    <section className="closing" aria-label={words.join(' ')}>
+      <div className="closing__grid" aria-hidden="true">
+        {photos.map(([src, pos], i) => (
+          <figure key={src} className="closing__item">
+            <img src={src} alt="" loading="lazy" style={{ objectPosition: pos }} />
+            <figcaption>{words[i]}</figcaption>
+          </figure>
+        ))}
       </div>
     </section>
   )
@@ -284,16 +288,13 @@ export default function Home() {
 
   return (
     <div>
-      <Hero h={h.hero} />
-
-      <LogoMarquee />
-
+      <Hero h={h.hero} trust={{ label: h.announceLabel, items: h.announce.slice(0, 4) }} />
+      <Exams data={h.exams} levels={t.levels} subjectCount={t.nav.subjectCount} logos={{ label: h.marquee, note: h.marqueeNote }} />
       <Statement about={h.about} photoAlt={h.hero.photoAlt} />
-
-      <Journey data={h.journey} />
-      <Why data={h.why} />
-      <Testimonials data={h.testimonials} />
-
+      <Journey data={h.journey} ui={h.ui} />
+      <Who data={h.why} />
+      <Questions data={h.testimonials} />
+      <Closing words={h.closing} />
     </div>
   )
 }

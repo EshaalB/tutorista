@@ -46,9 +46,8 @@ export default function About() {
         <div className="container principles__grid">
           <h2 className="t-title principles__title">{a.principles.title}</h2>
           <ol className="principles__list">
-            {a.principles.items.map((p, i) => (
+            {a.principles.items.map(p => (
               <li key={p.title}>
-                <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                 <h3 className="t-sub">{p.title}</h3>
                 <p>{p.desc}</p>
               </li>

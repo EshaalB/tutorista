@@ -127,6 +127,21 @@ export default {
     picker: { title: 'Find a tutor in one line', need: 'I need help with', for: 'for', anySubject: 'any subject', anyLevel: 'any level', go: 'Find a tutor' },
     marquee: 'Boards and entry tests our students prepare for',
     marqueeNote: 'Tutorista is not affiliated with these institutions.',
+    exams: {
+      title: 'Which exam are you preparing for?',
+      lead: 'Pick a level to request a tutor for it, or ask us about anything else.',
+    },
+    ui: {
+      request: 'Your request', subject: 'Subject', level: 'Level', exam: 'Exam',
+      subjectVal: 'Chemistry', levelVal: 'A Level', examVal: 'May 2027',
+      shortlist: '3 tutors for A Level Chemistry', rate: 'Rs {n}',
+      trial: 'Trial lesson', days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], time: 'Wednesday, 5:00 pm',
+      live: 'Live lesson',
+      note: 'Progress note, March', noteBody: 'Moles and titration are solid now. Next: organic mechanisms.',
+      score: 'Past paper score', up: 'Up from 52% in March',
+      example: 'Names, rates and scores in these cards are examples',
+    },
+    closing: ['The right tutor', 'changes more', 'than one grade'],
     about: {
       label: 'Why we exist',
       before: 'Tutorista is an online tutoring service from Lahore, built on one idea:',

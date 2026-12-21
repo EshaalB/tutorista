@@ -54,12 +54,12 @@
 .form__seg input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
 .form__seg span {
   display: grid; place-items: center; min-height: 48px; padding: 8px 10px; text-align: center; line-height: 1.25;
-  border-radius: var(--r-pill); background: var(--tint); font-weight: 500; font-size: 0.9375rem; color: var(--ink);
+  border-radius: var(--r-btn); background: var(--tint); font-weight: 500; font-size: 0.9375rem; color: var(--ink);
   transition: background-color .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease), transform .2s var(--ease);
 }
 .form__seg input:hover + span { background: var(--tint-2); }
 .form__seg input:active + span { transform: scale(.97); }
-.form__seg input:checked + span { background: var(--cobalt-900); color: var(--on-primary); }
+.form__seg input:checked + span { background: var(--cobalt); color: #fff; }
 .form__seg input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 .request__sent { display: grid; gap: 14px; justify-items: start; animation: sent-in .3s var(--ease); }

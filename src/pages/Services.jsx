@@ -75,7 +75,7 @@ export default function Services() {
         </div>
       </section>
 
-      <section id="vetting" className="section section--blue checks">
+      <section id="vetting" className="section checks">
         <div className="container">
           <div className="checks__head">
             <div className="section-head">
@@ -85,9 +85,9 @@ export default function Services() {
             <Link to={requestLink({ role: 'tutor' })} className="link-arrow">{s.checks.cta} <RiArrowRightLine aria-hidden="true" /></Link>
           </div>
           <ol className="checks__row">
-            {s.checks.items.map((c, i) => (
+            {s.checks.items.map(c => (
               <li key={c.title}>
-                <span className="checks__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <span className="checks__n" aria-hidden="true"><RiCheckLine /></span>
                 <h3>{c.title}</h3>
                 <p>{c.desc}</p>
               </li>
