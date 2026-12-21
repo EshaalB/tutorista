@@ -2,12 +2,12 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   RiArrowRightLine, RiArrowDownSLine, RiStarFill,
-  RiBookOpenLine, RiGraduationCapLine, RiTrophyLine, RiTranslate2,
+  RiGraduationCapLine, RiTranslate2,
 } from 'react-icons/ri'
 import { useLang } from '../i18n'
 import { useMotionAllowed } from '../a11y'
 import { PhotoTile } from '../components/Motifs'
-import { catalog, examLogos, requestLink } from '../content/site'
+import { examLogos, requestLink } from '../content/site'
 import TeamShowcase from '../components/TeamShowcase'
 import { usePageMeta } from '../hooks/usePageMeta'
 import './Home.css'
@@ -62,35 +62,39 @@ function Institutes({ label }) {
   )
 }
 
-const levelIcons = { cambridge: RiBookOpenLine, board: RiGraduationCapLine, entry: RiTrophyLine, language: RiTranslate2 }
-
-// Start from the exam, like Maqsad: one card per level, straight into a request for it.
-function Exams({ data, levels, subjectCount }) {
+// Student or tutor: one card with a switch, a photo on one side and the offer on the
+// other (after Preply's "Become a tutor").
+function Join({ data }) {
+  const [role, setRole] = useState('student')
+  const d = data[role]
+  const to = role === 'student' ? requestLink() : requestLink({ role: 'tutor' })
+  const more = role === 'student' ? '/plans' : '/plans#faq'
   return (
-    <section className="section exams" aria-labelledby="exams-title">
+    <section className="section join" aria-labelledby="join-title">
       <div className="container">
-        <div className="exams__head">
-          <h2 id="exams-title" className="t-title">{data.title}</h2>
-          <p className="t-lead">{data.lead}</p>
+        <div className="join__card">
+          <div className="join__media" aria-hidden="true">
+            <img key={role} src={role === 'student' ? '/img/pk-uniform.webp' : '/video/hero.webp'} alt="" loading="lazy" />
+          </div>
+          <div className={`join__panel join__panel--${role}`}>
+            <div className="join__switch" role="tablist" aria-label={data.label}>
+              {['student', 'tutor'].map(r => (
+                <button key={r} type="button" role="tab" aria-selected={role === r} className={role === r ? 'is-on' : ''} onClick={() => setRole(r)}>
+                  {data[r].tab}
+                </button>
+              ))}
+            </div>
+            <div className="join__body" key={role} role="tabpanel">
+              <h2 id="join-title" className="join__title">{d.title}</h2>
+              <p className="join__text">{d.body}</p>
+              <ul className="join__points">
+                {d.points.map(p => <li key={p}>{p}</li>)}
+              </ul>
+              <Link to={to} className="btn join__cta">{d.cta} <RiArrowRightLine aria-hidden="true" /></Link>
+              <Link to={more} className="join__link">{d.link}</Link>
+            </div>
+          </div>
         </div>
-        <ul className="exams__grid">
-          {catalog.map(c => {
-            const Icon = levelIcons[c.id]
-            return (
-              <li key={c.id}>
-                <Link to={requestLink({ level: c.id })} className="exam">
-                  <span className="exam__icon" aria-hidden="true"><Icon /></span>
-                  <span className="exam__text">
-                    <strong>{levels[c.id].label}</strong>
-                    <small>{levels[c.id].blurb}</small>
-                  </span>
-                  <span className="exam__count">{subjectCount.replace('{n}', c.subjects.length)}</span>
-                  <RiArrowRightLine className="exam__arrow" aria-hidden="true" />
-                </Link>
-              </li>
-            )
-          })}
-        </ul>
       </div>
     </section>
   )
@@ -268,7 +272,7 @@ export default function Home() {
       <Hero h={h.hero} stats={h.about.stats} />
       <Institutes label={h.marquee} />
       <Statement about={h.about} />
-      <Exams data={h.exams} levels={t.levels} subjectCount={t.nav.subjectCount} />
+      <Join data={h.join} />
       <Works data={h.works} />
       <Who data={h.why} />
       <TeamShowcase>

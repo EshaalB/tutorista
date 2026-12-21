@@ -134,6 +134,25 @@ export default {
       ],
     },
     faq: { title: 'FAQs', titleA: 'Got questions? We’ve got', titleEm: 'answers', more: 'See all questions' },
+    join: {
+      label: 'Join Tutorista as',
+      student: {
+        tab: 'Student',
+        title: 'Find your tutor',
+        body: 'Get a checked tutor for your exact board and exam. Tell us what you need and we send a shortlist with each tutor’s rate.',
+        points: ['Tutors for O & A Levels, Matric, FSc and entry tests', 'Live one-to-one lessons online', 'Pay per lesson, no contract'],
+        cta: 'Request a tutor',
+        link: 'See plans and fees',
+      },
+      tutor: {
+        tab: 'Tutor',
+        title: 'Become a tutor',
+        body: 'Teach the subjects you know best to students across Pakistan, online and on your own hours.',
+        points: ['Find new students', 'Set your own rate and keep 85%', 'Get paid for every lesson'],
+        cta: 'Apply to teach',
+        link: 'How our checks work',
+      },
+    },
     works: {
       title: 'How Tutorista works',
       steps: [
