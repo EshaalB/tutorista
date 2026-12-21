@@ -240,8 +240,8 @@ html[data-motion='off'] .marquee__group + .marquee__group { display: none; }
   .tcard { transition: transform .3s var(--ease); }
   .works__card:hover .tcard:nth-child(2) { transform: translate(6px, 4px); }
   .works__card:hover .tcard:nth-child(3) { transform: translate(12px, 8px); }
-  .progress__bar::before { transition: height .9s var(--ease); }
-  .works__card:not(.is-in) .progress__bar::before { height: 0; }
+  .progress__bar::before { transform-origin: bottom; transition: transform .9s var(--ease); }
+  .works__card:not(.is-in) .progress__bar::before { transform: scaleY(0); }
 }
 
 /* ===== mobile: a shorter hero and steps you swipe through ===== */
