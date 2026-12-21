@@ -1,105 +1,40 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import {
-  RiArrowRightLine, RiPauseFill, RiPlayFill, RiCheckLine, RiCheckboxCircleFill, RiShieldCheckFill,
+  RiArrowRightLine,
   RiBookOpenLine, RiGraduationCapLine, RiTrophyLine, RiTranslate2,
 } from 'react-icons/ri'
 import { useLang } from '../i18n'
 import { useMotionAllowed } from '../a11y'
 import { PhotoTile } from '../components/Motifs'
-import { catalog, examLogos, requestLink, subjectName } from '../content/site'
+import { catalog, examLogos, requestLink } from '../content/site'
 import TeamShowcase from '../components/TeamShowcase'
 import { usePageMeta } from '../hooks/usePageMeta'
 import './Home.css'
 
-// Mosaic hero: the promise and a working search on the left, real classrooms on the right.
-// The search goes straight to a request for that level and subject.
-function Hero({ h, checks }) {
-  const { t, lang } = useLang()
-  const navigate = useNavigate()
-  const motionOk = useMotionAllowed()
-  const [paused, setPaused] = useState(false)
-  const [level, setLevel] = useState('')
-  const [subject, setSubject] = useState('')
-  const videoRef = useRef(null)
-  const s = h.search
-  const m = h.mosaic
-
-  useEffect(() => {
-    const v = videoRef.current
-    if (!v) return
-    if (motionOk && !paused) v.play().catch(() => {})
-    else v.pause()
-  }, [motionOk, paused])
-
-  const subjects = level ? catalog.find(c => c.id === level).subjects : [...new Set(catalog.flatMap(c => c.subjects))]
-  const submit = (e) => {
-    e.preventDefault()
-    navigate(requestLink({ level: level || undefined, subject: subject || undefined }))
-  }
-
+// One calm photo, the promise on the quiet side of it, two actions, and three plain
+// promises along the bottom edge.
+function Hero({ h }) {
   return (
-    <section className="mhero" aria-labelledby="hero-title">
-      <div className="container mhero__grid">
-        <div className="mhero__text">
-          <h1 id="hero-title" className="mhero__title">
-            {h.titleA} <em>{h.titleB}</em>
+    <section className="phero" aria-labelledby="hero-title">
+      <div className="phero__media" aria-hidden="true">
+        <img src="/img/pk-reading.webp" alt="" width="800" height="450" fetchPriority="high" />
+      </div>
+      <div className="container phero__inner">
+        <div className="phero__body">
+          <p className="phero__kicker">{h.kicker}</p>
+          <h1 id="hero-title" className="phero__title">
+            <span>{h.titleA}</span> <span className="phero__soft">{h.titleB}</span>
           </h1>
-          <p className="mhero__lead">{h.lead}</p>
-
-          <form className="finder" onSubmit={submit} aria-label={s.label}>
-            <label className="finder__field">
-              <span>{s.level}</span>
-              <select value={level} onChange={(e) => { setLevel(e.target.value); setSubject('') }}>
-                <option value="">{s.anyLevel}</option>
-                {catalog.map(c => <option key={c.id} value={c.id}>{t.levels[c.id].label}</option>)}
-              </select>
-            </label>
-            <label className="finder__field">
-              <span>{s.subject}</span>
-              <select value={subject} onChange={(e) => setSubject(e.target.value)}>
-                <option value="">{s.anySubject}</option>
-                {subjects.map(x => <option key={x} value={x}>{subjectName(x, lang)}</option>)}
-              </select>
-            </label>
-            <button type="submit" className="btn btn--primary finder__go">{s.go} <RiArrowRightLine aria-hidden="true" /></button>
-          </form>
-
-          <ul className="mhero__promises">
-            {h.promises.map(p => <li key={p}><RiCheckboxCircleFill aria-hidden="true" />{p}</li>)}
-          </ul>
-        </div>
-
-        <div className="mosaic">
-          <div className="mosaic__tile mosaic__video">
-            <video ref={videoRef} muted loop playsInline preload="metadata" poster="/video/hero.webp" aria-label={h.videoAlt}>
-              <source src="/video/hero-mobile.mp4" type="video/mp4" media="(max-width: 640px)" />
-              <source src="/video/hero.mp4" type="video/mp4" />
-            </video>
-            <span className="mosaic__badge"><RiShieldCheckFill aria-hidden="true" />{m.verified}</span>
-            {motionOk && (
-              <button type="button" className="mosaic__pause" onClick={() => setPaused(p => !p)} aria-label={paused ? h.play : h.pause}>
-                {paused ? <RiPlayFill aria-hidden="true" /> : <RiPauseFill aria-hidden="true" />}
-              </button>
-            )}
-          </div>
-          <div className="mosaic__tile mosaic__photo mosaic__tall">
-            <img src="/img/pk-uniform.webp" alt={h.photoAlt} width="800" height="1067" fetchPriority="high" />
-          </div>
-          <div className="mosaic__tile mosaic__checks">
-            <p className="mosaic__label">{m.checksTitle}</p>
-            <ul>
-              {checks.map((c, i) => <li key={c.title} style={{ '--i': i }}><RiCheckLine aria-hidden="true" />{c.title}</li>)}
-            </ul>
-          </div>
-          <div className="mosaic__tile mosaic__photo">
-            <img src="/img/pk-reading.webp" alt="" width="800" height="450" loading="lazy" />
-          </div>
-          <div className="mosaic__tile mosaic__free">
-            <p className="mosaic__num">{m.freeNum}</p>
-            <p>{m.freeText}</p>
+          <p className="phero__lead">{h.lead}</p>
+          <div className="phero__actions">
+            <Link to={requestLink()} className="btn phero__btn phero__btn--main">{h.cta}</Link>
+            <Link to="/services" className="btn phero__btn phero__btn--soft">{h.secondary}</Link>
           </div>
         </div>
+        <ul className="phero__promises">
+          {h.promises.map(p => <li key={p}>{p}</li>)}
+        </ul>
       </div>
     </section>
   )
@@ -365,7 +300,7 @@ export default function Home() {
 
   return (
     <div>
-      <Hero h={h.hero} checks={t.how.checks.items} />
+      <Hero h={h.hero} />
       <Institutes label={h.marquee} note={h.marqueeNote} />
       <Statement about={h.about} />
       <Exams data={h.exams} levels={t.levels} subjectCount={t.nav.subjectCount} />

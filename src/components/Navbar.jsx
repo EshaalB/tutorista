@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { NavLink, Link } from 'react-router-dom'
+import { NavLink, Link, useLocation } from 'react-router-dom'
 import {
   RiMenuLine, RiCloseLine, RiArrowDownSLine, RiArrowRightSLine, RiSearchLine,
   RiBookOpenLine, RiGraduationCapLine, RiTrophyLine, RiTranslate2,
@@ -123,10 +123,24 @@ function SubjectsMenu() {
 
 // On the homepage the header sits over the hero video and fills in once you scroll.
 
+// Over the homepage photo the bar is see-through with white text, until you scroll.
+function useOverlay() {
+  const { pathname } = useLocation()
+  const [top, setTop] = useState(true)
+  useEffect(() => {
+    const onScroll = () => setTop(window.scrollY < 40)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+  return pathname === '/' && top
+}
+
 export default function Navbar() {
   const { t, lang } = useLang()
   const [open, setOpen] = useState(false)
   const [searching, setSearching] = useState(false)
+  const overlay = useOverlay() && !open
   const auth = useAuthModal()
   const header = useRef(null)
 
@@ -163,7 +177,7 @@ export default function Navbar() {
   const openSearch = () => { setOpen(false); setSearching(true) }
 
   return (
-    <header ref={header} className="nav">
+    <header ref={header} className={`nav ${overlay ? 'nav--overlay' : ''}`}>
       <div className="container nav__inner">
         <Link to="/" className="nav__brand" aria-label="Tutorista" onClick={() => setOpen(false)}>
           <img src="/brand/mark.webp" alt="" width="27" height="40" />

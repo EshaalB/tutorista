@@ -60,6 +60,8 @@ export default {
       pause: 'Pause', play: 'Play',
       videoAlt: 'A teacher explaining a lesson to a college class in Pakistan',
       photoAlt: 'Students in uniform working at their desks in a Pakistani classroom',
+      kicker: 'For O & A Levels, Matric, FSc and entry tests',
+      heroAlt: 'A student in a white hijab reading at her desk',
       titleA: 'Connecting students with',
       titleB: 'the right tutors',
       lead: 'Verified one-to-one tutors for O and A Levels, Matric, FSc and entry tests. See each tutor’s qualifications and rate before you book.',
