@@ -56,16 +56,16 @@ export function subjectName(subject, lang) {
 // Boards, universities and tests our students prepare for. Marks belong to their owners;
 // Tutorista is not affiliated with any of them.
 export const examLogos = [
-  { src: '/logos/cambridge.webp', alt: 'Cambridge International Education', w: 426 },
-  { src: '/logos/biselahore.webp', alt: 'Board of Intermediate and Secondary Education Lahore', w: 87 },
-  { src: '/logos/fbise.webp', alt: 'Federal Board of Intermediate and Secondary Education', w: 96 },
-  { src: '/logos/lums.webp', alt: 'LUMS', w: 117 },
-  { src: '/logos/fast.webp', alt: 'FAST-NUCES', w: 96 },
-  { src: '/logos/giki.webp', alt: 'GIK Institute', w: 379 },
-  { src: '/logos/nust.webp', alt: 'NUST (NET)', w: 142 },
-  { src: '/logos/uet.webp', alt: 'UET Lahore (ECAT)', w: 95 },
-  { src: '/logos/sat.webp', alt: 'SAT', w: 139 },
-  { src: '/logos/ielts.webp', alt: 'IELTS', w: 255 },
+  { src: '/logos/cambridge.webp', name: 'Cambridge', alt: 'Cambridge International Education', w: 426 },
+  { src: '/logos/biselahore.webp', name: 'BISE Lahore', alt: 'Board of Intermediate and Secondary Education Lahore', w: 87 },
+  { src: '/logos/fbise.webp', name: 'Federal Board', alt: 'Federal Board of Intermediate and Secondary Education', w: 96 },
+  { src: '/logos/lums.webp', name: 'LUMS', alt: 'LUMS', w: 117 },
+  { src: '/logos/fast.webp', name: 'FAST-NUCES', alt: 'FAST-NUCES', w: 96 },
+  { src: '/logos/giki.webp', name: 'GIKI', alt: 'GIK Institute', w: 379 },
+  { src: '/logos/nust.webp', name: 'NUST', alt: 'NUST (NET)', w: 142 },
+  { src: '/logos/uet.webp', name: 'UET Lahore', alt: 'UET Lahore (ECAT)', w: 95 },
+  { src: '/logos/sat.webp', name: 'SAT', alt: 'SAT', w: 139 },
+  { src: '/logos/ielts.webp', name: 'IELTS', alt: 'IELTS', w: 255 },
 ]
 
 export function requestLink({ level, subject, role } = {}) {

@@ -60,11 +60,19 @@ export default {
       pause: 'Pause', play: 'Play',
       videoAlt: 'A teacher explaining a lesson to a college class in Pakistan',
       photoAlt: 'Students in uniform working at their desks in a Pakistani classroom',
-      titleA: 'A better tutor,',
-      titleB: 'a fairer price',
-      lead: 'Verified tutors for O Levels, A Levels, Matric, FSc and entry tests. Live online lessons, built around your goals.',
+      titleA: 'Connecting students with',
+      titleB: 'the right tutors',
+      lead: 'Verified one-to-one tutors for O and A Levels, Matric, FSc and entry tests. See each tutor’s qualifications and rate before you book.',
       cta: 'Find your tutor',
       secondary: 'How it works',
+      search: { label: 'Find a tutor', level: 'Level', subject: 'Subject', anyLevel: 'Any level', anySubject: 'Any subject', go: 'Find tutors' },
+      promises: ['Verified profiles', 'Rate shown before you book', 'Pay per lesson'],
+      mosaic: {
+        verified: 'Every tutor is verified',
+        checksTitle: 'Five checks before anyone teaches',
+        freeNum: 'Rs 0',
+        freeText: 'to request a tutor. You pay per lesson after that.',
+      },
       points: [
         { title: 'Verified tutors', desc: 'Qualified and tested' },
         { title: 'Live and online', desc: 'Learn from anywhere' },
@@ -315,6 +323,10 @@ export default {
     team: {
       kicker: 'The team',
       title: 'The people building Tutorista',
+      titleA: 'Behind every tutor,',
+      titleEm: 'a team that checks first',
+      big: ['Our', 'team'],
+      more: 'More about us',
       members: {
         eshaal: { role: 'Chief Executive Officer', focus: 'Keeps the focus on families and tutors.' },
         asad: { role: 'Chief Technology Officer', focus: 'Builds matching, booking and payments.' },

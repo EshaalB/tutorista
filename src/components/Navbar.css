@@ -3,24 +3,15 @@
 /* blur lives on a pseudo-element: backdrop-filter on .nav itself would trap the fixed mobile drawer */
 .nav::before {
   content: ''; position: absolute; inset: 0; z-index: -1;
-  background: rgb(248 245 239 / 90%); backdrop-filter: saturate(1.4) blur(14px);
+  background: rgb(249 250 252 / 90%); backdrop-filter: saturate(1.4) blur(14px);
   box-shadow: 0 1px 0 var(--hairline);
   transition: opacity .3s var(--ease);
 }
 /* over the hero video: no background, light text, until the page scrolls */
-.nav--overlay::before { opacity: 0; }
-.nav.nav--overlay :is(.nav__brand, .nav__link, .nav__burger, .lang) { color: rgb(255 255 255 / 82%); }
-.nav.nav--overlay :is(.nav__brand, .nav__burger, .nav__link:hover, .nav__link.active, .mega__trigger[aria-expanded='true'], .lang:hover) { color: #fff; }
-.nav.nav--overlay .lang:hover { background: var(--tint-light); }
-.nav--overlay .nav__search { background: rgb(255 255 255 / 14%); color: #fff; }
-.nav--overlay .nav__search:hover { background: rgb(255 255 255 / 24%); }
-.nav--overlay .nav__brand img { filter: brightness(0) invert(1); }
-.nav--overlay .nav__cta { background: var(--gold); color: var(--ink); }
-.nav--overlay .nav__cta:hover { background: #f8d673; }
 
 .nav__inner { display: flex; align-items: center; gap: 28px; min-height: var(--nav-h); padding-inline: calc(var(--gutter) + 8px); max-width: calc(var(--max-w) + 80px); }
 .nav__brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; letter-spacing: -0.03em; color: var(--ink); flex: none; }
-:lang(ur) .nav__brand { font-family: 'Bricolage', 'Segoe UI', sans-serif; }
+:lang(ur) .nav__brand { font-family: 'Satoshi', 'Segoe UI', sans-serif; }
 .nav__brand img { width: 19px; height: 28px; }
 
 /* plain words; the current page gets a small dot underneath, like Sphere */

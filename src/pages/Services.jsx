@@ -130,7 +130,7 @@ export default function Services() {
           </div>
           {[
             ['students', '/contact', 'btn--primary'],
-            ['tutors', requestLink({ role: 'tutor' }), 'btn--gold'],
+            ['tutors', requestLink({ role: 'tutor' }), 'btn--sky'],
           ].map(([key, to, btn]) => (
             <div key={key} className={`price price--${key}`}>
               <p className="price__who">{s.pricing[key].who}</p>

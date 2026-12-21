@@ -13,7 +13,7 @@
   transform: translate(-50%, -50%);
 }
 .accordion__icon::after { transform: translate(-50%, -50%) rotate(90deg); }
-.is-open .accordion__icon { background: var(--gold); transform: rotate(135deg); }
+.is-open .accordion__icon { background: var(--sky); transform: rotate(135deg); }
 .is-open .accordion__icon::before, .is-open .accordion__icon::after { background: var(--ink); }
 .accordion__panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s var(--ease); }
 .is-open .accordion__panel { grid-template-rows: 1fr; }
@@ -26,11 +26,11 @@
 .accordion__icon { background: var(--cobalt); }
 .accordion__icon::before, .accordion__icon::after { background: var(--on-primary); }
 
-/* a small gold square beside each question, filled once it is open */
+/* a small light-blue square beside each question, filled once it is open */
 .accordion--marker .accordion__q { display: flex; align-items: baseline; gap: 14px; }
 .accordion--marker .accordion__q::before {
   content: ''; flex: none; width: 10px; height: 10px; border-radius: 2px; transform: translateY(-1px);
-  box-shadow: inset 0 0 0 1.5px var(--gold-600); transition: background-color .15s var(--ease);
+  box-shadow: inset 0 0 0 1.5px var(--sky-600); transition: background-color .15s var(--ease);
 }
-.accordion--marker .is-open .accordion__q::before { background: var(--gold); box-shadow: none; }
+.accordion--marker .is-open .accordion__q::before { background: var(--sky); box-shadow: none; }
 .accordion--marker .accordion__panel p { padding-inline-start: 24px; }

@@ -1,11 +1,15 @@
 /* Tutorista design system: tokens, type, shared primitives.
-   Warm cream pages, one cobalt accent, a yellow highlight, real classroom photos. */
+   Navy for trust, a lighter blue beside it, white pages, real classroom photos. */
 
-/* Bricolage Grotesque for headings (its optical size follows the font size);
+/* Satoshi for headings (with its italic for the one accented phrase);
    Figtree for text and controls */
 @font-face {
-  font-family: 'Bricolage'; font-style: normal; font-weight: 400 700; font-display: swap;
-  src: url('/fonts/bricolage-variable.woff2') format('woff2');
+  font-family: 'Satoshi'; font-style: normal; font-weight: 300 900; font-display: swap;
+  src: url('/fonts/satoshi-variable.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Satoshi'; font-style: italic; font-weight: 300 900; font-display: swap;
+  src: url('/fonts/satoshi-variable-italic.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Figtree'; font-style: normal; font-weight: 400 700; font-display: swap;
@@ -18,26 +22,26 @@
 }
 
 :root {
-  --cobalt: #254d91;
-  --cobalt-700: #1c3b72;
-  --cobalt-900: #162d57;
-  --cobalt-50: #e9eef7;
-  --gold: #f5c84c;
-  --gold-600: #e0ab2c;
-  --gold-100: #fcf1cf;
+  --cobalt: #172c5c;
+  --cobalt-700: #0f2049;
+  --cobalt-900: #0b1838;
+  --cobalt-50: #e8f0fe;
+  --sky: #a9c7ff;
+  --sky-600: #3b6fd8;
+  --sky-100: #e4eeff;
   --emerald: #176b52;
   --emerald-100: #dcefe5;
-  --ivory: #f8f5ef;
-  --cream: #f0ebe1;
+  --ivory: #f9fafc;
+  --cream: #eef3fb;
   --paper: #ffffff;
-  --ink: #1e2a3f;
-  --muted: #566176;
-  --on-primary: #fef9e8;
-  --on-primary-muted: #c9d5ea;
-  --line: #e3dccf;
-  --focus: #254d91;
+  --ink: #121f3d;
+  --muted: #55617a;
+  --on-primary: #f5f8ff;
+  --on-primary-muted: #c4d2ee;
+  --line: #dde4f0;
+  --focus: #2f5fcc;
 
-  --font-display: 'Bricolage', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Satoshi', 'Segoe UI', system-ui, sans-serif;
   --font-body: 'Figtree', 'Segoe UI', system-ui, sans-serif;
   --lh-body: 1.6;
   --lh-head: 1.1;
@@ -69,11 +73,11 @@
   --r-pill: 999px;
 
   /* quiet fills instead of outlines; one visible edge for form fields (3:1 on ivory) */
-  --tint: rgb(30 42 63 / 6%);
-  --tint-2: rgb(30 42 63 / 10%);
+  --tint: rgb(18 31 61 / 6%);
+  --tint-2: rgb(18 31 61 / 10%);
   --tint-light: rgb(254 249 232 / 14%);
   --tint-light-2: rgb(254 249 232 / 24%);
-  --hairline: rgb(30 42 63 / 10%);
+  --hairline: rgb(18 31 61 / 10%);
   --field-line: #7d8798;
 
   --shadow-1: 0 1px 2px rgb(35 54 83 / 6%), 0 10px 28px -14px rgb(35 54 83 / 28%);
@@ -96,8 +100,8 @@
 :root[data-text='lg'] { font-size: 112.5%; }
 :root[data-text='xl'] { font-size: 125%; }
 :root[data-contrast='high'] {
-  --muted: #1d2c45; --ink: #0f1b30; --line: #8f8566; --ivory: #ffffff; --paper: #ffffff; --cream: #f3ead0;
-  --on-primary-muted: #ffffff; --cobalt: #1d3f7a;
+  --muted: #1d2c45; --ink: #0f1b30; --line: #7f8aa3; --ivory: #ffffff; --paper: #ffffff; --cream: #e6edf8;
+  --on-primary-muted: #ffffff; --cobalt: #0f2049;
 }
 :root[data-readable='on'] {
   --font-display: Verdana, Tahoma, 'Segoe UI', sans-serif;
@@ -126,8 +130,8 @@ ul, ol { list-style: none; }
 img, svg, video { display: block; max-width: 100%; }
 input, select, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.section--blue :focus-visible, .hhero :focus-visible, .nav--overlay :focus-visible { outline-color: var(--gold); }
-::selection { background: var(--gold); color: var(--ink); }
+.section--blue :focus-visible { outline-color: var(--sky); }
+::selection { background: var(--sky); color: var(--ink); }
 
 .skip-link {
   position: absolute; inset-inline-start: 12px; top: -60px; z-index: 100;
@@ -149,7 +153,7 @@ p, li, dd { text-wrap: pretty; }
 h1, h2, h3, h4 { font-family: var(--font-display); font-weight: var(--head-weight); color: var(--ink); line-height: var(--lh-head); letter-spacing: var(--tracking-head); }
 h1 em, h2 em { font-style: normal; color: var(--cobalt); }
 :lang(ur) h1 em, :lang(ur) h2 em { font-style: normal; }
-.section--blue h2 em { color: var(--gold); }
+.section--blue h2 em { color: var(--sky); }
 .t-display { font-size: var(--step-4); line-height: 1.02; letter-spacing: -0.035em; }
 :lang(ur) .t-display { line-height: 1.6; letter-spacing: 0; }
 .t-title { font-size: var(--step-3); }
@@ -176,8 +180,8 @@ h1 em, h2 em { font-style: normal; color: var(--cobalt); }
 .btn:active { transform: scale(.97); }
 .btn--primary { background: var(--cobalt); color: #fff; }
 .btn--primary:hover { background: var(--cobalt-700); }
-.btn--gold { background: var(--gold); color: var(--ink); }
-.btn--gold:hover { background: #f8d673; }
+.btn--sky { background: var(--sky); color: var(--ink); }
+.btn--sky:hover { background: #c3d8ff; }
 .btn--ghost { color: var(--ink); background: var(--tint); }
 .btn--ghost:hover { background: var(--tint-2); }
 .section--blue .btn--ghost { color: var(--on-primary); background: var(--tint-light); }
@@ -190,7 +194,7 @@ h1 em, h2 em { font-style: normal; color: var(--cobalt); }
 .link-arrow:hover svg { transform: translateX(4px); }
 :dir(rtl) .link-arrow svg { transform: scaleX(-1); }
 :dir(rtl) .link-arrow:hover svg { transform: scaleX(-1) translateX(4px); }
-.section--blue .link-arrow { color: var(--gold); }
+.section--blue .link-arrow { color: var(--sky); }
 
 .chip {
   display: inline-flex; align-items: center; gap: 6px; min-height: 40px;

@@ -14,7 +14,7 @@
 .quick__item small { display: block; font-size: var(--step--1); color: var(--muted); overflow-wrap: anywhere; }
 .quick__item--primary { background: var(--cobalt); border-color: var(--cobalt); color: var(--on-primary); }
 .quick__item--primary:hover { background: var(--cobalt-700); border-color: var(--cobalt-700); }
-.quick__item--primary svg { color: var(--gold); }
+.quick__item--primary svg { color: var(--sky); }
 .quick__item--primary small { color: var(--on-primary-muted); }
 
 .request__body { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr); gap: 32px clamp(32px, 5vw, 72px); align-items: start; margin-top: clamp(40px, 5vw, 64px); }
@@ -25,7 +25,7 @@
 .request__next li { counter-increment: next; display: grid; grid-template-columns: 32px 1fr; gap: 12px; color: var(--muted); }
 .request__next li::before {
   content: counter(next); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
-  background: var(--gold-100); color: var(--ink); font-weight: 500; font-size: var(--step--1);
+  background: var(--sky-100); color: var(--ink); font-weight: 500; font-size: var(--step--1);
 }
 .request__next strong { color: var(--ink); font-weight: 500; }
 .request__mail { color: var(--cobalt); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }

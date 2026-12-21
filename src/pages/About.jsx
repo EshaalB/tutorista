@@ -1,17 +1,11 @@
 import { Link } from 'react-router-dom'
 import { RiArrowRightLine } from 'react-icons/ri'
 import { PhotoTile } from '../components/Motifs'
+import TeamShowcase from '../components/TeamShowcase'
 import { requestLink } from '../content/site'
 import { useLang } from '../i18n'
 import { usePageMeta } from '../hooks/usePageMeta'
 import './About.css'
-
-const team = [
-  { id: 'eshaal', name: 'Eshaal Rehmatullah' },
-  { id: 'asad', name: 'Asad Usman' },
-  { id: 'ali', name: 'Ali Mahoon' },
-  { id: 'eesha', name: 'Eesha Irfan' },
-]
 
 export default function About() {
   const { t } = useLang()
@@ -56,23 +50,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section section--cream team">
-        <div className="container">
-          <div className="section-head">
-            <h2 className="t-title">{a.team.title}</h2>
-          </div>
-          <ul className="team__grid">
-            {team.map(m => (
-              <li key={m.id} className="team__card">
-                <PhotoTile src={`/founders/${m.id}.webp`} frame="card" alt={m.name} size={520} sizes="(max-width: 960px) 45vw, 270px" />
-                <h3 dir="ltr">{m.name}</h3>
-                <p className="team__role">{a.team.members[m.id].role}</p>
-                <p className="team__focus">{a.team.members[m.id].focus}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <TeamShowcase />
 
       <section className="section about-cta">
         <div className="container about-cta__inner">
