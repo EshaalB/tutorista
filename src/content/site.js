@@ -1,5 +1,5 @@
 // Single source for business facts. Anything `null` is unconfirmed and its UI stays
-// hidden until the owner supplies a real value (see docs/REDESIGN.md).
+// hidden until the owner supplies a real value.
 // PLACEHOLDERS for the concept design: whatsapp and social point nowhere real yet.
 // The number is deliberately invalid and the socials open each platform's homepage,
 // so no stranger's account is linked. Replace before launch.
