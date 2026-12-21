@@ -6,8 +6,8 @@ import './Footer.css'
 
 const socialNames = { instagram: 'Instagram', facebook: 'Facebook', linkedin: 'LinkedIn' }
 
-// Dark, typographic: labelled link groups across the top, the reason we exist on the
-// left and a large wordmark set with solid blocks on the right.
+// Dark, typographic: link groups with their headings on top, the reason we exist on
+// the left and a large wordmark on the right.
 export default function Footer() {
   const { t } = useLang()
   const motionOk = useMotionAllowed()
@@ -58,9 +58,8 @@ export default function Footer() {
             <p>{f.philosophyBody}</p>
           </div>
           <div className="footer__mark" aria-hidden="true">
-            <div className="footer__row"><span className="footer__word">Tutorista</span><span className="footer__bar" /></div>
-            <div className="footer__row"><span className="footer__bar" /></div>
-            <div className="footer__row"><img src="/brand/logo-light.webp" alt="" width="271" height="182" loading="lazy" /><span className="footer__bar" /></div>
+            <img src="/brand/logo-light.webp" alt="" width="271" height="182" loading="lazy" />
+            <span className="footer__word">Tutorista</span>
           </div>
         </div>
 

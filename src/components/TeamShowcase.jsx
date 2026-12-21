@@ -9,8 +9,7 @@ const team = [
   { id: 'eesha', name: 'Eesha Irfan' },
 ]
 
-// The people, listed on the left; their four portraits sit together over a large "Our team"
-// on the right. The one you point at, focus or tap stays in colour and the others go grey.
+// The people, listed on the left; their four portraits sit together on the right. The one you point at, focus or tap stays in colour and the others go grey.
 export default function TeamShowcase({ headingLevel = 'h2', children }) {
   const { t } = useLang()
   const data = t.about.team
@@ -46,7 +45,6 @@ export default function TeamShowcase({ headingLevel = 'h2', children }) {
         </div>
 
         <div className="tshow__stage" aria-hidden="true">
-          <p className="tshow__big"><span>{data.big[0]}</span><span>{data.big[1]}</span></p>
           <div className="tshow__photos">
             {team.map(m => (
               <figure
@@ -55,7 +53,6 @@ export default function TeamShowcase({ headingLevel = 'h2', children }) {
                 onPointerEnter={() => setActive(m.id)}
               >
                 <img src={`/founders/${m.id}.webp`} alt="" width="520" height="520" loading="lazy" />
-                <figcaption dir="ltr">{m.name.split(' ')[0]}</figcaption>
               </figure>
             ))}
           </div>

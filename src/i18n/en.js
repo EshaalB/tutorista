@@ -13,7 +13,7 @@ export default {
   },
 
   nav: {
-    main: 'Main', subjects: 'Subjects', how: 'How it works', plans: 'Plans', about: 'About', teach: 'Teach with us', find: 'Find a tutor', login: 'Log in', signup: 'Sign up',
+    help: 'Questions and help', main: 'Main', subjects: 'Subjects', how: 'How it works', plans: 'Plans', about: 'About', teach: 'Teach with us', find: 'Find a tutor', login: 'Log in', signup: 'Sign up',
     search: 'Search subjects', searchLabel: 'Search subjects and pages', searchHint: 'Try “physics”, “MDCAT” or “fees”',
     noResults: 'Nothing matched. Ask us anyway, we may still have a tutor.', groupSubjects: 'Subjects', groupPages: 'Pages',
     prev: 'Previous', next: 'Next', openMenu: 'Open menu', closeMenu: 'Close menu', language: 'Language', seeAll: 'See every subject', close: 'Close',
@@ -133,7 +133,23 @@ export default {
         { quote: 'Can I sit in on my child’s lessons?', answer: 'Yes. Parents can join any lesson from their own phone or laptop.', tag: 'Parents' },
       ],
     },
-    faq: { title: 'FAQs' },
+    faq: { title: 'FAQs', titleA: 'Got questions? We’ve got', titleEm: 'answers', more: 'See all questions' },
+    works: {
+      title: 'How Tutorista works',
+      steps: [
+        { title: 'Find your tutor.', body: 'Tell us your subject, board and exam date. We send a shortlist of checked tutors who teach your exact syllabus, with their rates.' },
+        { title: 'Start learning.', body: 'Live one-to-one lessons online, planned around your syllabus and your weak topics from the very first class.' },
+        { title: 'Make progress every week.', body: 'Your tutor marks past papers and sends a short note after lessons, so you can see the scores move before exam day.' },
+      ],
+      tutors: [
+        { name: 'Ayesha Rauf', subject: 'A Level Physics', langs: 'English, Urdu', rating: '4.9', rate: 'Rs 2,500 / hr' },
+        { name: 'Bilal Siddiqui', subject: 'O Level Mathematics', langs: 'English, Urdu', rating: '4.8', rate: 'Rs 2,000 / hr' },
+        { name: 'Zara Malik', subject: 'FSc Chemistry', langs: 'Urdu, English', rating: '4.9', rate: 'Rs 1,800 / hr' },
+      ],
+      live: 'Live',
+      paper: 'Chemistry past papers',
+      weeks: ['Wk 1', 'Wk 2', 'Wk 3', 'Wk 4', 'Wk 5'],
+    },
     picker: { title: 'Find a tutor in one line', need: 'I need help with', for: 'for', anySubject: 'any subject', anyLevel: 'any level', go: 'Find a tutor' },
     marquee: 'Boards and entry tests our students prepare for',
     marqueeNote: 'Tutorista is not affiliated with these institutions.',
@@ -149,7 +165,6 @@ export default {
       live: 'Live lesson',
       note: 'Progress note, March', noteBody: 'Moles and titration are solid now. Next: organic mechanisms.',
       score: 'Past paper score', up: 'Up from 52% in March',
-      example: 'Names, rates and scores in these cards are examples',
     },
     closing: ['The right tutor', 'changes more', 'than one grade'],
     about: {
@@ -194,7 +209,7 @@ export default {
     titleA: 'Pay by the lesson,',
     titleB: 'stop when you like',
     lead: 'Start with one lesson. Move to a monthly plan only if it suits you. Every plan uses the same tested tutors.',
-    note: 'Example prices for this concept. Real rates depend on the tutor, subject and level.',
+    note: 'Rates depend on the tutor, subject and level, and are always shown before you book.',
     items: [
       { id: 'single', name: 'Single lessons', price: 'Rs 1,500', unit: 'per lesson, from', desc: 'For a tricky chapter or the week before an exam.', points: ['Book one lesson at a time', 'Live online, from anywhere', 'Change tutor whenever you like'], cta: 'Start free' },
       { id: 'monthly', name: 'Monthly', price: 'Rs 10,000', unit: 'per month, from', badge: 'Same tutor all month', desc: 'Eight lessons a month with the same tutor.', points: ['8 lessons, twice a week', 'A progress note every month', 'Pause or stop any month'], cta: 'Choose monthly' },

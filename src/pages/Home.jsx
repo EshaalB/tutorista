@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
-  RiArrowRightLine,
+  RiArrowRightLine, RiArrowDownSLine, RiStarFill,
   RiBookOpenLine, RiGraduationCapLine, RiTrophyLine, RiTranslate2,
 } from 'react-icons/ri'
 import { useLang } from '../i18n'
@@ -12,9 +12,9 @@ import TeamShowcase from '../components/TeamShowcase'
 import { usePageMeta } from '../hooks/usePageMeta'
 import './Home.css'
 
-// One calm photo, the promise on the quiet side of it, one action, and three short
-// explanations of what you can count on along the bottom edge.
-function Hero({ h }) {
+// One calm photo, the promise on the quiet side of it, one action, and four small
+// figures along the bottom edge. The details come further down the page.
+function Hero({ h, stats }) {
   return (
     <section className="phero" aria-labelledby="hero-title">
       <div className="phero__media" aria-hidden="true">
@@ -30,8 +30,10 @@ function Hero({ h }) {
             <Link to={requestLink()} className="btn phero__btn phero__btn--main">{h.cta} <RiArrowRightLine aria-hidden="true" /></Link>
           </div>
         </div>
-        <ul className="phero__promises">
-          {h.points.map(p => <li key={p.title}><strong>{p.title}</strong><span>{p.body}</span></li>)}
+        <ul className="phero__stats">
+          {stats.map(st => (
+            <li key={st.label}><strong dir="ltr"><CountUp value={st.num} /></strong><span>{st.label}</span></li>
+          ))}
         </ul>
       </div>
     </section>
@@ -40,7 +42,7 @@ function Hero({ h }) {
 
 // Boards, universities and tests in a slow marquee that fades out at the edges. The list
 // is drawn twice so the loop is seamless; the copy is hidden from screen readers.
-function Institutes({ label, note }) {
+function Institutes({ label }) {
   const row = (copy) => (
     <ul className="marquee__group" aria-hidden={copy || undefined}>
       {examLogos.map(l => (
@@ -52,14 +54,10 @@ function Institutes({ label, note }) {
     </ul>
   )
   return (
-    <section className="institutes" aria-labelledby="inst-title">
-      <div className="container">
-        <h2 id="inst-title" className="institutes__label">{label}</h2>
-      </div>
+    <section className="institutes" aria-label={label}>
       <div className="marquee">
         <div className="marquee__track">{row(false)}{row(true)}</div>
       </div>
-      <p className="institutes__note container">{note}</p>
     </section>
   )
 }
@@ -135,105 +133,68 @@ function Statement({ about }) {
         <p className="statement__text">
           {about.before} <em>{about.em}</em> {about.after}
         </p>
-        <ul className="stats">
-          {about.stats.map(s => (
-            <li key={s.label} className="stats__item">
-              <strong className="stats__num" dir="ltr"><CountUp value={s.num} /></strong>
-              <span className="stats__label">{s.label}</span>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   )
 }
 
-// Small, believable screens for each step, fanned out like Brilliant's lesson cards.
-function StepScreen({ i, ui }) {
-  const rate = (n) => ui.rate.replace('{n}', n)
-  switch (i) {
-    case 0:
-      return (
-        <div className="scr">
-          <p className="scr__label">{ui.request}</p>
-          <dl className="scr__fields">
-            <div><dt>{ui.subject}</dt><dd>{ui.subjectVal}</dd></div>
-            <div><dt>{ui.level}</dt><dd>{ui.levelVal}</dd></div>
-            <div><dt>{ui.exam}</dt><dd>{ui.examVal}</dd></div>
-          </dl>
-        </div>
-      )
-    case 1:
-      return (
-        <div className="scr">
-          <p className="scr__label">{ui.shortlist}</p>
-          <ul className="scr__people">
-            {[['AR', 'Ayesha R.', '2,000'], ['BS', 'Bilal S.', '1,800'], ['ZM', 'Zara M.', '2,500']].map(([ini, name, n]) => (
-              <li key={ini}><span className="scr__av">{ini}</span><span dir="ltr">{name}</span><b>{rate(n)}</b></li>
-            ))}
-          </ul>
-        </div>
-      )
-    case 2:
-      return (
-        <div className="scr">
-          <p className="scr__label">{ui.trial}</p>
-          <ul className="scr__days">
-            {ui.days.map((d, k) => <li key={d} className={k === 2 ? 'is-on' : ''}>{d}</li>)}
-          </ul>
-          <p className="scr__time">{ui.time}</p>
-        </div>
-      )
-    case 3:
-      return (
-        <div className="scr scr--call">
-          <p className="scr__label"><span className="scr__dot" aria-hidden="true" />{ui.live}</p>
-          <div className="scr__tiles">
-            <span className="scr__tile">AR</span>
-            <span className="scr__tile scr__tile--you">S</span>
-          </div>
-        </div>
-      )
-    case 4:
-      return (
-        <div className="scr">
-          <p className="scr__label">{ui.note}</p>
-          <p className="scr__note">{ui.noteBody}</p>
-        </div>
-      )
-    default:
-      return (
-        <div className="scr">
-          <p className="scr__label">{ui.score}</p>
-          <p className="scr__score">78<small>%</small></p>
-          <p className="scr__sub">{ui.up}</p>
-          <div className="scr__bars" aria-hidden="true">
-            {[52, 58, 66, 78].map(v => <i key={v} style={{ height: `${v}%` }} />)}
-          </div>
-        </div>
-      )
-  }
-}
-
-function Journey({ data, ui }) {
-  const mid = (data.steps.length - 1) / 2
+// How it works as three cards, each with a small picture of that step (after Preply).
+function Works({ data }) {
+  const scores = [54, 61, 66, 73, 81]
   return (
-    <section className="section journey" aria-labelledby="journey-title">
+    <section className="section works" aria-labelledby="works-title">
       <div className="container">
-        <h2 id="journey-title" className="t-title journey__title">{data.title}</h2>
+        <h2 id="works-title" className="works__title">{data.title}</h2>
+        <ol className="works__grid">
+          {data.steps.map((step, i) => (
+            <li key={step.title} className={`works__card works__card--${i + 1}`}>
+              <span className="works__num" aria-hidden="true">{i + 1}</span>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+              <div className="works__visual" aria-hidden="true">
+                {i === 0 && (
+                  <div className="tcards">
+                    {data.tutors.map(tu => (
+                      <div key={tu.name} className="tcard">
+                        <span className="tcard__avatar">{tu.name.split(' ').map(w => w[0]).join('')}</span>
+                        <span className="tcard__body">
+                          <strong dir="ltr">{tu.name}</strong>
+                          <small><RiGraduationCapLine /> {tu.subject}</small>
+                          <small><RiTranslate2 /> {tu.langs}</small>
+                        </span>
+                        <span className="tcard__meta">
+                          <b><RiStarFill /> {tu.rating}</b>
+                          <small>{tu.rate}</small>
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                {i === 1 && (
+                  <div className="call">
+                    <img src="/video/hero.webp" alt="" loading="lazy" />
+                    <span className="call__live">{data.live}</span>
+                    <img className="call__self" src="/img/pk-reading.webp" alt="" loading="lazy" />
+                  </div>
+                )}
+                {i === 2 && (
+                  <div className="progress">
+                    <p className="progress__label">{data.paper}</p>
+                    <div className="progress__bars">
+                      {scores.map((v, k) => (
+                        <span key={k} className="progress__bar" style={{ '--v': v }}>
+                          <b>{v}%</b>
+                          <small>{data.weeks[k]}</small>
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
-      <ol className="fan">
-        {data.steps.map((s, i) => (
-          <li key={s.pill} className="fan__card" style={{ '--d': i - mid }}>
-            <StepScreen i={i} ui={ui} />
-            <div className="fan__text">
-              <h3>{s.pill}</h3>
-              <p>{s.body}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-      <p className="container journey__note">{ui.example}</p>
     </section>
   )
 }
@@ -260,21 +221,21 @@ function Who({ data }) {
   )
 }
 
-function Questions({ data }) {
+// One clean list of questions that open in place (after Maqsad).
+function Questions({ data, items }) {
   return (
-    <section className="section questions" aria-labelledby="q-title">
-      <div className="container">
-        <h2 id="q-title" className="t-title questions__title">{data.title}</h2>
-        <ul className="questions__grid">
-          {data.items.map(item => (
-            <li key={item.tag} className="qcard">
-              <p className="qcard__tag">{item.tag}</p>
-              <p className="qcard__q">{item.quote}</p>
-              <p className="qcard__a">{item.answer}</p>
-            </li>
+    <section className="section faqs" aria-labelledby="q-title">
+      <div className="container faqs__inner">
+        <h2 id="q-title" className="faqs__title">{data.titleA} <em>{data.titleEm}</em></h2>
+        <div className="faqs__list">
+          {items.slice(0, 6).map(item => (
+            <details key={item.q} className="faqs__item">
+              <summary>{item.q}<RiArrowDownSLine aria-hidden="true" /></summary>
+              <p>{item.a}</p>
+            </details>
           ))}
-        </ul>
-        <Link to="/plans#faq" className="link-arrow questions__more">{data.more} <RiArrowRightLine aria-hidden="true" /></Link>
+        </div>
+        <Link to="/plans#faq" className="link-arrow faqs__more">{data.more} <RiArrowRightLine aria-hidden="true" /></Link>
       </div>
     </section>
   )
@@ -304,16 +265,16 @@ export default function Home() {
 
   return (
     <div>
-      <Hero h={h.hero} />
-      <Institutes label={h.marquee} note={h.marqueeNote} />
+      <Hero h={h.hero} stats={h.about.stats} />
+      <Institutes label={h.marquee} />
       <Statement about={h.about} />
       <Exams data={h.exams} levels={t.levels} subjectCount={t.nav.subjectCount} />
-      <Journey data={h.journey} ui={h.ui} />
+      <Works data={h.works} />
       <Who data={h.why} />
       <TeamShowcase>
         <Link to="/about" className="link-arrow tshow__more">{t.about.team.more} <RiArrowRightLine aria-hidden="true" /></Link>
       </TeamShowcase>
-      <Questions data={h.testimonials} />
+      <Questions data={h.faq} items={t.how.faq.items} />
       <Closing words={h.closing} />
     </div>
   )

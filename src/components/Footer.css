@@ -1,14 +1,12 @@
-/* dark and typographic: labelled link groups, a philosophy note, a big wordmark with blocks */
+/* dark and typographic: link groups with headings on top, a philosophy note, a big wordmark */
 .footer {
   margin-top: clamp(24px, 4vw, 48px); padding-block: clamp(48px, 7vw, 80px) 28px;
   background: #0d1424; color: rgb(255 255 255 / 58%);
 }
 .footer :focus-visible { outline-color: var(--sky); }
-.footer__groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 24px; }
-.footer__group { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-content: start; }
-.footer__group--contact { grid-column: 4; margin-top: -8px; }
-.footer__group--legal { grid-column: 4; grid-row: 1; }
-.footer__label { font-family: var(--font-display); font-size: 1.0625rem; font-weight: 500; letter-spacing: -0.01em; color: #fff; }
+.footer__groups { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 40px 24px; }
+.footer__group { display: grid; gap: 16px; align-content: start; }
+.footer__label { padding-bottom: 12px; border-bottom: 1px solid rgb(255 255 255 / 14%); font-family: var(--font-display); font-size: 1.0625rem; font-weight: 500; letter-spacing: -0.01em; color: #fff; }
 .footer__group ul { display: grid; gap: 6px; }
 .footer__group :is(a, button, span) { font-size: 1.0625rem; color: rgb(255 255 255 / 58%); transition: color .15s var(--ease); text-align: start; }
 .footer__group :is(a, button):hover { color: #fff; }
@@ -17,20 +15,17 @@
 .footer__philosophy { max-width: 460px; }
 .footer__philosophy p { margin-top: 16px; font-size: 1.0625rem; line-height: 1.5; }
 
-.footer__mark { display: grid; gap: clamp(10px, 1.4vw, 20px); }
-.footer__row { display: flex; align-items: center; gap: clamp(12px, 1.6vw, 24px); height: clamp(48px, 6vw, 92px); }
-.footer__word { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.055em; line-height: 1; font-size: clamp(3.4rem, 7.4vw, 7.25rem); color: #f2f5fa; }
-.footer__bar { flex: 1; height: 82%; background: #e8eef8; border-radius: 2px; }
-.footer__row img { height: 100%; width: auto; }
+.footer__mark { display: flex; align-items: center; justify-content: flex-end; gap: clamp(16px, 2vw, 28px); }
+.footer__mark img { height: clamp(56px, 7vw, 110px); width: auto; }
+.footer__word { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.055em; line-height: 1; font-size: clamp(3.4rem, 9vw, 9rem); color: #f2f5fa; }
 
 .footer__legal { margin-top: 40px; padding-top: 20px; border-top: 1px solid rgb(255 255 255 / 10%); font-size: 0.8125rem; color: rgb(255 255 255 / 42%); }
 
 @media (max-width: 1100px) {
-  .footer__groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .footer__group--legal, .footer__group--contact { grid-column: auto; grid-row: auto; margin: 0; }
+  .footer__groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .footer__mark { justify-content: flex-start; }
   .footer__bottom { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
-  .footer__groups { grid-template-columns: minmax(0, 1fr); }
-  .footer__group { grid-template-columns: 104px minmax(0, 1fr); }
+  .footer__groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

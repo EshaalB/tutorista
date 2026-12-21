@@ -1,13 +1,49 @@
 import { useState, useEffect, useRef } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
 import {
-  RiMenuLine, RiCloseLine, RiArrowDownSLine, RiSearchLine,
+  RiMenuLine, RiCloseLine, RiArrowDownSLine, RiSearchLine, RiGlobalLine, RiQuestionLine, RiLoginBoxLine, RiCheckLine,
 } from 'react-icons/ri'
 import { catalog, requestLink, subjectName } from '../content/site'
 import { useLang, languages } from '../i18n'
 import SearchDialog from './SearchDialog'
 import { useAuthModal } from '../auth'
 import './Navbar.css'
+
+// Language menu like Preply's: a globe, the current language and a chevron.
+function LangMenu({ className = '' }) {
+  const { lang, setLang, t } = useLang()
+  const [open, setOpen] = useState(false)
+  const ref = useRef(null)
+  const current = languages.find(l => l.id === lang)
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e) => { if (e.key === 'Escape') setOpen(false) }
+    const onClick = (e) => { if (!ref.current?.contains(e.target)) setOpen(false) }
+    document.addEventListener('keydown', onKey)
+    document.addEventListener('pointerdown', onClick)
+    return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('pointerdown', onClick) }
+  }, [open])
+
+  return (
+    <div className={`langmenu ${className}`} ref={ref}>
+      <button type="button" className="langmenu__btn" aria-expanded={open} aria-haspopup="true" aria-label={`${t.nav.language}: ${current.name}`} onClick={() => setOpen(o => !o)}>
+        <RiGlobalLine aria-hidden="true" /><span lang={current.htmlLang}>{current.name}</span><RiArrowDownSLine aria-hidden="true" className="langmenu__chev" />
+      </button>
+      {open && (
+        <ul className="langmenu__list">
+          {languages.map(l => (
+            <li key={l.id}>
+              <button type="button" lang={l.htmlLang} aria-current={l.id === lang || undefined} onClick={() => { setLang(l.id); setOpen(false) }}>
+                {l.name}{l.id === lang && <RiCheckLine aria-hidden="true" />}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+}
 
 // One compact toggle: shows the language you would switch to.
 function LangSwitch({ className = '' }) {
@@ -153,12 +189,13 @@ export default function Navbar() {
         </nav>
 
         <div className="nav__actions">
-          <button type="button" className="nav__search" onClick={openSearch} aria-label={t.nav.searchLabel}>
-            <RiSearchLine aria-hidden="true" />
+          <LangMenu className="nav__lang" />
+          <Link to="/plans#faq" className="nav__help" aria-label={t.nav.help} title={t.nav.help}>
+            <RiQuestionLine aria-hidden="true" />
+          </Link>
+          <button type="button" className="nav__cta nav__login" onClick={() => auth.open('login')}>
+            <RiLoginBoxLine aria-hidden="true" /> {t.nav.login}
           </button>
-          <LangSwitch className="nav__lang" />
-          <button type="button" className="nav__link nav__teach" onClick={() => auth.open('login')}>{t.nav.login}</button>
-          <Link to="/contact" className="btn btn--primary nav__cta">{t.nav.find}</Link>
           <button
             className="nav__burger"
             aria-expanded={open}
