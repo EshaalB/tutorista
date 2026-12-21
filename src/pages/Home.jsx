@@ -1,8 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { RiArrowRightLine } from 'react-icons/ri'
+import { RiArrowRightLine, RiPauseFill, RiPlayFill } from 'react-icons/ri'
 import { useLang } from '../i18n'
-import TactileHighlight from '../components/ui/tactile-highlight'
+import { useMotionAllowed } from '../a11y'
 import LogoMarquee from '../components/LogoMarquee'
 import DragScroller from '../components/DragScroller'
 import Tabs from '../components/Tabs'
@@ -10,52 +10,165 @@ import { PhotoTile } from '../components/Motifs'
 import { usePageMeta } from '../hooks/usePageMeta'
 import './Home.css'
 
-// Real classroom photos scattered around the headline like prints on a desk.
-// x and y place each print's centre as a share of the stage; r tilts it.
-const prints = [
-  { src: '/img/pk-classroom', x: 11, y: 20, w: 200, r: -6 },
-  { src: '/img/pk-notes', x: 21, y: 58, w: 150, r: 5 },
-  { src: '/img/pk-reading', x: 8, y: 84, w: 170, r: -3 },
-  { src: '/img/pk-lab', x: 88, y: 16, w: 180, r: 5 },
-  { src: '/img/pk-uniform', x: 80, y: 52, w: 140, r: -5 },
-  { src: '/img/pk-class-wide', x: 91, y: 82, w: 210, r: 3 },
-]
-
+// forpeople-style hero: classroom footage behind one large line at a time. The lines sit
+// on a sideways track, the next ones faded at the edges, and move along every few seconds.
+// Rotation pauses on hover or focus, has its own pause button (WCAG 2.2.2), and never
+// starts on its own with reduced motion or Lite mode.
 function Hero({ h }) {
+  const motionOk = useMotionAllowed()
+  const [active, setActive] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const [held, setHeld] = useState(false)
+  const n = h.lines.length
+  const running = motionOk && !paused && !held
+
+  useEffect(() => {
+    if (!running) return
+    const id = setInterval(() => setActive(a => (a + 1) % n), 4200)
+    return () => clearInterval(id)
+  }, [running, n])
+
+  const videoRef = useRef(null)
+  useEffect(() => {
+    const v = videoRef.current
+    if (!v) return
+    if (motionOk && !paused) v.play().catch(() => {})
+    else v.pause()
+  }, [motionOk, paused])
+
   return (
-    <section className="chero" aria-labelledby="hero-title">
-      <div className="chero__prints" aria-hidden="true">
-        {prints.map((p, i) => (
-          <img
-            key={p.src}
-            className="chero__print"
-            src={`${p.src}-s.webp`}
-            alt=""
-            width="480"
-            height="360"
-            fetchPriority={i < 2 ? 'high' : undefined}
-            style={{ '--x': `${p.x}%`, '--y': `${p.y}%`, '--w': `${p.w}px`, '--r': `${p.r}deg`, '--i': i }}
-          />
-        ))}
-      </div>
-      <div className="container chero__inner">
-        <p className="chero__kicker">{h.kicker}</p>
-        <h1 id="hero-title" className="chero__title">
-          <span>{h.titleA}</span> <span className="chero__accent">{h.titleB}</span>
+    <section className="fhero" aria-labelledby="hero-title">
+      <video
+        ref={videoRef}
+        className="fhero__video"
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        poster="/video/hero.webp"
+        aria-label={h.videoAlt}
+      >
+        <source src="/video/hero-mobile.mp4" type="video/mp4" media="(max-width: 640px)" />
+        <source src="/video/hero.mp4" type="video/mp4" />
+      </video>
+      <div className="fhero__shade" aria-hidden="true" />
+
+      <div className="container fhero__inner">
+        <h1 id="hero-title" className="fhero__title">
+          <span className="fhero__dot" aria-hidden="true" />
+          {h.titleA} <span className="fhero__gold">{h.titleB}</span>
         </h1>
-        <p className="chero__lead">{h.lead}</p>
-        <div className="chero__actions">
-          <Link to="/contact" className="btn btn--primary">{h.cta} <RiArrowRightLine aria-hidden="true" /></Link>
-          <Link to="/services" className="btn btn--ghost">{h.secondary}</Link>
+
+        <div
+          className="fhero__lines"
+          role="group"
+          aria-roledescription="carousel"
+          aria-label={h.linesLabel}
+          onPointerEnter={() => setHeld(true)}
+          onPointerLeave={() => setHeld(false)}
+          onFocus={() => setHeld(true)}
+          onBlur={() => setHeld(false)}
+        >
+          {h.lines.map((line, i) => {
+            let off = (i - active + n) % n
+            if (off > n / 2) off -= n
+            return (
+              <p
+                key={line}
+                className={`fhero__line ${Math.abs(off) > 1 ? 'is-far' : ''}`}
+                style={{ '--off': off }}
+                aria-hidden={off !== 0}
+              >
+                {line}
+              </p>
+            )
+          })}
         </div>
-        <dl className="chero__facts">
-          {h.stats.map(s => (
-            <div key={s.label}>
-              <dt>{s.num}</dt>
-              <dd>{s.label}</dd>
-            </div>
+
+        <p className="fhero__lead">{h.lead}</p>
+        <div className="fhero__actions">
+          <Link to="/contact" className="btn btn--gold">{h.cta} <RiArrowRightLine aria-hidden="true" /></Link>
+          <Link to="/services" className="btn fhero__ghost">{h.secondary}</Link>
+        </div>
+
+        <div className="fhero__controls">
+          {h.lines.map((line, i) => (
+            <button
+              key={line}
+              type="button"
+              className={`fhero__pip ${i === active ? 'is-active' : ''}`}
+              aria-label={h.showLine.replace('{n}', i + 1)}
+              aria-current={i === active}
+              onClick={() => setActive(i)}
+            />
           ))}
-        </dl>
+          {motionOk && (
+            <button type="button" className="fhero__pause" onClick={() => setPaused(p => !p)} aria-label={paused ? h.play : h.pause}>
+              {paused ? <RiPlayFill aria-hidden="true" /> : <RiPauseFill aria-hidden="true" />}
+            </button>
+          )}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+// Casa Momo-style statement: the sentence lights up word by word as it scrolls through
+// the screen, then a classroom photo opens out from an arched window. Both read one
+// scroll value, --p (0 to 1), written straight to the element, so React never re-renders.
+function useScrollProgress(ref, { start = 0.85, end = 0.25 } = {}) {
+  const motionOk = useMotionAllowed()
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    if (!motionOk) { el.style.setProperty('--p', 1); return }
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const r = el.getBoundingClientRect()
+      const vh = window.innerHeight
+      const p = (vh * start - r.top) / (vh * start - vh * end + r.height * 0.4)
+      el.style.setProperty('--p', Math.min(1, Math.max(0, p)).toFixed(3))
+    }
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update) }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [ref, motionOk, start, end])
+}
+
+function Statement({ about, photoAlt }) {
+  const words = useRef(null)
+  const photo = useRef(null)
+  useScrollProgress(words)
+  useScrollProgress(photo, { start: 1, end: 0.15 })
+
+  const parts = [
+    ...about.before.split(' ').map(w => [w, false]),
+    ...about.em.split(' ').map(w => [w, true]),
+    ...about.after.split(' ').map(w => [w, false]),
+  ]
+
+  return (
+    <section className="section statement" aria-labelledby="statement-label">
+      <div className="container">
+        <p id="statement-label" className="intro__label">{about.label}</p>
+        <p className="statement__text" ref={words} style={{ '--n': parts.length }}>
+          <span className="sr-only">{about.before} {about.em} {about.after}</span>
+          <span aria-hidden="true">
+            {parts.map(([w, em], i) => (
+              <span key={i} className={`statement__word ${em ? 'is-em' : ''}`} style={{ '--i': i }}>{w} </span>
+            ))}
+          </span>
+        </p>
+        <figure className="statement__photo" ref={photo}>
+          <img src="/img/pk-class-wide.webp" alt={photoAlt} width="800" height="533" loading="lazy" />
+        </figure>
       </div>
     </section>
   )
@@ -178,14 +291,7 @@ export default function Home() {
 
       <LogoMarquee />
 
-      <section className="section who">
-        <div className="container who__grid">
-          <p className="intro__label">{h.about.label}</p>
-          <p className="who__text">
-            {h.about.before} <TactileHighlight direction="left" delay={0.2}>{h.about.em}</TactileHighlight> {h.about.after}
-          </p>
-        </div>
-      </section>
+      <Statement about={h.about} photoAlt={h.hero.photoAlt} />
 
       <Journey data={h.journey} />
       <Why data={h.why} />

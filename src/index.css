@@ -127,7 +127,7 @@ ul, ol { list-style: none; }
 img, svg, video { display: block; max-width: 100%; }
 input, select, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.section--blue :focus-visible, .footer :focus-visible, .journey-map :focus-visible { outline-color: var(--gold); }
+.section--blue :focus-visible, .footer :focus-visible, .fhero :focus-visible, .nav--overlay :focus-visible, .journey-map :focus-visible { outline-color: var(--gold); }
 ::selection { background: var(--gold); color: var(--ink); }
 
 .skip-link {
