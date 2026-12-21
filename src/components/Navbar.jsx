@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
 import {
-  RiMenuLine, RiCloseLine, RiArrowDownSLine, RiSearchLine, RiGlobalLine, RiQuestionLine, RiLoginBoxLine, RiCheckLine,
+  RiMenuLine, RiCloseLine, RiArrowDownSLine, RiSearchLine, RiGlobalLine, RiQuestionLine, RiCheckLine,
 } from 'react-icons/ri'
 import { catalog, requestLink, subjectName } from '../content/site'
 import { useLang, languages } from '../i18n'
@@ -194,7 +194,7 @@ export default function Navbar() {
             <RiQuestionLine aria-hidden="true" />
           </Link>
           <button type="button" className="nav__cta nav__login" onClick={() => auth.open('login')}>
-            <RiLoginBoxLine aria-hidden="true" /> {t.nav.login}
+            {t.nav.login}
           </button>
           <button
             className="nav__burger"

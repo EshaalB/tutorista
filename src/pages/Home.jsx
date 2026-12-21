@@ -79,15 +79,12 @@ function Institutes({ label }) {
 // other (after Preply's "Become a tutor").
 function Join({ data }) {
   const [role, setRole] = useState('student')
-  const d = data[role]
-  const to = role === 'student' ? requestLink() : requestLink({ role: 'tutor' })
-  const more = role === 'student' ? '/plans' : '/plans#faq'
   return (
     <section className="section join" aria-labelledby="join-title">
       <div className="container">
         <div className="join__card" data-reveal>
           <div className="join__media" aria-hidden="true">
-            <img key={role} src={role === 'student' ? '/img/pk-uniform.webp' : '/video/hero.webp'} alt="" loading="lazy" />
+            <img key={role} className="join__img" src={role === 'student' ? '/img/pk-uniform.webp' : '/video/hero.webp'} alt="" loading="lazy" />
           </div>
           <div className={`join__panel join__panel--${role}`}>
             <div className="join__switch" role="tablist" aria-label={data.label}>
@@ -97,14 +94,22 @@ function Join({ data }) {
                 </button>
               ))}
             </div>
-            <div className="join__body" key={role} role="tabpanel">
-              <h2 id="join-title" className="join__title">{d.title}</h2>
-              <p className="join__text">{d.body}</p>
-              <ul className="join__points">
-                {d.points.map(p => <li key={p}>{p}</li>)}
-              </ul>
-              <Link to={to} className="btn join__cta">{d.cta} <RiArrowRightLine aria-hidden="true" /></Link>
-              <Link to={more} className="join__link">{d.link}</Link>
+            <div className="join__bodies">
+              {['student', 'tutor'].map(r => {
+                const d = data[r]
+                const on = r === role
+                return (
+                  <div key={r} className={`join__body ${on ? 'is-on' : ''}`} role="tabpanel" aria-hidden={!on} inert={!on}>
+                    <h2 id={on ? 'join-title' : undefined} className="join__title">{d.title}</h2>
+                    <p className="join__text">{d.body}</p>
+                    <ul className="join__points">
+                      {d.points.map(p => <li key={p}>{p}</li>)}
+                    </ul>
+                    <Link to={r === 'student' ? requestLink() : requestLink({ role: 'tutor' })} className="btn join__cta">{d.cta} <RiArrowRightLine aria-hidden="true" /></Link>
+                    <Link to={r === 'student' ? '/plans' : '/plans#faq'} className="join__link">{d.link}</Link>
+                  </div>
+                )
+              })}
             </div>
           </div>
         </div>
