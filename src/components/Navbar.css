@@ -11,8 +11,8 @@
 .nav.nav--overlay :is(.nav__brand, .nav__link, .nav__burger, .lang) { color: rgb(255 255 255 / 86%); }
 .nav.nav--overlay :is(.nav__brand, .nav__burger, .nav__link:hover, .nav__link.active, .mega__trigger[aria-expanded='true'], .lang:hover) { color: #fff; }
 .nav.nav--overlay .lang:hover { background: rgb(255 255 255 / 14%); }
-.nav--overlay .nav__search { background: rgb(255 255 255 / 14%); color: #fff; }
-.nav--overlay .nav__search:hover { background: rgb(255 255 255 / 24%); }
+.nav--overlay .nav__search { color: rgb(255 255 255 / 86%); }
+.nav--overlay .nav__search:hover { color: #fff; background: rgb(255 255 255 / 14%); }
 .nav--overlay .nav__cta { background: #fff; color: var(--ink); border-radius: 999px; }
 .nav--overlay .nav__cta:hover { background: var(--sky-100); }
 .nav--overlay :focus-visible { outline-color: #fff; }
@@ -45,11 +45,11 @@
 
 .nav__actions { margin-inline-start: auto; display: flex; align-items: center; gap: 6px; }
 .nav__search {
-  width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%;
-  background: var(--tint); color: var(--ink); transition: background-color .15s var(--ease);
+  width: 40px; height: 40px; display: grid; place-items: center; border-radius: var(--r-btn);
+  color: var(--muted); transition: color .15s var(--ease), background-color .15s var(--ease);
 }
-.nav__search:hover { background: var(--tint-2); }
-.nav__search svg { width: 18px; height: 18px; }
+.nav__search:hover { color: var(--ink); background: var(--tint); }
+.nav__search svg { width: 20px; height: 20px; }
 .nav__cta { min-height: 40px; padding: 8px 18px; font-size: 0.9375rem; margin-inline-start: 6px; }
 .nav__burger { display: none; width: 40px; height: 40px; align-items: center; justify-content: center; border-radius: 50%; color: var(--ink); }
 
@@ -58,46 +58,24 @@
 .lang:hover { color: var(--ink); background: var(--tint); }
 .lang:active { transform: scale(.97); }
 
-/* subjects panel: level cards and their subjects on the left, shortcuts on the right */
-.mega { position: static; }
-.nav__inner { position: relative; }
+/* subjects: a light dropdown under its trigger */
+.mega { position: relative; }
 .mega__panel {
-  position: absolute; top: calc(100% + 8px); inset-inline: var(--gutter);
-  display: grid; grid-template-columns: minmax(0, 1fr) 300px;
-  background: var(--paper); border-radius: var(--r-box); box-shadow: var(--shadow-2), 0 0 0 1px var(--hairline);
-  overflow: hidden; color: var(--ink);
-  animation: mega-in .2s var(--ease);
+  position: absolute; top: calc(100% + 10px); inset-inline-start: -8px; width: 520px;
+  display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 4px; padding: 8px;
+  background: var(--paper); border-radius: 16px; box-shadow: 0 16px 40px -12px rgb(18 31 61 / 22%), 0 0 0 1px var(--hairline);
+  color: var(--ink); animation: mega-in .18s var(--ease);
 }
-@keyframes mega-in { from { opacity: 0; transform: translateY(-6px); } }
-.mega__heading { font-size: var(--step--1); color: var(--muted); margin-bottom: 12px; }
-.mega__main { padding: 24px; }
-.mega__levels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
-.mega__level {
-  width: 100%; height: 100%; display: grid; justify-items: start; align-content: start; gap: 4px;
-  padding: 14px; border-radius: 12px; text-align: start; transition: background-color .15s var(--ease);
-}
-.mega__level:hover, .mega__level.is-active { background: var(--ivory); }
-.mega__icon { display: grid; place-items: center; width: 32px; height: 32px; margin-bottom: 10px; border-radius: 8px; background: var(--tint); color: var(--ink); }
-.mega__level.is-active .mega__icon { background: var(--cobalt); color: #fff; }
-.mega__icon svg { width: 18px; height: 18px; }
-.mega__level strong { font-weight: 500; color: var(--ink); }
-.mega__level small { font-size: 0.8125rem; line-height: 1.4; color: var(--muted); }
-.mega__level .mega__count { margin-top: 4px; font-variant-numeric: tabular-nums; }
-.mega__subjects { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--hairline); animation: mega-list .2s var(--ease); }
+@keyframes mega-in { from { opacity: 0; transform: translateY(-4px); } }
+.mega__levels { display: grid; gap: 2px; }
+.mega__level { display: grid; gap: 1px; padding: 10px 12px; border-radius: 10px; transition: background-color .15s var(--ease); }
+.mega__level.is-active { background: var(--cream); }
+.mega__level strong { font-weight: 500; font-size: 0.9375rem; color: var(--ink); }
+.mega__level small { font-size: 0.8125rem; color: var(--muted); }
+.mega__subjects { display: grid; align-content: start; padding: 6px 8px; border-inline-start: 1px solid var(--hairline); animation: mega-list .2s var(--ease); }
 @keyframes mega-list { from { opacity: 0; } }
-.mega__subjects a { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 6px 12px; border-radius: 8px; background: var(--tint); font-size: 0.9375rem; color: var(--ink); transition: background-color .15s var(--ease), color .15s var(--ease); }
-.mega__subjects a:hover { background: var(--cobalt-50); color: var(--cobalt); }
-.mega__subjects .mega__all { background: none; color: var(--cobalt); }
-.mega__subjects .mega__all:hover { background: var(--cobalt-50); }
-:dir(rtl) .mega__all svg { transform: scaleX(-1); }
-
-.mega__side { padding: 24px; background: var(--ivory); }
-.mega__side ul { display: grid; gap: 2px; }
-.mega__shortcut { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; margin-inline: -12px; border-radius: 12px; transition: background-color .15s var(--ease); }
-.mega__shortcut:hover { background: var(--paper); }
-.mega__shortcut svg { flex: none; width: 18px; height: 18px; margin-top: 3px; color: var(--cobalt); }
-.mega__shortcut strong { display: block; font-weight: 500; color: var(--ink); }
-.mega__shortcut small { display: block; font-size: 0.8125rem; color: var(--muted); }
+.mega__subjects a { display: block; padding: 5px 8px; border-radius: 8px; font-size: 0.9375rem; color: var(--muted); transition: color .15s var(--ease), background-color .15s var(--ease); }
+.mega__subjects a:hover { color: var(--ink); background: var(--tint); }
 
 /* full-screen menu: large words on the left, a classroom photo on the right */
 .nav__mobile {
@@ -134,8 +112,6 @@
 .nav__mobile-photo img { width: 100%; height: 100%; object-fit: cover; }
 
 @media (max-width: 1240px) {
-  .mega__panel { grid-template-columns: minmax(0, 1fr); }
-  .mega__side { display: none; }
 }
 @media (max-width: 1100px) {
   .nav__desktop, .nav__lang, .nav__teach { display: none; }

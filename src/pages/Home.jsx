@@ -12,8 +12,8 @@ import TeamShowcase from '../components/TeamShowcase'
 import { usePageMeta } from '../hooks/usePageMeta'
 import './Home.css'
 
-// One calm photo, the promise on the quiet side of it, two actions, and three plain
-// promises along the bottom edge.
+// One calm photo, the promise on the quiet side of it, one action, and three short
+// explanations of what you can count on along the bottom edge.
 function Hero({ h }) {
   return (
     <section className="phero" aria-labelledby="hero-title">
@@ -22,40 +22,44 @@ function Hero({ h }) {
       </div>
       <div className="container phero__inner">
         <div className="phero__body">
-          <p className="phero__kicker">{h.kicker}</p>
           <h1 id="hero-title" className="phero__title">
             <span>{h.titleA}</span> <span className="phero__soft">{h.titleB}</span>
           </h1>
           <p className="phero__lead">{h.lead}</p>
           <div className="phero__actions">
-            <Link to={requestLink()} className="btn phero__btn phero__btn--main">{h.cta}</Link>
-            <Link to="/services" className="btn phero__btn phero__btn--soft">{h.secondary}</Link>
+            <Link to={requestLink()} className="btn phero__btn phero__btn--main">{h.cta} <RiArrowRightLine aria-hidden="true" /></Link>
           </div>
         </div>
         <ul className="phero__promises">
-          {h.promises.map(p => <li key={p}>{p}</li>)}
+          {h.points.map(p => <li key={p.title}><strong>{p.title}</strong><span>{p.body}</span></li>)}
         </ul>
       </div>
     </section>
   )
 }
 
-// Boards, universities and tests, each in the same size tile so no logo shouts louder.
+// Boards, universities and tests in a slow marquee that fades out at the edges. The list
+// is drawn twice so the loop is seamless; the copy is hidden from screen readers.
 function Institutes({ label, note }) {
+  const row = (copy) => (
+    <ul className="marquee__group" aria-hidden={copy || undefined}>
+      {examLogos.map(l => (
+        <li key={l.src} className="marquee__item" title={l.alt}>
+          <img src={l.src} alt={copy ? '' : l.alt} loading="lazy" />
+          <span dir="ltr">{l.name}</span>
+        </li>
+      ))}
+    </ul>
+  )
   return (
     <section className="institutes" aria-labelledby="inst-title">
       <div className="container">
         <h2 id="inst-title" className="institutes__label">{label}</h2>
-        <ul className="institutes__grid">
-          {examLogos.map(l => (
-            <li key={l.src} className="institutes__tile" title={l.alt}>
-              <span className="institutes__logo"><img src={l.src} alt="" loading="lazy" /></span>
-              <span className="institutes__name" dir="ltr">{l.name}</span>
-            </li>
-          ))}
-        </ul>
-        <p className="institutes__note">{note}</p>
       </div>
+      <div className="marquee">
+        <div className="marquee__track">{row(false)}{row(true)}</div>
+      </div>
+      <p className="institutes__note container">{note}</p>
     </section>
   )
 }
@@ -270,7 +274,7 @@ function Questions({ data }) {
             </li>
           ))}
         </ul>
-        <Link to="/services#faq" className="link-arrow questions__more">{data.more} <RiArrowRightLine aria-hidden="true" /></Link>
+        <Link to="/plans#faq" className="link-arrow questions__more">{data.more} <RiArrowRightLine aria-hidden="true" /></Link>
       </div>
     </section>
   )

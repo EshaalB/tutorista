@@ -9,8 +9,8 @@ const team = [
   { id: 'eesha', name: 'Eesha Irfan' },
 ]
 
-// The people, listed on the left; their portraits sit on light-blue squares over a large
-// "Our team" on the right. Pointing at, focusing or tapping a name brings its portrait forward.
+// The people, listed on the left; their four portraits sit together over a large "Our team"
+// on the right. The one you point at, focus or tap stays in colour and the others go grey.
 export default function TeamShowcase({ headingLevel = 'h2', children }) {
   const { t } = useLang()
   const data = t.about.team
@@ -47,15 +47,18 @@ export default function TeamShowcase({ headingLevel = 'h2', children }) {
 
         <div className="tshow__stage" aria-hidden="true">
           <p className="tshow__big"><span>{data.big[0]}</span><span>{data.big[1]}</span></p>
-          {team.map((m, i) => (
-            <figure
-              key={m.id}
-              className={`tshow__photo tshow__photo--${i + 1} ${active === m.id ? 'is-active' : ''}`}
-              onPointerEnter={() => setActive(m.id)}
-            >
-              <img src={`/founders/${m.id}.webp`} alt="" width="520" height="520" loading="lazy" />
-            </figure>
-          ))}
+          <div className="tshow__photos">
+            {team.map(m => (
+              <figure
+                key={m.id}
+                className={`tshow__photo ${active === m.id ? 'is-active' : ''}`}
+                onPointerEnter={() => setActive(m.id)}
+              >
+                <img src={`/founders/${m.id}.webp`} alt="" width="520" height="520" loading="lazy" />
+                <figcaption dir="ltr">{m.name.split(' ')[0]}</figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       </div>
     </section>

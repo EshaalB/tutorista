@@ -1,9 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
 import {
-  RiMenuLine, RiCloseLine, RiArrowDownSLine, RiArrowRightSLine, RiSearchLine,
-  RiBookOpenLine, RiGraduationCapLine, RiTrophyLine, RiTranslate2,
-  RiUserSearchLine, RiPriceTag3Line, RiQuestionLine, RiUserStarLine,
+  RiMenuLine, RiCloseLine, RiArrowDownSLine, RiSearchLine,
 } from 'react-icons/ri'
 import { catalog, requestLink, subjectName } from '../content/site'
 import { useLang, languages } from '../i18n'
@@ -23,10 +21,8 @@ function LangSwitch({ className = '' }) {
   )
 }
 
-const levelIcons = { cambridge: RiBookOpenLine, board: RiGraduationCapLine, entry: RiTrophyLine, language: RiTranslate2 }
-
-// Sphere-style panel: level cards on the left (hover or focus one to see its subjects
-// underneath), shortcuts on the right. Opens on click or hover; Esc and outside clicks close it.
+// A light dropdown: the four levels on the left, the subjects of the one you point at
+// on the right as plain links. Opens on click or hover; Esc and outside clicks close it.
 function SubjectsMenu() {
   const { t, lang } = useLang()
   const [open, setOpen] = useState(false)
@@ -53,13 +49,6 @@ function SubjectsMenu() {
   }
 
   const group = catalog.find(c => c.id === active)
-  const q = t.nav.quick
-  const shortcuts = [
-    { to: '/contact', icon: RiUserSearchLine, label: q.request, desc: q.requestDesc },
-    { to: '/plans', icon: RiPriceTag3Line, label: q.plans, desc: q.plansDesc },
-    { to: '/services#faq', icon: RiQuestionLine, label: q.faq, desc: q.faqDesc },
-    { to: requestLink({ role: 'tutor' }), icon: RiUserStarLine, label: q.teach, desc: q.teachDesc },
-  ]
 
   return (
     <div className="mega" ref={ref} onPointerEnter={hover(true)} onPointerLeave={hover(false)}>
@@ -68,53 +57,26 @@ function SubjectsMenu() {
       </button>
       {open && (
         <div className="mega__panel" id="mega-panel" onClick={(e) => e.target.closest('a') && setOpen(false)}>
-          <div className="mega__main">
-            <p className="mega__heading">{t.nav.levelsTitle}</p>
-            <ul className="mega__levels">
-              {catalog.map(c => {
-                const Icon = levelIcons[c.id]
-                return (
-                  <li key={c.id}>
-                    <button
-                      type="button"
-                      className={`mega__level ${c.id === active ? 'is-active' : ''}`}
-                      aria-pressed={c.id === active}
-                      onPointerEnter={() => setActive(c.id)}
-                      onFocus={() => setActive(c.id)}
-                      onClick={() => setActive(c.id)}
-                    >
-                      <span className="mega__icon" aria-hidden="true"><Icon /></span>
-                      <strong>{t.levels[c.id].label}</strong>
-                      <small>{t.levels[c.id].blurb}</small>
-                      <small className="mega__count">{t.nav.subjectCount.replace('{n}', c.subjects.length)}</small>
-                    </button>
-                  </li>
-                )
-              })}
-            </ul>
-            <ul className="mega__subjects" key={group.id} aria-label={t.levels[group.id].label}>
-              {group.subjects.map(s => (
-                <li key={s}><Link to={requestLink({ level: group.id, subject: s })}>{subjectName(s, lang)}</Link></li>
-              ))}
-              <li><Link to="/services#subjects" className="mega__all">{t.nav.seeAll} <RiArrowRightSLine aria-hidden="true" /></Link></li>
-            </ul>
-          </div>
-          <div className="mega__side">
-            <p className="mega__heading">{t.nav.shortcuts}</p>
-            <ul>
-              {shortcuts.map(item => {
-                const Icon = item.icon
-                return (
-                  <li key={item.label}>
-                    <Link to={item.to} className="mega__shortcut">
-                      <Icon aria-hidden="true" />
-                      <span><strong>{item.label}</strong><small>{item.desc}</small></span>
-                    </Link>
-                  </li>
-                )
-              })}
-            </ul>
-          </div>
+          <ul className="mega__levels">
+            {catalog.map(c => (
+              <li key={c.id}>
+                <Link
+                  to={requestLink({ level: c.id })}
+                  className={`mega__level ${c.id === active ? 'is-active' : ''}`}
+                  onPointerEnter={() => setActive(c.id)}
+                  onFocus={() => setActive(c.id)}
+                >
+                  <strong>{t.levels[c.id].label}</strong>
+                  <small>{t.levels[c.id].blurb}</small>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <ul className="mega__subjects" key={group.id} aria-label={t.levels[group.id].label}>
+            {group.subjects.map(s => (
+              <li key={s}><Link to={requestLink({ level: group.id, subject: s })}>{subjectName(s, lang)}</Link></li>
+            ))}
+          </ul>
         </div>
       )}
     </div>
@@ -186,7 +148,6 @@ export default function Navbar() {
 
         <nav className="nav__desktop" aria-label={t.nav.main}>
           <SubjectsMenu />
-          <NavLink to="/services" className="nav__link">{t.nav.how}</NavLink>
           <NavLink to="/plans" className="nav__link">{t.nav.plans}</NavLink>
           <NavLink to="/about" className="nav__link">{t.nav.about}</NavLink>
         </nav>
@@ -215,7 +176,6 @@ export default function Navbar() {
           <nav className="nav__mobile-main" aria-label={t.nav.main} onClick={(e) => e.target.closest('a') && setOpen(false)}>
             <ul className="nav__mobile-links">
               <li style={{ '--i': 0 }}><Link to="/contact">{t.nav.find}</Link></li>
-              <li style={{ '--i': 1 }}><NavLink to="/services">{t.nav.how}</NavLink></li>
               <li style={{ '--i': 2 }}><NavLink to="/plans">{t.nav.plans}</NavLink></li>
               <li style={{ '--i': 3 }}><NavLink to="/about">{t.nav.about}</NavLink></li>
               <li style={{ '--i': 4 }}><Link to={requestLink({ role: 'tutor' })}>{t.nav.teach}</Link></li>

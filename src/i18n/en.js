@@ -60,6 +60,11 @@ export default {
       pause: 'Pause', play: 'Play',
       videoAlt: 'A teacher explaining a lesson to a college class in Pakistan',
       photoAlt: 'Students in uniform working at their desks in a Pakistani classroom',
+      points: [
+        { title: 'Checked before they teach', body: 'ID, degrees, a subject test, an interview and a supervised trial lesson.' },
+        { title: 'The fee, upfront', body: 'Every tutor’s hourly rate is on their profile. Requesting a tutor is free.' },
+        { title: 'One lesson at a time', body: 'Pay per lesson by EasyPaisa, JazzCash, card or bank. No contract.' },
+      ],
       kicker: 'For O & A Levels, Matric, FSc and entry tests',
       heroAlt: 'A student in a white hijab reading at her desk',
       titleA: 'Connecting students with',
@@ -75,11 +80,6 @@ export default {
         freeNum: 'Rs 0',
         freeText: 'to request a tutor. You pay per lesson after that.',
       },
-      points: [
-        { title: 'Verified tutors', desc: 'Qualified and tested' },
-        { title: 'Live and online', desc: 'Learn from anywhere' },
-        { title: 'Clear pricing', desc: 'Pay only for what you need' },
-      ],
       stats: [
         { num: '20+', label: 'Subjects and tests' },
         { num: 'O/A Levels, Matric, FSc', label: 'and entry tests' },
@@ -399,6 +399,11 @@ export default {
   },
 
   footer: {
+    groups: { nav: 'Navigation', socials: 'Socials', address: 'Address', legal: 'Legal', contact: 'Contact' },
+    top: 'Back to the top',
+    address: ['Tutorista', 'Lahore, Punjab', 'Pakistan'],
+    philosophy: 'Philosophy',
+    philosophyBody: 'Tutorista began with one belief: the best teacher should get the job, not the best-connected one. We check every tutor, show every fee, and keep the booking simple, so families can choose with confidence.',
     tagline: 'A tested tutor for your exact board and exam',
     cta: 'Request a tutor for free',
     subjects: 'Subjects',

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { RiArrowRightLine, RiCheckLine } from 'react-icons/ri'
 import { PhotoTile } from '../components/Motifs'
+import Accordion from '../components/Accordion'
 import { requestLink } from '../content/site'
 import { useLang } from '../i18n'
 import { useAuthModal } from '../auth'
@@ -90,6 +91,16 @@ export default function Plans() {
             <p>{p.tutors.body}</p>
             <Link to={requestLink({ role: 'tutor' })} className="link-arrow">{p.tutors.cta} <RiArrowRightLine aria-hidden="true" /></Link>
           </div>
+        </div>
+      </section>
+
+      <section id="faq" className="section plans-faq">
+        <div className="container plans-faq__grid">
+          <div>
+            <h2 className="t-title">{t.how.faq.title}</h2>
+            <p className="plans-faq__lead">{t.how.faq.lead} <Link to="/contact" className="link-arrow">{t.how.faq.link} <RiArrowRightLine aria-hidden="true" /></Link></p>
+          </div>
+          <Accordion items={t.how.faq.items} marker />
         </div>
       </section>
     </div>

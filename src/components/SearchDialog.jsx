@@ -19,10 +19,9 @@ function useIndex() {
       hay: normalize([s, subjectInfo[s]?.ur, subjectInfo[s]?.alias, dictionaries.en.levels[c.id].label, t.levels[c.id].label].join(' ')),
     })))
     const pageDefs = [
-      ['how', '/services', 'process how works tareeqa طریقہ'],
       ['plans', '/plans', 'plans pricing monthly sprint packages پلان'],
-      ['pricing', '/services#pricing', 'fees price cost rate qeemat kharcha فیس'],
-      ['faq', '/services#faq', 'questions faq sawal سوال'],
+      ['pricing', '/plans', 'fees price cost rate qeemat kharcha فیس'],
+      ['faq', '/plans#faq', 'questions faq sawal سوال'],
       ['about', '/about', 'about team founders'],
       ['request', '/contact', 'request contact email rabta'],
       ['teach', requestLink({ role: 'tutor' }), 'teach apply job tutor parhana'],

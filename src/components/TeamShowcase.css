@@ -26,7 +26,7 @@
 .tshow__person.is-active .tshow__focus { opacity: 1; max-height: 4em; margin-top: 6px; }
 
 /* the stage: a large "Our team" with four portraits on light-blue squares over it */
-.tshow__stage { position: relative; aspect-ratio: 1.15; }
+.tshow__stage { position: relative; aspect-ratio: 1.15; display: grid; }
 .tshow__big {
   position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 0;
   font-family: var(--font-display); font-style: italic; font-weight: 500; letter-spacing: -0.06em; line-height: .82;
@@ -37,18 +37,21 @@
 :lang(ur) .tshow__big { font-style: normal; letter-spacing: 0; line-height: 1.3; font-size: clamp(4.5rem, 11vw, 10rem); align-items: center; }
 :lang(ur) .tshow__big span { margin: 0; padding: 0; }
 
-.tshow__photo {
-  position: absolute; margin: 0; width: 24%; aspect-ratio: 1; overflow: hidden;
-  background: var(--sky); border-radius: 6px;
-  transition: transform .35s var(--ease), box-shadow .35s var(--ease), filter .35s var(--ease);
-  filter: saturate(.85);
+.tshow__photos {
+  position: absolute; inset: 0; margin: auto; width: min(78%, 460px); height: fit-content;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
 }
-.tshow__photo img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; object-position: 50% 15%; }
-.tshow__photo.is-active { transform: translateY(-6px) scale(1.04); box-shadow: var(--shadow-2); z-index: 2; filter: none; }
-.tshow__photo--1 { left: 30%; top: 6%; }
-.tshow__photo--2 { right: 2%; top: 0; }
-.tshow__photo--3 { left: 4%; bottom: 6%; }
-.tshow__photo--4 { left: 62%; bottom: 4%; }
+.tshow__photo {
+  position: relative; margin: 0; aspect-ratio: 1; overflow: hidden; border-radius: 12px; background: var(--sky);
+  filter: grayscale(1); opacity: .62;
+  transition: filter .35s var(--ease), opacity .35s var(--ease), transform .35s var(--ease), box-shadow .35s var(--ease);
+}
+.tshow__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; mix-blend-mode: multiply; }
+.tshow__photo.is-active { filter: none; opacity: 1; transform: scale(1.03); box-shadow: var(--shadow-2); z-index: 1; }
+.tshow__photo figcaption {
+  position: absolute; inset-inline-start: 10px; bottom: 10px; padding: 3px 10px; border-radius: 8px;
+  background: rgb(255 255 255 / 92%); color: var(--ink); font-size: 0.8125rem; font-weight: 600;
+}
 
 @media (max-width: 900px) {
   .tshow__grid { grid-template-columns: minmax(0, 1fr); }

@@ -4,7 +4,6 @@ import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import FloatingDock from './components/FloatingDock'
 import Home from './pages/Home'
-import Services from './pages/Services'
 import About from './pages/About'
 import Contact from './pages/Contact'
 import Legal from './pages/Legal'
@@ -58,7 +57,7 @@ function Pages() {
     <main id="main" tabIndex={-1} key={`${lang}-${prefs.motion}`}>
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/services" element={<Services />} />
+        <Route path="/services" element={<Navigate to="/plans" replace />} />
         <Route path="/plans" element={<Plans />} />
         <Route path="/about" element={<About />} />
         <Route path="/login" element={<OpenAuth mode="login" />} />
