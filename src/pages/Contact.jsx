@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { RiArrowRightLine, RiMailSendLine, RiWhatsappLine, RiMailLine, RiFileEditLine } from 'react-icons/ri'
+import { RiArrowRightLine, RiMailSendLine, RiWhatsappLine, RiMailLine } from 'react-icons/ri'
 import { site, catalog, subjectInfo } from '../content/site'
 import { useLang, dictionaries } from '../i18n'
 import { usePageMeta } from '../hooks/usePageMeta'
+import PageHero from '../components/PageHero'
 import './Contact.css'
 
 const roleIds = ['parent', 'student', 'tutor', 'other']
@@ -59,28 +60,20 @@ function Contact({ params }) {
   )
 
   return (
-    <section className="request">
-      <div className="container">
-        <header className="request__head">
-          <h1 key={kind} className="t-title">{c.title[kind]}</h1>
-          <p className="t-lead">{c.lead[kind]}</p>
-        </header>
-
-        <ul className="quick" aria-label={c.kicker.other}>
-          {site.whatsapp && (
-            <li><a className="quick__item" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noreferrer">
-              <RiWhatsappLine aria-hidden="true" /><span><strong>{c.quick.whatsapp}</strong><small>{c.quick.whatsappNote}</small></span>
-            </a></li>
-          )}
-          <li><a className="quick__item" href={`mailto:${site.email}`}>
-            <RiMailLine aria-hidden="true" /><span><strong>{c.quick.email}</strong><small dir="ltr">{site.email}</small></span>
+    <>
+    <PageHero compact title={c.title[kind]} lead={c.lead[kind]} img={role === 'tutor' ? '/img/join-tutor.webp' : '/img/join-student.webp'}>
+      <ul className="quick" aria-label={c.kicker.other}>
+        {site.whatsapp && (
+          <li><a className="quick__item" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noreferrer">
+            <RiWhatsappLine aria-hidden="true" /> {c.quick.whatsapp}
           </a></li>
-          <li><a className="quick__item quick__item--primary" href="#request-form">
-            <RiFileEditLine aria-hidden="true" /><span><strong>{c.quick.form}</strong><small>{c.quick.formNote}</small></span>
-          </a></li>
-        </ul>
-      </div>
-
+        )}
+        <li><a className="quick__item" href={`mailto:${site.email}`}>
+          <RiMailLine aria-hidden="true" /> <span dir="ltr">{site.email}</span>
+        </a></li>
+      </ul>
+    </PageHero>
+    <section className="section request">
       <div className="container request__body">
         <div id="request-form" className="request__card">
           {sent ? (
@@ -165,7 +158,7 @@ function Contact({ params }) {
                 <textarea id="message" name="message" rows="4" required={role === 'other'} placeholder={isLearner ? c.labels.messagePh : ''} />
               </div>
 
-              <button type="submit" className="btn btn--primary btn--block">
+              <button type="submit" className="btn btn--primary btn--block form__submit">
                 {c.submit[kind]} <RiArrowRightLine aria-hidden="true" />
               </button>
             </form>
@@ -176,12 +169,13 @@ function Contact({ params }) {
           <h2 className="request__aside-title">{c.nextTitle}</h2>
           <ol className="request__next">
             {[c.next.one, role === 'tutor' ? c.next.twoTutor : c.next.twoLearner, c.next.three].map(([strong, rest]) => (
-              <li key={strong}><span><strong>{strong}</strong> {rest}</span></li>
+              <li key={strong}><strong>{strong}</strong> <span>{rest}</span></li>
             ))}
           </ol>
-          <p className="t-small"><Link className="request__mail" to="/privacy">{c.privacy}</Link></p>
+          <p className="request__privacy"><Link to="/privacy">{c.privacy}</Link></p>
         </aside>
       </div>
     </section>
+    </>
   )
 }

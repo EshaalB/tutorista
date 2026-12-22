@@ -250,7 +250,10 @@ h1 em, h2 em { font-style: normal; color: var(--cobalt); }
 /* legal pages */
 .legal { max-width: 760px; }
 .legal__updated { margin: 10px 0 32px; }
+.legal { max-width: 820px; padding: clamp(28px, 4vw, 48px); border-radius: 24px; background: var(--paper); }
 .legal__block { padding: 22px 0; }
+.legal__block h2 { font-size: var(--step-2); font-weight: 600; letter-spacing: -0.02em; margin-bottom: 8px; }
+.legal__block p { color: var(--muted); }
 .legal__block p { margin-top: 8px; color: var(--muted); }
 .legal__contact { margin-top: 24px; padding-top: 22px; }
 .legal__contact a { color: var(--cobalt); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }

@@ -1,6 +1,7 @@
 import { site } from '../content/site'
 import { useLang } from '../i18n'
 import { usePageMeta } from '../hooks/usePageMeta'
+import PageHero from '../components/PageHero'
 
 // Privacy policy and terms share one layout; `doc` picks the copy.
 export default function Legal({ doc }) {
@@ -9,10 +10,10 @@ export default function Legal({ doc }) {
   usePageMeta(t.meta[doc])
 
   return (
+    <>
+    <PageHero title={page.title} lead={page.updated} compact />
     <section className="section">
       <div className="container legal">
-        <h1 className="t-title">{page.title}</h1>
-        <p className="t-small legal__updated">{page.updated}</p>
         {page.sections.map(s => (
           <section key={s.h} className="legal__block">
             <h2 className="t-sub">{s.h}</h2>
@@ -24,5 +25,6 @@ export default function Legal({ doc }) {
         </p>
       </div>
     </section>
+    </>
   )
 }

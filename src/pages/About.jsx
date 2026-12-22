@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { RiArrowRightLine } from 'react-icons/ri'
-import { PhotoTile } from '../components/Motifs'
+import PageHero from '../components/PageHero'
 import TeamShowcase from '../components/TeamShowcase'
 import { requestLink } from '../content/site'
 import { useLang } from '../i18n'
@@ -14,35 +14,30 @@ export default function About() {
 
   return (
     <div>
-      <section className="about-hero">
-        <div className="container">
-          <h1 className="t-display about-hero__title">
-            {a.hero.titleA} {a.hero.titleB}
-          </h1>
-          <div className="about-hero__cols">
-            <p className="t-lead">{a.hero.p1}</p>
-            <p className="t-lead">{a.hero.p2}</p>
-          </div>
-        </div>
+      <PageHero title={a.hero.titleA} soft={a.hero.titleB} lead={a.hero.p1} img="/img/join-tutor.webp" />
+
+      <section className="section about-intro">
+        <div className="container"><p className="bigline" data-reveal>{a.hero.p2}</p></div>
       </section>
 
-      <section className="section section--cream story">
+      <section className="section story">
         <div className="container story__grid">
-          <PhotoTile src="/img/pk-classroom.webp" frame="page" alt={a.story.alt} size={800} small={480} sizes="(max-width: 960px) 90vw, 480px" className="story__media" />
+          <img className="story__media" src="/img/live-lesson.webp" alt={a.story.alt} loading="lazy" />
           <div>
-            <h2 className="t-title">{a.story.title}</h2>
-            <p className="t-lead story__body">{a.story.body}</p>
+            <h2 className="sec-title">{a.story.title}</h2>
+            <p className="story__body">{a.story.body}</p>
           </div>
         </div>
       </section>
 
       <section className="section principles">
-        <div className="container principles__grid">
-          <h2 className="t-title principles__title">{a.principles.title}</h2>
+        <div className="container">
+          <h2 className="sec-title">{a.principles.title}</h2>
           <ol className="principles__list">
-            {a.principles.items.map(p => (
+            {a.principles.items.map((p, i) => (
               <li key={p.title}>
-                <h3 className="t-sub">{p.title}</h3>
+                <span className="principles__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <h3>{p.title}</h3>
                 <p>{p.desc}</p>
               </li>
             ))}
@@ -52,13 +47,13 @@ export default function About() {
 
       <TeamShowcase />
 
-      <section className="section about-cta">
-        <div className="container about-cta__inner">
-          <h2 className="t-title">{a.cta.title}</h2>
-          <p className="t-lead">{a.cta.lead}</p>
-          <div className="about-cta__actions">
-            <Link to={requestLink({ role: 'tutor' })} className="btn btn--primary">{a.cta.teach} <RiArrowRightLine aria-hidden="true" /></Link>
-            <Link to={requestLink({ role: 'other' })} className="btn btn--ghost">{a.cta.touch}</Link>
+      <section className="section band">
+        <div className="container">
+          <h2 className="sec-title">{a.cta.title}</h2>
+          <p className="band__lead">{a.cta.lead}</p>
+          <div className="band__actions">
+            <Link to={requestLink({ role: 'tutor' })} className="btn btn--light">{a.cta.teach} <RiArrowRightLine aria-hidden="true" /></Link>
+            <Link to={requestLink({ role: 'other' })} className="btn btn--outline-light">{a.cta.touch}</Link>
           </div>
         </div>
       </section>

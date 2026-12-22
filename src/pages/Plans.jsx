@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { RiArrowRightLine, RiCheckLine } from 'react-icons/ri'
-import { PhotoTile } from '../components/Motifs'
+import PageHero from '../components/PageHero'
 import Accordion from '../components/Accordion'
 import { requestLink } from '../content/site'
 import { useLang } from '../i18n'
@@ -16,17 +16,7 @@ export default function Plans() {
 
   return (
     <div>
-      <section className="plans-hero">
-        <div className="container plans-hero__grid">
-          <div>
-            <h1 className="t-display">
-              {p.titleA} {p.titleB}
-            </h1>
-            <p className="t-lead plans-hero__lead">{p.lead}</p>
-          </div>
-          <PhotoTile src="/img/pk-classroom.webp" frame="page" alt={p.image} size={800} small={480} sizes="(max-width: 960px) 90vw, 420px" className="plans-hero__image" />
-        </div>
-      </section>
+      <PageHero title={p.titleA} soft={p.titleB} lead={p.lead} img="/img/join-student.webp" />
 
       <section className="section plans">
         <div className="container">
@@ -65,7 +55,7 @@ export default function Plans() {
                   {p.items.map(plan => (
                     <td key={plan.id} className={plan.id === 'monthly' ? 'is-featured' : ''}>
                       <p className="compare__price"><strong>{plan.price}</strong> <span>{plan.unit}</span></p>
-                      <button type="button" onClick={() => auth.open('signup', { plan: plan.id })} className={`btn ${plan.id === 'monthly' ? 'btn--primary' : 'btn--ghost'} btn--block`}>
+                      <button type="button" onClick={() => auth.open('signup', { plan: plan.id })} className={`btn ${plan.id === 'monthly' ? 'btn--light' : 'btn--primary'} btn--block`}>
                         {plan.cta}
                       </button>
                     </td>
@@ -78,18 +68,18 @@ export default function Plans() {
         </div>
       </section>
 
-      <section className="section section--cream included">
+      <section className="section included">
         <div className="container included__grid">
-          <h2 className="t-title">{p.included.title}</h2>
+          <h2 className="sec-title">{p.included.title}</h2>
           <ul className="included__list">
             {p.included.points.map(pt => (
               <li key={pt}><span aria-hidden="true"><RiCheckLine /></span>{pt}</li>
             ))}
           </ul>
           <div className="included__tutor">
-            <h3 className="t-sub">{p.tutors.title}</h3>
+            <h3>{p.tutors.title}</h3>
             <p>{p.tutors.body}</p>
-            <Link to={requestLink({ role: 'tutor' })} className="link-arrow">{p.tutors.cta} <RiArrowRightLine aria-hidden="true" /></Link>
+            <Link to={requestLink({ role: 'tutor' })} className="btn btn--light">{p.tutors.cta} <RiArrowRightLine aria-hidden="true" /></Link>
           </div>
         </div>
       </section>
@@ -97,7 +87,7 @@ export default function Plans() {
       <section id="faq" className="section plans-faq">
         <div className="container plans-faq__grid">
           <div>
-            <h2 className="t-title">{t.how.faq.title}</h2>
+            <h2 className="sec-title">{t.how.faq.title}</h2>
             <p className="plans-faq__lead">{t.how.faq.lead} <Link to="/contact" className="link-arrow">{t.how.faq.link} <RiArrowRightLine aria-hidden="true" /></Link></p>
           </div>
           <Accordion items={t.how.faq.items} marker />

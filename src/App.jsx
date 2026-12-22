@@ -13,6 +13,7 @@ import AuthProvider from './auth/AuthModal'
 import { useAuthModal } from './auth'
 import AccessibilityPanel from './components/AccessibilityPanel'
 import Preloader from './components/Preloader'
+import PageHero from './components/PageHero'
 import SmoothScroll from './motion/SmoothScroll'
 import LanguageProvider from './i18n/LanguageProvider'
 import PreferencesProvider from './a11y/PreferencesProvider'
@@ -41,11 +42,9 @@ function NotFound() {
   const { t } = useLang()
   usePageMeta(t.meta.notFound)
   return (
-    <section className="section container">
-      <h1 className="t-title">{t.notFound.title}</h1>
-      <p className="t-lead" style={{ margin: '16px 0 28px' }}>{t.notFound.body}</p>
-      <Link to="/" className="btn btn--primary">{t.notFound.home}</Link>
-    </section>
+    <PageHero title={t.notFound.title} lead={t.notFound.body} img="/img/hero.webp">
+      <div className="band__actions"><Link to="/" className="btn btn--light">{t.notFound.home}</Link></div>
+    </PageHero>
   )
 }
 

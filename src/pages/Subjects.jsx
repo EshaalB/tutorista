@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { catalog, requestLink, subjectName } from '../content/site'
 import { useLang } from '../i18n'
 import { usePageMeta } from '../hooks/usePageMeta'
+import PageHero from '../components/PageHero'
 import './Subjects.css'
 
 // Every level with its subjects as plain links, each one starting a request.
@@ -9,10 +10,10 @@ export default function Subjects() {
   const { t, lang } = useLang()
   usePageMeta(t.meta.subjects)
   return (
+    <>
+    <PageHero title={t.subjectsPage.title} lead={t.subjectsPage.lead} img="/img/pk-notes.webp" />
     <section className="section subjects">
       <div className="container">
-        <h1 className="subjects__title">{t.subjectsPage.title}</h1>
-        <p className="subjects__lead">{t.subjectsPage.lead}</p>
         <div className="subjects__levels">
           {catalog.map(c => (
             <section key={c.id} className="subjects__level" aria-labelledby={`lvl-${c.id}`}>
@@ -28,5 +29,6 @@ export default function Subjects() {
         </div>
       </div>
     </section>
+    </>
   )
 }

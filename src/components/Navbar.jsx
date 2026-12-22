@@ -16,7 +16,7 @@ function useOverlay() {
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
-  return pathname === '/' && top
+  return top && Boolean(pathname)
 }
 
 // The logo, Log in, and one menu button: four dots that fold into a cross when the

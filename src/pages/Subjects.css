@@ -1,7 +1,7 @@
 .subjects__title { font-size: var(--step-4); font-weight: 600; letter-spacing: -0.045em; line-height: 1; }
 :lang(ur) .subjects__title { letter-spacing: 0; line-height: 1.6; }
 .subjects__lead { margin-top: 16px; max-width: 52ch; color: var(--muted); font-size: var(--step-1); }
-.subjects__levels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: clamp(32px, 5vw, 56px); }
+.subjects__levels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .subjects__level { padding: clamp(24px, 3vw, 36px); border-radius: 20px; background: var(--paper); }
 .subjects__level h2 { font-size: var(--step-2); font-weight: 600; letter-spacing: -0.03em; }
 .subjects__level > p { margin-top: 4px; color: var(--muted); }
