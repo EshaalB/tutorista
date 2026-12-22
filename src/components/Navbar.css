@@ -14,8 +14,6 @@
 .nav.is-open .nav__word { color: #fff; }
 
 .nav__actions { margin-inline-start: auto; display: flex; align-items: center; gap: 10px; }
-.nav__login { min-height: 44px; padding: 8px 22px; font-size: 0.9375rem; --btn-bg: transparent; --btn-ink: var(--ink); --btn-ring: inset 0 0 0 1.5px currentColor; --btn-fill: var(--ink); --btn-fill-ink: #fff; }
-.nav--overlay .nav__login { --btn-bg: var(--ivory); --btn-ink: var(--ink); --btn-ring: none; --btn-fill: var(--cobalt); --btn-fill-ink: #fff; }
 
 /* four dots in a square; open, each stretches toward the middle and the set forms a cross */
 .nav__menu { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: var(--ink); background: var(--tint); transition: background-color .2s var(--ease), color .2s var(--ease); }
@@ -55,7 +53,9 @@
 .menu__tools { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
 .menu__tools button { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 16px; border-radius: 999px; background: rgb(255 255 255 / 14%); color: #fff; font-size: 0.875rem; font-weight: 500; transition: background-color .2s var(--ease); }
 .menu__tools button:hover { background: rgb(255 255 255 / 24%); }
-@media (max-width: 760px) { .nav__login { padding: 8px 16px; } }
+.menu__account button { min-height: 48px; padding: 10px 24px; font-size: 1rem; }
+.menu__account .menu__login { background: var(--ivory); color: var(--ink); }
+.menu__account .menu__login:hover { background: #fff; }
 @media (prefers-reduced-motion: reduce) {
   .menu, .menu__links li, .menu__tools, .nav__dots i { transition: none !important; }
 }

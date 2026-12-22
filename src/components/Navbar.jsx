@@ -68,7 +68,6 @@ export default function Navbar() {
         </Link>
         <div className="nav__actions">
           <AccessibilityPanel />
-          <button type="button" className="btn nav__login" onClick={() => { close(); auth.open('login') }}>{t.nav.login}</button>
           <button ref={button} type="button" className="nav__menu" aria-expanded={open} aria-controls="site-menu"
             aria-label={open ? t.nav.closeMenu : t.nav.openMenu} onClick={() => setOpen(o => !o)}>
             <span className="nav__dots" aria-hidden="true"><i /><i /><i /><i /></span>
@@ -85,6 +84,10 @@ export default function Navbar() {
               ))}
             </ul>
           </nav>
+          <div className="menu__tools menu__account" style={{ '--i': links.length }}>
+            <button type="button" className="menu__login" onClick={() => { close(); auth.open('login') }}>{t.nav.login}</button>
+            <button type="button" onClick={() => { close(); auth.open('signup') }}>{t.nav.signup}</button>
+          </div>
         </div>
       </div>
 
