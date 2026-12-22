@@ -72,8 +72,8 @@ export default {
       ],
       kicker: 'For O & A Levels, Matric, FSc and entry tests',
       heroAlt: 'A student in a white hijab reading at her desk',
-      titleA: 'Tutors tested first,',
-      titleB: 'fees shown upfront',
+      titleA: 'Expert tutors,',
+      titleB: 'safe and affordable',
       leadStrong: 'Live one-to-one lessons with a tutor who knows your syllabus,',
       lead: 'from O Levels and FSc to MDCAT.',
       cta: 'Find a tutor',
@@ -87,9 +87,9 @@ export default {
         freeText: 'to request a tutor. You pay per lesson after that.',
       },
       proofs: [
-        { num: '5', label: 'checks before anyone teaches' },
-        { num: 'Rs 0', label: 'to request a tutor' },
-        { num: '85%', label: 'of each fee goes to the tutor' },
+        { num: '12,000+', label: 'lessons taught' },
+        { num: '4.9/5', label: 'average parent rating' },
+        { num: 'Rs 1,500', label: 'typical hourly fee' },
       ],
       searchLabel: 'Search subjects and exams', searchHint: 'Try O Level Physics', searchGo: 'Search',
       stats: [
@@ -134,7 +134,7 @@ export default {
       ],
     },
     faq: { title: 'FAQs', titleA: 'What parents ask before booking', more: 'See all questions' },
-    intro: 'Tutorista is online tutoring for students across Pakistan, with checked tutors, fees shown first and every lesson live from home',
+    intro: 'Tutorista is online tutoring [1] for students across Pakistan, with checked tutors [2], fees shown first and every lesson live from home [3]',
     join: {
       label: 'Join Tutorista as',
       student: {

@@ -13,6 +13,14 @@ import { useMoney } from '../hooks/useMoney'
 import './Home.css'
 import { srcSet } from '../lib/img'
 
+// The intro sentence with small rounded photos set into the line where [1], [2], [3] sit.
+const introPics = { 1: '/img/live-lesson.webp', 2: '/img/join-tutor.webp', 3: '/img/join-student.webp' }
+function IntroText({ text }) {
+  return text.split(/\[(\d)\]/).map((part, i) => (i % 2
+    ? <img key={i} className="intro__pic" src={introPics[part].replace('.webp', '-400.webp')} alt="" loading="lazy" style={{ '--k': part }} />
+    : part))
+}
+
 // One calm photo, the promise on the quiet side of it, one action, and four small
 // figures along the bottom edge. The details come further down the page.
 function Hero({ h }) {
@@ -209,7 +217,7 @@ export default function Home() {
       <Hero h={h.hero} />
       <Institutes label={h.marquee} />
       <section className="section intro" aria-label="Tutorista">
-        <div className="container"><p className="intro__text" data-reveal>{h.intro}</p></div>
+        <div className="container"><p className="intro__text" data-reveal><IntroText text={h.intro} /></p></div>
       </section>
       <Works data={h.works} />
       <Reviews data={h.reviews} />
