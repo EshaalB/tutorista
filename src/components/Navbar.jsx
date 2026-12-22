@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
-import { requestLink } from '../content/site'
 import { useLang } from '../i18n'
 import SearchDialog from './SearchDialog'
 import { useAuthModal } from '../auth'
@@ -52,10 +51,9 @@ export default function Navbar() {
   const links = [
     ['/', t.nav.home],
     ['/subjects', t.nav.subjects],
-    [requestLink(), t.nav.find],
     ['/plans', t.nav.plans],
     ['/about', t.nav.about],
-    [requestLink({ role: 'tutor' }), t.nav.teach],
+    ['/contact', t.nav.contact],
   ]
 
   return (

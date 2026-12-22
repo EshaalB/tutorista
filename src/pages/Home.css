@@ -35,8 +35,9 @@
 .phero__soft { color: rgb(255 255 255 / 66%); }
 :lang(ur) .phero__title { line-height: 1.6; letter-spacing: 0; }
 .phero__lead { margin-top: 24px; max-width: 44ch; font-size: var(--step-1); line-height: 1.55; color: rgb(255 255 255 / 78%); }
-.phero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
-.phero__btn--main { --btn-bg: #fff; --btn-ink: var(--ink); --btn-fill: var(--sky); --btn-fill-ink: var(--ink); }
+.phero__actions { display: flex; flex-wrap: nowrap; align-items: center; gap: 10px; width: min(100%, 600px); margin-top: 36px; }
+@media (max-width: 520px) { .phero__actions { flex-wrap: wrap; } .phero__actions .phero__search { flex-basis: 100%; } }
+.phero__btn--main { --btn-bg: #fff; --btn-ink: var(--ink); --btn-fill: var(--cobalt); --btn-fill-ink: #fff; flex: none; padding-inline: 24px; }
 .phero :focus-visible { outline-color: #fff; }
 
 
@@ -223,7 +224,7 @@ html[data-motion='off'] .marquee__group + .marquee__group { display: none; }
 .phero__stats strong { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 1.4rem + 1.4vw, 2.6rem); letter-spacing: -0.04em; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
 .phero__stats span { font-size: 0.9375rem; color: rgb(255 255 255 / 78%); }
 .phero__search {
-  display: flex; align-items: center; gap: 10px; flex: 1 1 280px; max-width: 380px; min-height: 52px; padding: 4px 4px 4px 18px;
+  display: flex; align-items: center; gap: 10px; flex: 1 1 auto; min-width: 0; min-height: 52px; padding: 4px 4px 4px 18px;
   border-radius: 999px; background: rgb(255 255 255 / 12%); color: #fff; transition: background-color .2s var(--ease);
 }
 :dir(rtl) .phero__search { padding: 4px 18px 4px 4px; }

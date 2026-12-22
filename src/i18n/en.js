@@ -15,7 +15,7 @@ export default {
 
   subjectsPage: { title: 'Subjects we teach', lead: 'Pick a subject to request a tutor for it. Not listed? Ask anyway, we may still have someone.' },
   nav: {
-    home: 'Home', help: 'Questions and help', main: 'Main', subjects: 'Subjects', how: 'How it works', plans: 'Plans', about: 'About', teach: 'Teach with us', find: 'Find a tutor', login: 'Log in', signup: 'Sign up',
+    home: 'Home', contact: 'Contact', help: 'Questions and help', main: 'Main', subjects: 'Subjects', how: 'How it works', plans: 'Plans', about: 'About', teach: 'Teach with us', find: 'Find a tutor', login: 'Log in', signup: 'Sign up',
     search: 'Search subjects', searchLabel: 'Search subjects and pages', searchHint: 'Try “physics”, “MDCAT” or “fees”',
     noResults: 'Nothing matched. Ask us anyway, we may still have a tutor.', groupSubjects: 'Subjects', groupPages: 'Pages',
     prev: 'Previous', next: 'Next', openMenu: 'Open menu', closeMenu: 'Close menu', language: 'Language', seeAll: 'See every subject', close: 'Close',
@@ -72,7 +72,7 @@ export default {
       titleA: 'Quality tutoring,',
       titleB: 'online and affordable',
       lead: 'Verified one-to-one tutors for O and A Levels, Matric, FSc and entry tests. See each tutor’s qualifications and rate before you book.',
-      cta: 'Find your tutor',
+      cta: 'Find a tutor',
       secondary: 'How it works',
       search: { label: 'Find a tutor', level: 'Level', subject: 'Subject', anyLevel: 'Any level', anySubject: 'Any subject', go: 'Find tutors' },
       promises: ['Verified profiles', 'Rate shown before you book', 'Pay per lesson'],

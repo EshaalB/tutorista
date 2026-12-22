@@ -172,20 +172,22 @@ h1 em, h2 em { font-style: normal; color: var(--cobalt); }
    that grows out from the middle on hover and shrinks back into it on leave. */
 .btn {
   --btn-bg: var(--cobalt); --btn-ink: #fff; --btn-fill: var(--sky); --btn-fill-ink: var(--ink); --btn-ring: none;
-  --btn-speed: .32s;
   position: relative; isolation: isolate; overflow: hidden;
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   min-height: 52px; padding: 14px 28px; border: 0; border-radius: 999px;
   background: var(--btn-bg); color: var(--btn-ink); box-shadow: var(--btn-ring);
   font-weight: 500; font-size: 1.0625rem; line-height: 1.2; white-space: nowrap;
-  transition: color var(--btn-speed) var(--ease), transform .1s var(--ease);
+  /* leaving: the text waits until the circle has shrunk away from the middle */
+  transition: color .16s linear .14s, transform .1s var(--ease);
 }
 .btn::before {
   content: ''; position: absolute; z-index: -1; left: 50%; top: 50%; width: 110%; aspect-ratio: 1; border-radius: 50%;
   background: var(--btn-fill); transform: translate(-50%, -50%) scale(0);
-  transition: transform var(--btn-speed) cubic-bezier(0.65, 0, 0.35, 1);
+  transition: transform .3s cubic-bezier(0.7, 0, 0.84, 0);
 }
-.btn:is(:hover, :focus-visible) { color: var(--btn-fill-ink); }
+/* entering: the circle shoots out fast, the text changes once it is covered */
+.btn:is(:hover, :focus-visible) { color: var(--btn-fill-ink); transition: color .14s linear .06s, transform .1s var(--ease); }
+.btn:is(:hover, :focus-visible)::before { transition: transform .42s cubic-bezier(0.16, 1, 0.3, 1); }
 .btn:is(:hover, :focus-visible)::before { transform: translate(-50%, -50%) scale(1.6); }
 .btn:active { transform: scale(.97); }
 .btn svg { width: 1.15em; height: 1.15em; flex: none; transition: transform .2s var(--ease); }
@@ -197,7 +199,7 @@ h1 em, h2 em { font-style: normal; color: var(--cobalt); }
 .btn--primary { --btn-bg: var(--cobalt); --btn-ink: #fff; --btn-fill: var(--sky); --btn-fill-ink: var(--ink); }
 .btn--sky { --btn-bg: var(--sky); --btn-ink: var(--ink); --btn-fill: var(--cobalt); --btn-fill-ink: #fff; }
 .btn--ghost { --btn-bg: var(--tint); --btn-ink: var(--ink); --btn-fill: var(--cobalt); --btn-fill-ink: #fff; }
-.btn--light { --btn-bg: var(--ivory); --btn-ink: var(--ink); --btn-fill: var(--sky); --btn-fill-ink: var(--ink); }
+.btn--light { --btn-bg: var(--ivory); --btn-ink: var(--ink); --btn-fill: var(--cobalt); --btn-fill-ink: #fff; }
 .btn--outline { --btn-bg: transparent; --btn-ink: var(--ink); --btn-ring: inset 0 0 0 1.5px currentColor; --btn-fill: var(--ink); --btn-fill-ink: #fff; }
 .btn--outline-light { --btn-bg: transparent; --btn-ink: #fff; --btn-ring: inset 0 0 0 1.5px rgb(255 255 255 / 70%); --btn-fill: #fff; --btn-fill-ink: var(--ink); }
 .btn--block { width: 100%; }
