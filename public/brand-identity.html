@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tutorista brand identity</title>
+<meta name="robots" content="noindex" />
+<style>
+  /* A one-screen brand board: a fixed 1600 x 1000 canvas, scaled to fit the window,
+     so one screenshot captures everything. */
+  @font-face { font-family: 'Satoshi'; src: url('/fonts/satoshi-variable.woff2') format('woff2'); font-weight: 300 900; font-display: block; }
+  @font-face { font-family: 'Figtree'; src: url('/fonts/figtree-variable.woff2') format('woff2'); font-weight: 300 900; font-display: block; }
+  @font-face { font-family: 'Gulzar'; src: url('/fonts/gulzar-arabic.woff2') format('woff2'); font-display: block; }
+
+  :root {
+    --ivory: #f7f4f3; --cream: #e8eff4; --paper: #fff;
+    --cobalt: #324e66; --cobalt-700: #283f54; --cobalt-900: #1b2c3b;
+    --sky: #9db6c9; --sky-600: #5f7b94; --ink: #1b2c3b; --muted: #566472;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --display: 'Satoshi', 'Segoe UI', sans-serif; --body: 'Figtree', 'Segoe UI', sans-serif; --mono: ui-monospace, 'Cascadia Mono', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #d9dfe4; overflow: hidden; }
+  body { display: grid; place-items: center; font-family: var(--body); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  .stage { width: 1600px; height: 1320px; flex: none; transform-origin: center; }
+  .board { width: 1600px; height: 1320px; display: grid; grid-template-columns: 500px 1fr; grid-template-rows: 940px 1fr; gap: 16px; padding: 20px; background: var(--ivory); }
+
+  .label { display: flex; align-items: baseline; gap: 10px; margin-bottom: 16px; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .label b { font-family: var(--mono); font-weight: 600; font-size: 12px; color: var(--cobalt); }
+  .card { border-radius: 24px; background: var(--paper); padding: 24px; overflow: hidden; }
+
+  /* left: the brand itself */
+  .hero { position: relative; isolation: isolate; display: flex; flex-direction: column; border-radius: 28px; padding: 36px; background: var(--cobalt-900); color: rgb(247 244 243 / 80%); overflow: hidden; }
+  .hero .label { color: rgb(247 244 243 / 60%); } .hero .label b { color: var(--sky); }
+  .word { font-family: var(--display); font-weight: 600; font-size: 108px; letter-spacing: -0.055em; line-height: .9; color: #fff; }
+  .word-sub { margin-top: 18px; font-family: var(--display); font-size: 34px; font-weight: 400; letter-spacing: -0.035em; line-height: 1.05; color: #fff; }
+  .word-sub span { color: rgb(255 255 255 / 60%); }
+  .promise { margin-top: 16px; max-width: 36ch; font-size: 16px; line-height: 1.55; }
+  .urdu { margin-top: 10px; font-family: 'Gulzar', serif; font-size: 26px; line-height: 1.9; color: var(--sky); direction: rtl; text-align: left; }
+  .photo { position: relative; margin: auto -36px -36px; height: 372px; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 38%); mask-image: linear-gradient(to bottom, transparent 0%, #000 38%); }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%; }
+  .photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 55%, rgb(15 24 33 / 72%) 100%); }
+  .sticker { position: absolute; z-index: 1; right: 32px; bottom: 30px; padding: 8px 16px; border-radius: 999px; background: var(--ivory); color: var(--ink); font-weight: 600; font-size: 15px; transform: rotate(4deg); box-shadow: 0 0 0 3px var(--cobalt-900); }
+  .stats { position: absolute; z-index: 1; left: 36px; bottom: 30px; display: flex; gap: 24px; color: rgb(255 255 255 / 75%); font-size: 12px; }
+  .stats strong { display: block; font-family: var(--display); font-size: 26px; font-weight: 600; letter-spacing: -0.03em; color: #fff; }
+
+  /* right: the system */
+  .grid { display: grid; grid-template-columns: 600px 1fr; grid-template-rows: 312px 290px 1fr; gap: 16px; min-height: 0; }
+
+  .palette .bar { display: flex; height: 52px; border-radius: 16px; overflow: hidden; }
+  .bar div { display: flex; align-items: flex-end; padding: 10px 12px; font-size: 12px; font-weight: 600; }
+  .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 10px; margin-top: 12px; }
+  .sw { display: grid; gap: 2px; font-size: 12px; color: var(--muted); }
+  .sw i { display: block; height: 40px; border-radius: 12px; margin-bottom: 4px; }
+  .sw strong { font-size: 13px; color: var(--ink); font-weight: 600; } .sw code { font-family: var(--mono); font-size: 11px; }
+
+  .type .pair { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; align-items: center; }
+  .aa { font-family: var(--display); font-size: 70px; font-weight: 600; letter-spacing: -0.05em; line-height: .9; }
+  .aa.body { font-family: var(--body); font-weight: 400; letter-spacing: -0.02em; font-size: 58px; }
+  .fname { font-size: 15px; font-weight: 600; } .fuse { font-size: 12px; color: var(--muted); }
+  .scale { display: flex; align-items: baseline; gap: 14px; margin-top: 18px; white-space: nowrap; font-family: var(--display); color: var(--ink); letter-spacing: -0.03em; }
+  .scale span:nth-child(1) { font-size: 30px; } .scale span:nth-child(2) { font-size: 22px; } .scale span:nth-child(3) { font-size: 17px; } .scale span:nth-child(4) { font-family: var(--body); font-size: 13px; color: var(--muted); letter-spacing: 0; }
+
+  .comps .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .btn { position: relative; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 999px; font-weight: 500; font-size: 14px; }
+  .btn-primary { background: var(--cobalt); color: #fff; }
+  .btn-hover { background: var(--cobalt); color: var(--ink); overflow: hidden; isolation: isolate; }
+  .btn-hover::before { content: ''; position: absolute; z-index: -1; left: 50%; top: 50%; width: 70%; aspect-ratio: 1; border-radius: 50%; background: var(--sky); transform: translate(-50%, -50%) scale(1.6); }
+  .btn-outline { box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .pill { padding: 6px 13px; border-radius: 999px; background: var(--cream); color: var(--cobalt); font-size: 13px; font-weight: 500; }
+  .pill.dark { background: var(--cobalt-900); color: #fff; }
+  .minis { display: grid; grid-template-columns: 168px 1fr; gap: 12px; margin-top: 14px; }
+  .tcard { position: relative; height: 140px; border-radius: 18px; overflow: hidden; color: #fff; }
+  .tcard img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .tcard::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(15 24 33 / 95%), rgb(15 24 33 / 30%) 65%, rgb(15 24 33 / 20%)); }
+  .tcard > * { position: relative; z-index: 1; }
+  .tcard .tag { position: absolute; top: 8px; right: 8px; padding: 3px 9px; border-radius: 999px; background: var(--ivory); color: var(--ink); font-size: 11px; font-weight: 600; }
+  .tcard .nm { position: absolute; left: 12px; bottom: 26px; font-family: var(--display); font-weight: 700; font-size: 15px; letter-spacing: -0.03em; text-transform: uppercase; }
+  .tcard .cr { position: absolute; left: 12px; bottom: 10px; font-size: 11px; color: var(--sky); }
+  .review { padding: 16px 18px; border-radius: 18px; background: var(--ivory); font-size: 14px; line-height: 1.5; }
+  .review .stars { color: var(--cobalt); letter-spacing: 2px; font-size: 12px; }
+  .review p { margin-top: 6px; } .review small { display: block; margin-top: 8px; color: var(--muted); font-size: 12px; }
+
+  .voice ul { display: grid; gap: 10px; }
+  .voice li { display: grid; grid-template-columns: 52px 1fr; gap: 10px; align-items: start; font-size: 14px; line-height: 1.45; }
+  .voice em { font-style: normal; font-size: 11px; font-weight: 700; padding: 3px 0; border-radius: 999px; text-align: center; }
+  .yes { background: var(--cream); color: var(--cobalt); } .no { background: var(--ivory); color: var(--muted); }
+  .voice .rules { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; }
+
+  .imagery .strip { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 10px; height: 150px; }
+  .shot { position: relative; border-radius: 16px; overflow: hidden; }
+  .shot img { width: 100%; height: 100%; object-fit: cover; }
+  .shot::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(15 24 33 / 75%), transparent 60%); }
+  .shot span { position: absolute; z-index: 1; left: 10px; bottom: 8px; color: #fff; font-size: 11px; font-weight: 600; }
+  .note { margin-top: 12px; font-size: 13px; color: var(--muted); line-height: 1.45; }
+
+  .motion .curve { display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: start; }
+  .motion svg { width: 150px; height: 110px; }
+  .motion dl { display: grid; gap: 5px; font-size: 13px; line-height: 1.3; }
+  .motion dt { font-weight: 600; } .motion dd { color: var(--muted); }
+
+  /* why it exists, and who else is out there */
+  .story { background: var(--cream); display: flex; flex-direction: column; }
+  .story h2 { font-family: var(--display); font-size: 21px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.2; color: var(--ink); }
+  .story ul { display: grid; gap: 8px; margin-top: auto; padding-top: 14px; }
+  .story li { display: grid; grid-template-columns: 8px 1fr; gap: 12px; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+  .story li::before { content: ''; width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; background: var(--cobalt); }
+  .story li b { color: var(--ink); font-weight: 600; }
+  .rivals { display: grid; grid-template-columns: repeat(4, 1fr) 1.25fr; gap: 10px; }
+  .rival { display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 18px; background: var(--ivory); font-size: 13px; line-height: 1.45; color: var(--muted); }
+  .rival h3 { font-family: var(--display); font-size: 18px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+  .rival .kind { font-size: 11px; font-weight: 600; color: var(--sky-600); }
+  .rival .gap { margin-top: auto; padding-top: 8px; color: var(--ink); }
+  .rival.us { background: var(--cobalt-900); color: rgb(247 244 243 / 78%); }
+  .rival.us h3, .rival.us .gap { color: #fff; } .rival.us .kind { color: var(--sky); }
+  .rival.us ul { display: grid; gap: 4px; } .rival.us li { list-style: none; }
+  .rival.us li::before { content: '✓  '; color: var(--sky); }
+  .motion code { font-family: var(--mono); font-size: 11px; color: var(--cobalt); }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+<main class="board">
+
+  <section class="hero">
+    <p class="label"><b>00</b> Brand identity · 2026</p>
+    <h1 class="word">Tutorista</h1>
+    <p class="word-sub">Quality tutoring,<br><span>online and affordable</span></p>
+    <p class="promise">Pakistan’s most trusted online tutors. Every tutor tested before they teach, every fee shown upfront, from O Levels to MDCAT.</p>
+    <p class="urdu" lang="ur">معیاری ٹیوشن، آن لائن اور سستی</p>
+    <div class="photo">
+      <img src="/img/hero.webp" alt="A student in an online lesson" />
+      <div class="stats">
+        <div><strong>12,000+</strong>lessons taught</div>
+        <div><strong>4.9/5</strong>parent rating</div>
+      </div>
+      <span class="sticker">Live 1:1</span>
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="card palette">
+      <p class="label"><b>01</b> Colour · 60 neutral, 30 slate, 10 sky</p>
+      <div class="bar">
+        <div style="flex:60;background:var(--ivory);color:var(--muted)">60% neutrals</div>
+        <div style="flex:30;background:var(--cobalt);color:#fff">30% slate</div>
+        <div style="flex:10;background:var(--sky);color:var(--ink)">10%</div>
+      </div>
+      <div class="swatches">
+        <div class="sw"><i style="background:var(--ivory);box-shadow:inset 0 0 0 1px #e6e1df"></i><strong>Ivory</strong><code>#F7F4F3</code></div>
+        <div class="sw"><i style="background:var(--cream)"></i><strong>Mist</strong><code>#E8EFF4</code></div>
+        <div class="sw"><i style="background:var(--cobalt)"></i><strong>Slate</strong><code>#324E66</code></div>
+        <div class="sw"><i style="background:var(--cobalt-900)"></i><strong>Deep slate</strong><code>#1B2C3B</code></div>
+        <div class="sw"><i style="background:var(--sky)"></i><strong>Sky</strong><code>#9DB6C9</code></div>
+        <div class="sw"><i style="background:var(--sky-600)"></i><strong>Steel</strong><code>#5F7B94</code></div>
+        <div class="sw"><i style="background:var(--muted)"></i><strong>Muted text</strong><code>#566472</code></div>
+        <div class="sw"><i style="background:var(--paper);box-shadow:inset 0 0 0 1px #e6e1df"></i><strong>Paper</strong><code>#FFFFFF</code></div>
+      </div>
+    </section>
+
+    <section class="card type">
+      <p class="label"><b>02</b> Type · sans only</p>
+      <div class="pair">
+        <span class="aa">Aa</span><div><p class="fname">Satoshi</p><p class="fuse">Headlines, figures, wordmark · 400 to 700</p></div>
+        <span class="aa body">Aa</span><div><p class="fname">Figtree</p><p class="fuse">Body, labels, buttons · 400 and 500</p></div>
+      </div>
+      <div class="scale"><span>Find a tutor</span><span>Plans</span><span>Our tutors</span><span>Body 17 / 1.55</span></div>
+    </section>
+
+    <section class="card comps">
+      <p class="label"><b>03</b> Components · pills, cards, radial fill</p>
+      <div class="row">
+        <span class="btn btn-primary">Find a tutor →</span>
+        <span class="btn btn-hover">On hover</span>
+        <span class="btn btn-outline">Log in</span>
+        <span class="pill dark">Entry tests</span>
+      </div>
+      <div class="minis">
+        <div class="tcard">
+          <img src="/img/tutor-ayesha.webp" alt="" />
+          <span class="tag">Rs 2,200</span>
+          <span class="nm">Ayesha Malik</span>
+          <span class="cr">MSc Physics, LUMS</span>
+        </div>
+        <div class="review">
+          <span class="stars">★★★★★</span>
+          <p>“Hassan dreaded physics. After six weeks his mock went from a D to a B.”</p>
+          <small>Farah Naveed · Mother of an O Level student · Lahore</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="card voice">
+      <p class="label"><b>04</b> Voice · plain, specific, warm</p>
+      <ul>
+        <li><em class="yes">We say</em><span>Every fee shown upfront, from Rs 1,500 a lesson</span></li>
+        <li><em class="no">Not</em><span>Unlock your full potential with world-class learning!</span></li>
+        <li><em class="yes">We say</em><span>Tutors tested on the subject they teach</span></li>
+        <li><em class="no">Not</em><span>AI-powered matching revolution</span></li>
+      </ul>
+      <div class="rules"><span class="pill">Sentence case</span><span class="pill">No exclamation marks</span><span class="pill">English and Urdu</span></div>
+    </section>
+
+    <section class="card imagery">
+      <p class="label"><b>05</b> Imagery · real online study, never tinted</p>
+      <div class="strip">
+        <div class="shot"><img src="/img/live-lesson.webp" alt="" /><span>Live lessons</span></div>
+        <div class="shot"><img src="/img/tutor-hamza.webp" alt="" /><span>Focus</span></div>
+        <div class="shot"><img src="/img/tutor-sana.webp" alt="" /><span>Real people</span></div>
+      </div>
+      <p class="note">Natural colour and skin tones. Text sits on a slate shade from the bottom, never on a colour wash.</p>
+    </section>
+
+    <section class="card motion">
+      <p class="label"><b>06</b> Motion · calm, quick, once</p>
+      <div class="curve">
+        <svg viewBox="0 0 150 110" aria-hidden="true">
+          <rect x="1" y="1" width="148" height="108" rx="14" fill="#f7f4f3" />
+          <path d="M14 96 C 38 96, 34 14, 136 14" fill="none" stroke="#324e66" stroke-width="3" stroke-linecap="round" />
+          <circle cx="14" cy="96" r="4" fill="#9db6c9" /><circle cx="136" cy="14" r="4" fill="#9db6c9" />
+        </svg>
+        <dl>
+          <div><dt>One curve</dt><dd><code>cubic-bezier(.16, 1, .3, 1)</code></dd></div>
+          <div><dt>Buttons</dt><dd>Fill grows from the centre, shrinks back on leave</dd></div>
+          <div><dt>Scroll</dt><dd>Fade and rise once, 70ms stagger</dd></div>
+          <div><dt>Never</dt><dd>Hover lifts, hairline dividers, looping motion</dd></div>
+        </dl>
+      </div>
+    </section>
+  </div>
+
+  <section class="card story">
+    <p class="label"><b>07</b> Story · why it was built this way</p>
+    <h2>Good teaching in Pakistan is often priced for a few. Tutorista puts a tested tutor and an honest fee within reach of any student, online.</h2>
+    <ul>
+      <li><span><b>Calm slate and sky.</b> Parents are deciding with their money, so the brand reads as trust, not hype.</span></li>
+      <li><span><b>Real photos, plain words.</b> Who teaches, what they cost and what happens next, said upfront.</span></li>
+      <li><span><b>English and Urdu, online first.</b> For families in Lahore, Karachi and Multan, and in Dubai and London.</span></li>
+    </ul>
+  </section>
+
+  <section class="card competitors">
+    <p class="label"><b>08</b> Competitors · where Tutorista stands apart</p>
+    <div class="rivals">
+      <article class="rival"><span class="kind">Pakistan · app</span><h3>Maqsad</h3><p>Self-study videos and practice for board and entry tests.</p><p class="gap">No live one-to-one tutor of your own.</p></article>
+      <article class="rival"><span class="kind">Global marketplace</span><h3>Preply</h3><p>Huge tutor catalogue, priced in dollars, language-led.</p><p class="gap">Not built around Cambridge, Matric or MDCAT.</p></article>
+      <article class="rival"><span class="kind">Global · English</span><h3>Cambly</h3><p>Conversation practice with native speakers.</p><p class="gap">No school subjects, no exam focus.</p></article>
+      <article class="rival"><span class="kind">Local · home tuition</span><h3>Tuition academies</h3><p>Word of mouth, WhatsApp groups and dated sites.</p><p class="gap">Untested tutors, fees you learn at the door.</p></article>
+      <article class="rival us"><span class="kind">Tutorista</span><h3>Live, tested, local</h3>
+        <ul><li>Tutors tested on their subject</li><li>Fees in rupees, shown upfront</li><li>O, A Levels, Matric, FSc, MDCAT</li><li>Urdu and English, online anywhere</li></ul>
+      </article>
+    </div>
+  </section>
+</main>
+</div>
+<script>
+  // scale the fixed board to fit any window, so one screenshot holds all of it
+  const fit = () => {
+    const s = Math.min(innerWidth / 1600, innerHeight / 1320)
+    document.getElementById('stage').style.transform = `scale(${s})`
+  }
+  addEventListener('resize', fit); fit()
+</script>
+</body>
+</html>
