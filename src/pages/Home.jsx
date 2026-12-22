@@ -5,6 +5,7 @@ import {
   RiGraduationCapLine, RiTranslate2,
 } from 'react-icons/ri'
 import { useLang } from '../i18n'
+import Accordion from '../components/Accordion'
 import { useMotionAllowed } from '../a11y'
 import { examLogos, requestLink } from '../content/site'
 import { usePageMeta } from '../hooks/usePageMeta'
@@ -184,7 +185,6 @@ function Works({ data }) {
                   <div className="call">
                     <img src="/video/hero.webp" alt="" loading="lazy" />
                     <span className="call__live">{data.live}</span>
-                    <img className="call__self" src="/img/pk-reading.webp" alt="" loading="lazy" />
                   </div>
                 )}
                 {i === 2 && (
@@ -215,14 +215,7 @@ function Questions({ data, items }) {
     <section className="section faqs" aria-labelledby="q-title">
       <div className="container faqs__inner">
         <h2 id="q-title" className="faqs__title" data-reveal>{data.titleA} <em>{data.titleEm}</em></h2>
-        <div className="faqs__list" data-reveal>
-          {items.slice(0, 6).map(item => (
-            <details key={item.q} className="faqs__item">
-              <summary>{item.q}<RiArrowDownSLine aria-hidden="true" /></summary>
-              <p>{item.a}</p>
-            </details>
-          ))}
-        </div>
+        <div className="faqs__list" data-reveal><Accordion items={items.slice(0, 6)} marker /></div>
         <Link to="/plans#faq" className="link-arrow faqs__more">{data.more} <RiArrowRightLine aria-hidden="true" /></Link>
       </div>
     </section>

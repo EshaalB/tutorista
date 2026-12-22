@@ -1,6 +1,6 @@
 .about-hero { padding: clamp(56px, 8vw, 112px) 0 clamp(40px, 6vw, 72px); }
 .about-hero__title { max-width: 18ch; }
-.about-hero__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 48px; margin-top: clamp(32px, 4vw, 48px); padding-top: 28px; border-top: 1px solid var(--hairline); }
+.about-hero__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 48px; margin-top: clamp(32px, 4vw, 48px); }
 
 .story__grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
 .story__media { max-width: 440px; aspect-ratio: 4 / 5; }
@@ -8,7 +8,7 @@
 
 .principles__grid { display: grid; grid-template-columns: 0.7fr 1.3fr; gap: 32px 80px; }
 .principles__title { position: sticky; top: calc(var(--nav-h) + 24px); align-self: start; }
-.principles__list li { padding: 24px 0; border-top: 1px solid var(--line); }
+.principles__list li { padding: 24px 0; }
 .principles__list li:first-child { border-top: 0; padding-top: 0; }
 .principles__list p { margin-top: 8px; max-width: 52ch; color: var(--muted); }
 

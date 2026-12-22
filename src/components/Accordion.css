@@ -1,5 +1,6 @@
-.accordion { border-top: 1px solid var(--hairline); }
-.accordion__item { border-bottom: 1px solid var(--hairline); }
+.accordion { display: grid; gap: 8px; }
+.accordion__item { padding-inline: 24px; border-radius: 16px; background: var(--paper); transition: background-color .2s var(--ease); }
+.accordion__item.is-open { background: var(--cream); }
 .accordion__item h3 { font-size: inherit; letter-spacing: 0; line-height: inherit; }
 .accordion__trigger {
   width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 24px;

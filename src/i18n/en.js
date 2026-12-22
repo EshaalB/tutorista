@@ -13,7 +13,7 @@ export default {
   },
 
   nav: {
-    help: 'Questions and help', main: 'Main', subjects: 'Subjects', how: 'How it works', plans: 'Plans', about: 'About', teach: 'Teach with us', find: 'Find a tutor', login: 'Log in', signup: 'Sign up',
+    home: 'Home', help: 'Questions and help', main: 'Main', subjects: 'Subjects', how: 'How it works', plans: 'Plans', about: 'About', teach: 'Teach with us', find: 'Find a tutor', login: 'Log in', signup: 'Sign up',
     search: 'Search subjects', searchLabel: 'Search subjects and pages', searchHint: 'Try “physics”, “MDCAT” or “fees”',
     noResults: 'Nothing matched. Ask us anyway, we may still have a tutor.', groupSubjects: 'Subjects', groupPages: 'Pages',
     prev: 'Previous', next: 'Next', openMenu: 'Open menu', closeMenu: 'Close menu', language: 'Language', seeAll: 'See every subject', close: 'Close',
@@ -67,8 +67,8 @@ export default {
       ],
       kicker: 'For O & A Levels, Matric, FSc and entry tests',
       heroAlt: 'A student in a white hijab reading at her desk',
-      titleA: 'Tutors who passed five checks,',
-      titleB: 'at a fee you see first',
+      titleA: 'Quality tutoring online,',
+      titleB: 'at a fee families can afford',
       lead: 'Verified one-to-one tutors for O and A Levels, Matric, FSc and entry tests. See each tutor’s qualifications and rate before you book.',
       cta: 'Find your tutor',
       secondary: 'How it works',
@@ -433,6 +433,7 @@ export default {
   },
 
   footer: {
+    headline: ['Good teaching,', 'within reach'], made: 'Made in Lahore',
     groups: { nav: 'Navigation', socials: 'Socials', address: 'Address', legal: 'Legal', contact: 'Contact' },
     top: 'Back to the top',
     address: ['Tutorista', 'Lahore, Punjab', 'Pakistan'],

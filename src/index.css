@@ -22,24 +22,24 @@
 }
 
 :root {
-  --cobalt: #172c5c;
-  --cobalt-700: #0f2049;
-  --cobalt-900: #0b1838;
-  --cobalt-50: #e8f0fe;
-  --sky: #a9c7ff;
-  --sky-600: #3b6fd8;
-  --sky-100: #e4eeff;
+  --cobalt: #324e66;
+  --cobalt-700: #283f54;
+  --cobalt-900: #1b2c3b;
+  --cobalt-50: #e8eff4;
+  --sky: #9db6c9;
+  --sky-600: #5f7b94;
+  --sky-100: #e8eff4;
   --emerald: #176b52;
   --emerald-100: #dcefe5;
-  --ivory: #f9fafc;
-  --cream: #eef3fb;
+  --ivory: #f7f4f3;
+  --cream: #e8eff4;
   --paper: #ffffff;
-  --ink: #121f3d;
-  --muted: #55617a;
-  --on-primary: #f5f8ff;
-  --on-primary-muted: #c4d2ee;
-  --line: #dde4f0;
-  --focus: #2f5fcc;
+  --ink: #1b2c3b;
+  --muted: #566472;
+  --on-primary: #f7f4f3;
+  --on-primary-muted: #c9d6e1;
+  --line: #dfe5ea;
+  --focus: #324e66;
 
   --font-display: 'Satoshi', 'Segoe UI', system-ui, sans-serif;
   --font-body: 'Figtree', 'Segoe UI', system-ui, sans-serif;
@@ -73,11 +73,11 @@
   --r-pill: 999px;
 
   /* quiet fills instead of outlines; one visible edge for form fields (3:1 on ivory) */
-  --tint: rgb(18 31 61 / 6%);
-  --tint-2: rgb(18 31 61 / 10%);
+  --tint: rgb(27 44 59 / 6%);
+  --tint-2: rgb(27 44 59 / 10%);
   --tint-light: rgb(254 249 232 / 14%);
   --tint-light-2: rgb(254 249 232 / 24%);
-  --hairline: rgb(18 31 61 / 10%);
+  --hairline: rgb(27 44 59 / 10%);
   --field-line: #7d8798;
 
   --shadow-1: 0 1px 2px rgb(35 54 83 / 6%), 0 10px 28px -14px rgb(35 54 83 / 28%);
@@ -171,19 +171,28 @@ h1 em, h2 em { font-style: normal; color: var(--cobalt); }
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   min-height: 52px; padding: 14px 28px; border-radius: 999px;
   font-weight: 500; font-size: 1.0625rem; line-height: 1.2; white-space: nowrap; border: 0;
-  transition: background-color .15s var(--ease), color .15s var(--ease), transform .1s var(--ease);
+  position: relative; isolation: isolate; overflow: hidden; --fill: var(--sky); --fill-ink: var(--ink);
+  transition: color .2s var(--ease), transform .1s var(--ease);
 }
+/* hover: a circle of the fill colour grows out from the middle (Hover.css radial out), quick */
+.btn::before {
+  content: ''; position: absolute; z-index: -1; left: 50%; top: 50%; width: 110%; aspect-ratio: 1; border-radius: 50%;
+  background: var(--fill); transform: translate(-50%, -50%) scale(0); transition: transform .28s var(--ease);
+}
+.btn:hover { color: var(--fill-ink); }
+.btn:hover::before { transform: translate(-50%, -50%) scale(1.6); }
+@media (prefers-reduced-motion: reduce) { .btn::before { transition: none; } }
 .btn svg { width: 1.15em; height: 1.15em; flex: none; transition: transform .15s var(--ease); }
 .btn:hover svg { transform: translateX(3px); }
 :dir(rtl) .btn svg { transform: scaleX(-1); }
 :dir(rtl) .btn:hover svg { transform: scaleX(-1) translateX(3px); }
 .btn:active { transform: scale(.97); }
 .btn--primary { background: var(--cobalt); color: #fff; }
-.btn--primary:hover { background: var(--cobalt-700); }
+.btn--primary { --fill: var(--sky); --fill-ink: var(--ink); }
 .btn--sky { background: var(--sky); color: var(--ink); }
-.btn--sky:hover { background: #c3d8ff; }
+.btn--sky { --fill: var(--cobalt); --fill-ink: #fff; }
 .btn--ghost { color: var(--ink); background: var(--tint); }
-.btn--ghost:hover { background: var(--tint-2); }
+.btn--ghost { --fill: var(--cobalt); --fill-ink: #fff; }
 .section--blue .btn--ghost { color: var(--on-primary); background: var(--tint-light); }
 .section--blue .btn--ghost:hover { background: var(--tint-light-2); }
 .btn--block { width: 100%; }
@@ -201,8 +210,17 @@ h1 em, h2 em { font-style: normal; color: var(--cobalt); }
   padding: 8px 14px; border-radius: var(--r-btn);
   background: var(--tint); border: 0;
   font-weight: 500; color: var(--ink);
-  transition: background-color .15s var(--ease), color .15s var(--ease), transform .1s var(--ease);
+  position: relative; isolation: isolate; overflow: hidden; --fill: var(--sky); --fill-ink: var(--ink);
+  transition: color .2s var(--ease), transform .1s var(--ease);
 }
+/* hover: a circle of the fill colour grows out from the middle (Hover.css radial out), quick */
+.btn::before {
+  content: ''; position: absolute; z-index: -1; left: 50%; top: 50%; width: 110%; aspect-ratio: 1; border-radius: 50%;
+  background: var(--fill); transform: translate(-50%, -50%) scale(0); transition: transform .28s var(--ease);
+}
+.btn:hover { color: var(--fill-ink); }
+.btn:hover::before { transform: translate(-50%, -50%) scale(1.6); }
+@media (prefers-reduced-motion: reduce) { .btn::before { transition: none; } }
 .chip:hover { background: var(--cobalt-50); color: var(--cobalt); }
 .chip:active { transform: translateY(1px); }
 
@@ -232,9 +250,9 @@ h1 em, h2 em { font-style: normal; color: var(--cobalt); }
 /* legal pages */
 .legal { max-width: 760px; }
 .legal__updated { margin: 10px 0 32px; }
-.legal__block { padding: 22px 0; border-top: 1px solid var(--line); }
+.legal__block { padding: 22px 0; }
 .legal__block p { margin-top: 8px; color: var(--muted); }
-.legal__contact { margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--hairline); }
+.legal__contact { margin-top: 24px; padding-top: 22px; }
 .legal__contact a { color: var(--cobalt); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
 
 
@@ -245,3 +263,6 @@ h1 em, h2 em { font-style: normal; color: var(--cobalt); }
   transition-duration: 0s !important; animation-duration: 0s !important; scroll-behavior: auto !important;
 }
 
+
+/* every photo pulled slightly toward the slate-blue brand: a little less saturation and a cool cast */
+main img:not([src*='/brand/']):not(.marquee img):not([src$='.svg']) { filter: saturate(.8) sepia(.12) hue-rotate(175deg) brightness(.98); }
