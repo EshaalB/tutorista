@@ -2,11 +2,10 @@ import { Link } from 'react-router-dom'
 import { RiArrowRightLine, RiCheckLine } from 'react-icons/ri'
 import { useMoney } from '../hooks/useMoney'
 import PageHero from '../components/PageHero'
-import Accordion from '../components/Accordion'
 import { requestLink } from '../content/site'
 import { useLang } from '../i18n'
 import { useAuthModal } from '../auth'
-import { usePageMeta, useJsonLd, faqLd } from '../hooks/usePageMeta'
+import { usePageMeta } from '../hooks/usePageMeta'
 import './Plans.css'
 
 export default function Plans() {
@@ -15,7 +14,6 @@ export default function Plans() {
   const p = t.plans
   const auth = useAuthModal()
   usePageMeta(t.meta.plans)
-  useJsonLd('faq', faqLd(t.how.faq.items))
 
   return (
     <div>
@@ -64,15 +62,6 @@ export default function Plans() {
         </div>
       </section>
 
-      <section id="faq" className="section plans-faq">
-        <div className="container plans-faq__grid">
-          <div>
-            <h2 className="sec-title">{t.how.faq.title}</h2>
-            <p className="plans-faq__lead">{t.how.faq.lead} <Link to="/contact" className="link-arrow">{t.how.faq.link} <RiArrowRightLine aria-hidden="true" /></Link></p>
-          </div>
-          <Accordion items={t.how.faq.items} marker />
-        </div>
-      </section>
     </div>
   )
 }

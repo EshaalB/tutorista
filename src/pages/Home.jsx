@@ -5,10 +5,9 @@ import {
   RiGraduationCapLine, RiTranslate2, RiSearchLine,
 } from 'react-icons/ri'
 import { useLang } from '../i18n'
-import Accordion from '../components/Accordion'
 import SearchDialog from '../components/SearchDialog'
 import { examLogos, requestLink } from '../content/site'
-import { usePageMeta, useJsonLd, faqLd } from '../hooks/usePageMeta'
+import { usePageMeta } from '../hooks/usePageMeta'
 import { useMoney } from '../hooks/useMoney'
 import './Home.css'
 import { srcSet } from '../lib/img'
@@ -113,7 +112,7 @@ function Join({ data }) {
                     </ul>
                     <div className="join__actions">
                       <Link to={r === 'student' ? requestLink() : requestLink({ role: 'tutor' })} className="btn join__cta">{d.cta} <RiArrowRightLine aria-hidden="true" /></Link>
-                      <Link to={r === 'student' ? '/plans' : '/plans#faq'} className="join__link">{d.link}</Link>
+                      <Link to={r === 'student' ? '/plans' : '/faq'} className="join__link">{d.link}</Link>
                     </div>
                   </div>
                 )
@@ -194,23 +193,11 @@ function Reviews({ data }) {
   )
 }
 
-function Questions({ data, items }) {
-  return (
-    <section className="section faqs" aria-labelledby="q-title">
-      <div className="container faqs__inner">
-        <h2 id="q-title" className="faqs__title" data-reveal>{data.titleA}</h2>
-        <div className="faqs__list" data-reveal><Accordion items={items.slice(0, 6)} marker /></div>
-        <Link to="/plans#faq" className="link-arrow faqs__more">{data.more} <RiArrowRightLine aria-hidden="true" /></Link>
-      </div>
-    </section>
-  )
-}
 
 export default function Home() {
   const { t } = useLang()
   const h = t.home
   usePageMeta(t.meta.home)
-  useJsonLd('faq', faqLd(t.how.faq.items))
 
   return (
     <div>
@@ -222,7 +209,6 @@ export default function Home() {
       <Works data={h.works} />
       <Reviews data={h.reviews} />
       <Join data={h.join} />
-      <Questions data={h.faq} items={t.how.faq.items} />
     </div>
   )
 }

@@ -1,5 +1,6 @@
 export default {
   meta: {
+    faq: { title: 'FAQs', desc: 'Answers to common questions about Tutorista: fees and payment, online lessons, how tutors are checked, safety, privacy and teaching with us.' },
     subjects: { title: 'Subjects', desc: 'Every subject and exam Tutorista tutors teach: O and A Levels, Matric and FSc, entry tests, and languages.' },
     home: { title: null, desc: 'Tutorista finds you a tested, verified one-to-one online tutor for O and A Levels, Matric, FSc and entry tests. Fees shown upfront, pay per lesson.' },
     how: { title: 'How it works', desc: 'How Tutorista works: sending a request, the five checks every tutor passes, subjects, fees and common questions.' },
@@ -15,7 +16,44 @@ export default {
   },
 
   subjectsPage: { title: 'Subjects we teach', lead: 'Pick a subject to request a tutor for it. Not listed? Ask anyway, we may still have someone.' },
+  faqPage: {
+    title: 'Questions and answers',
+    lead: 'Fees, lessons, tutors and safety, answered plainly.',
+    topics: 'Topics',
+    groups: [
+      { id: 'fees', h: 'Fees and payment', items: [
+        { q: 'How much does a tutor cost?', a: 'Tutors set their own rates based on experience, subject and level, usually between Rs 1,200 and Rs 2,500 an hour. You see the rate before you book and nothing is added on top.' },
+        { q: 'Is it free to request a tutor?', a: 'Yes. Sending a request and getting a shortlist costs nothing. You only pay for the lessons you book.' },
+        { q: 'How do I pay?', a: 'EasyPaisa, JazzCash, debit or credit card, or bank transfer. You pay per lesson, or per month if you choose a monthly plan.' },
+        { q: 'Is there a contract?', a: 'No. Book one lesson before an exam, a weekly slot for the year, or anything in between. Stop whenever you like.' },
+        { q: 'Can I get a refund?', a: 'Cancel or reschedule free up to 24 hours before a lesson. If you stop a monthly plan, unused lessons are refunded to your original payment method within 7 working days.' },
+      ] },
+      { id: 'lessons', h: 'Lessons', items: [
+        { q: 'Are lessons online or in person?', a: 'Only online. Lessons are live one-to-one video calls you can join from anywhere in Pakistan, or abroad.' },
+        { q: 'What do I need for a lesson?', a: 'A phone or laptop and a working internet connection. A notebook and your past papers help too.' },
+        { q: 'Will the tutor follow my board’s syllabus?', a: 'Yes. We only send tutors who teach your exact board and level, from Cambridge and Federal Board to BISE boards and entry tests.' },
+        { q: 'Can I reschedule a lesson?', a: 'Yes, free of charge up to 24 hours before it starts. Within 24 hours the lesson is charged, unless there is an emergency.' },
+      ] },
+      { id: 'tutors', h: 'Tutors', items: [
+        { q: 'How are tutors checked?', a: 'Every tutor passes five checks before teaching: ID, degrees, a subject test, an interview and a supervised trial lesson.' },
+        { q: 'Can I choose my tutor?', a: 'Yes. We send a shortlist with each tutor’s degree, subjects, rating and rate, and you pick the one you want.' },
+        { q: 'What if the tutor isn’t the right fit?', a: 'Tell us after any lesson and we will suggest another tutor. Finding the right person sometimes takes a second try.' },
+        { q: 'Can I ask for a female tutor?', a: 'Yes. Mention it in your request and we will only shortlist female tutors.' },
+      ] },
+      { id: 'safety', h: 'Safety and privacy', items: [
+        { q: 'Can I sit in on my child’s lessons?', a: 'Yes. Parents can join any lesson from their own phone or laptop, at any time.' },
+        { q: 'How do you keep students safe?', a: 'Tutors are ID-checked before they teach and must not contact students under 18 outside the channels agreed with their parents. Report anything that worries you and we act the same day.' },
+        { q: 'What happens to my information?', a: 'We use it only to match you with a tutor and run your lessons. We never sell it, and you can ask us to delete it at any time.' },
+      ] },
+      { id: 'teaching', h: 'Teaching with Tutorista', items: [
+        { q: 'Can I teach with Tutorista?', a: 'Yes, if you pass the five checks. Apply through the form and choose “I want to teach”.' },
+        { q: 'How much do tutors keep?', a: 'You set your own rate and keep 85% of every fee. The 15% service fee covers finding students, payments and support. Applying is free.' },
+      ] },
+    ],
+    more: { title: 'Still have a question?', body: 'Ask us directly. We usually reply within a few hours.', cta: 'Ask us' },
+  },
   nav: {
+    faq: 'FAQs',
     legal: 'Legal',
     currency: 'Currency', currencyHint: 'Other currencies are estimates. You pay in rupees.',
     home: 'Home', tutors: 'Our tutors', contact: 'Contact', help: 'Questions and help', main: 'Main', subjects: 'Subjects', how: 'How it works', plans: 'Plans', about: 'About', teach: 'Teach with us', find: 'Find a tutor', login: 'Log in', signup: 'Sign up',
@@ -133,7 +171,6 @@ export default {
         { quote: 'Can I sit in on my child’s lessons?', answer: 'Yes. Parents can join any lesson from their own phone or laptop.', tag: 'Parents' },
       ],
     },
-    faq: { title: 'FAQs', titleA: 'What parents ask before booking', more: 'See all questions' },
     intro: 'Tutorista is online tutoring [1] for students across Pakistan, with checked tutors [2], fees shown first and every lesson live from home [3]',
     join: {
       label: 'Join Tutorista as',
@@ -390,19 +427,6 @@ export default {
       lead: 'One rule: the rate you see is the rate you pay.',
       students: { who: 'Students and parents', amount: 'Free', unit: 'to request and to book', points: ['Pay the tutor’s listed lesson rate', 'No booking fee, no markup', 'EasyPaisa, JazzCash, card or bank transfer'], cta: 'Request a tutor' },
       tutors: { who: 'Tutors', amount: '15%', unit: 'service fee per lesson', points: ['Keep 85% of your rate', 'Set your own rate and hours', 'No fee to apply'], cta: 'Apply to teach' },
-    },
-    faq: {
-      title: 'Questions parents ask',
-      lead: 'Koi aur sawal?',
-      link: 'Ask us directly',
-      items: [
-        { q: 'How much does a tutor cost?', a: 'Tutors set their own rates based on experience, subject and level. You see the rate before you book and nothing is added on top. Tutors pay a 15% service fee from their earnings.' },
-        { q: 'Do I have to commit to a number of lessons?', a: 'No. Book one lesson before an exam, a weekly slot for the year, or anything in between. Stop whenever you like.' },
-        { q: 'Are lessons online or in person?', a: 'Only online. Tutorista is an online service, so lessons are live video calls you can join from anywhere in Pakistan with a working internet connection.' },
-        { q: 'How do I pay?', a: 'EasyPaisa, JazzCash, debit or credit card, or bank transfer. You pay per lesson.' },
-        { q: 'What if the tutor isn’t the right fit?', a: 'Tell us after any lesson and we will suggest another tutor. Finding the right person sometimes takes a second try.' },
-        { q: 'Can I teach with Tutorista?', a: 'Yes, if you pass the five checks. Apply through the form and choose “I want to teach”.' },
-      ],
     },
   },
 

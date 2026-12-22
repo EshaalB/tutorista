@@ -31,9 +31,10 @@
 
 ## Pages
 
-- [Home](https://tutorista.vercel.app/): what Tutorista is, how it works, reviews and questions
+- [Home](https://tutorista.vercel.app/): what Tutorista is, how it works and reviews
 - [Our tutors](https://tutorista.vercel.app/tutors): example tutor profiles with subjects, degrees, ratings and rates
-- [Plans and fees](https://tutorista.vercel.app/plans): single lessons, monthly and exam sprint plans, and all questions
+- [Plans and fees](https://tutorista.vercel.app/plans): single lessons, monthly and exam sprint plans
+- [FAQs](https://tutorista.vercel.app/faq): every common question, grouped by fees, lessons, tutors, safety and teaching
 - [Subjects](https://tutorista.vercel.app/subjects): every level and subject taught
 - [Request a tutor](https://tutorista.vercel.app/contact): the free request form for students, parents and tutors
 - [About](https://tutorista.vercel.app/about): the team and what Tutorista holds itself to

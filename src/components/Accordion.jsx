@@ -1,8 +1,8 @@
 import { useState, useId } from 'react'
 import './Accordion.css'
 
-export default function Accordion({ items, numbered = false, marker = false }) {
-  const [openIndex, setOpenIndex] = useState(0)
+export default function Accordion({ items, numbered = false, marker = false, defaultOpen = 0 }) {
+  const [openIndex, setOpenIndex] = useState(defaultOpen)
   const baseId = useId()
 
   return (

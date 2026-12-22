@@ -162,12 +162,6 @@ html[data-motion='off'] .marquee__group + .marquee__group { display: none; }
 :lang(ur) .works__card h3 { text-transform: none; letter-spacing: 0; line-height: 1.6; }
 .works__card p { margin-top: 12px; max-width: 36ch; font-size: 0.9875rem; line-height: 1.5; color: rgb(255 255 255 / 92%); text-shadow: 0 1px 8px rgb(0 0 0 / 30%); }
 
-/* ===== questions: one clean accordion ===== */
-.faqs__inner { max-width: 1000px; }
-.faqs__title { text-align: center; font-size: var(--step-3); font-weight: 600; letter-spacing: -0.035em; }
-:lang(ur) .faqs__title { letter-spacing: 0; line-height: 1.7; }
-.faqs__list { margin-top: clamp(32px, 5vw, 56px); }
-:dir(rtl) .faqs__more { display: flex; justify-content: center; margin-top: 32px; }
 
 @media (max-width: 1100px) {
 }
@@ -278,7 +272,7 @@ html[data-motion='off'] .marquee__group + .marquee__group { display: none; }
 }
 
 /* sections on the same ivory ground: don't stack two full paddings between them */
-.section.reviews + .section.join, .section.join + .section.faqs { padding-top: clamp(8px, 2vw, 24px); }
+.section.reviews + .section.join { padding-top: clamp(8px, 2vw, 24px); }
 
 /* on phones the join card keeps only what decides the click */
 @media (max-width: 560px) {

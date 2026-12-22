@@ -21,7 +21,7 @@ export default function Footer() {
     { id: 'nav', items: [
       <Link key="request" to={requestLink()}>{L.request}</Link>,
       <Link key="plans" to="/plans">{L.plans}</Link>,
-      <Link key="faq" to="/plans#faq">{L.faq}</Link>,
+      <Link key="faq" to="/faq">{L.faq}</Link>,
       <Link key="about" to="/about">{L.about}</Link>,
       <Link key="teach" to={requestLink({ role: 'tutor' })}>{L.teach}</Link>,
     ] },

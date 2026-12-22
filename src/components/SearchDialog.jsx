@@ -21,7 +21,7 @@ function useIndex() {
     const pageDefs = [
       ['plans', '/plans', 'plans pricing monthly sprint packages پلان'],
       ['pricing', '/plans', 'fees price cost rate qeemat kharcha فیس'],
-      ['faq', '/plans#faq', 'questions faq sawal سوال'],
+      ['faq', '/faq', 'questions faq sawal سوال'],
       ['about', '/about', 'about team founders'],
       ['request', '/contact', 'request contact email rabta'],
       ['teach', requestLink({ role: 'tutor' }), 'teach apply job tutor parhana'],

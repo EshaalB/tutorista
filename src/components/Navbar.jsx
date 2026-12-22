@@ -17,7 +17,7 @@ function useOverlay() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
   // pages without a photo hero keep the solid nav
-  return top && !['/privacy', '/terms', '/contact'].includes(pathname)
+  return top && !['/privacy', '/terms', '/contact', '/faq'].includes(pathname)
 }
 
 // The logo, Log in, and one menu button: four dots that fold into a cross when the
@@ -55,6 +55,7 @@ export default function Navbar() {
     ['/subjects', t.nav.subjects],
     ['/tutors', t.nav.tutors],
     ['/plans', t.nav.plans],
+    ['/faq', t.nav.faq],
     ['/about', t.nav.about],
     ['/contact', t.nav.contact],
   ]

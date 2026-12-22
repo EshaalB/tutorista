@@ -25,6 +25,14 @@
     <xhtml:link rel="alternate" hreflang="ur" href="https://tutorista.vercel.app/plans?lang=ur" />
   </url>
   <url>
+    <loc>https://tutorista.vercel.app/faq</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tutorista.vercel.app/faq" />
+    <xhtml:link rel="alternate" hreflang="ur" href="https://tutorista.vercel.app/faq?lang=ur" />
+  </url>
+  <url>
     <loc>https://tutorista.vercel.app/subjects</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>

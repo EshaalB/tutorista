@@ -10,6 +10,7 @@ const About = lazy(() => import('./pages/About'))
 const Contact = lazy(() => import('./pages/Contact'))
 const Legal = lazy(() => import('./pages/Legal'))
 const Plans = lazy(() => import('./pages/Plans'))
+const Faq = lazy(() => import('./pages/Faq'))
 const Subjects = lazy(() => import('./pages/Subjects'))
 const Tutors = lazy(() => import('./pages/Tutors'))
 import AuthProvider from './auth/AuthModal'
@@ -67,6 +68,7 @@ function Pages() {
         <Route path="/" element={<Home />} />
         <Route path="/services" element={<Navigate to="/plans" replace />} />
         <Route path="/plans" element={<Plans />} />
+        <Route path="/faq" element={<Faq />} />
         <Route path="/subjects" element={<Subjects />} />
         <Route path="/tutors" element={<Tutors />} />
         <Route path="/about" element={<About />} />
