@@ -35,8 +35,10 @@ export default function Tutors() {
             {shown.map((x, i) => (
               <li key={x.id} className={`tcard tcard--${i % 3}`} data-reveal style={{ '--i': i % 4 }}>
                 <img className="tcard__img" src={x.pic} alt="" loading="lazy" decoding="async" />
-                <span className="tcard__num" dir="ltr">{String(tutors.indexOf(x) + 1).padStart(2, '0')}</span>
-                <span className="tcard__badge" dir="ltr">Rs {num(x.rate, 'en')}<small>{p.perHour}</small></span>
+                <div className="tcard__tags">
+                  <span className="tcard__level">{t.levels[x.level].label}</span>
+                  <span className="tcard__badge"><bdi>Rs {num(x.rate, 'en')}</bdi><small>{p.perHour}</small></span>
+                </div>
 
                 <div className="tcard__body">
                   <h2 dir="ltr">{x.name}</h2>
@@ -46,10 +48,13 @@ export default function Tutors() {
                     <span>{num(x.lessons, lang)} {p.lessons}</span>
                     <span>{x.subjects.map(s => subjectName(s, lang)).join(' · ')}</span>
                   </p>
-                  <Link to={requestLink({ level: x.level, subject: x.subjects[0] })} className="btn btn--light tcard__cta"
-                    aria-label={`${p.request}: ${x.name}`}>
-                    {p.request} <RiArrowRightLine aria-hidden="true" />
-                  </Link>
+                  <div className="tcard__foot">
+                    <Link to={requestLink({ level: x.level, subject: x.subjects[0] })} className="btn btn--light tcard__cta"
+                      aria-label={`${p.request}: ${x.name}`}>
+                      {p.request} <RiArrowRightLine aria-hidden="true" />
+                    </Link>
+                    <span className="tcard__exp"><strong>{num(x.years, lang)}</strong> {p.yrs}</span>
+                  </div>
                 </div>
               </li>
             ))}
