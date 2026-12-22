@@ -56,7 +56,7 @@ function Hero({ h }) {
             <form className="phero__search" role="search" onSubmit={(e) => { e.preventDefault(); setQuery(e.currentTarget.q.value.trim()); setSearching(true) }}>
               <RiSearchLine aria-hidden="true" />
               <input name="q" type="search" aria-label={h.searchLabel} placeholder={h.searchHint} autoComplete="off" />
-              <button type="submit" className="phero__search-go">{h.searchGo}</button>
+              <button type="submit" className="phero__search-go" aria-label={h.searchGo}><RiArrowRightLine aria-hidden="true" /></button>
             </form>
           </div>
           {searching && <SearchDialog initialQuery={query} onClose={() => setSearching(false)} />}

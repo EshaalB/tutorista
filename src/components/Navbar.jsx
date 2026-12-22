@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
 import { requestLink } from '../content/site'
-import { useLang, languages } from '../i18n'
+import { useLang } from '../i18n'
 import SearchDialog from './SearchDialog'
 import { useAuthModal } from '../auth'
 import './Navbar.css'
@@ -22,14 +22,13 @@ function useOverlay() {
 // The logo, Log in, and one menu button: four dots that fold into a cross when the
 // menu card opens.
 export default function Navbar() {
-  const { t, lang, setLang } = useLang()
+  const { t } = useLang()
   const [open, setOpen] = useState(false)
   const [searching, setSearching] = useState(false)
   const overlay = useOverlay()
   const auth = useAuthModal()
   const button = useRef(null)
   const panel = useRef(null)
-  const other = languages.find(l => l.id !== lang)
 
   useEffect(() => {
     const onKey = (e) => {
@@ -84,9 +83,6 @@ export default function Navbar() {
               ))}
             </ul>
           </nav>
-          <div className="menu__tools" style={{ '--i': links.length }}>
-            <button type="button" lang={other.htmlLang} onClick={() => setLang(other.id)}>{other.name}</button>
-          </div>
         </div>
       </div>
 

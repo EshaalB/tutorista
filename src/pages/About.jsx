@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { RiArrowRightLine } from 'react-icons/ri'
 import PageHero from '../components/PageHero'
 import TeamShowcase from '../components/TeamShowcase'
-import { requestLink } from '../content/site'
+import { requestLink, site } from '../content/site'
 import { useLang } from '../i18n'
 import { usePageMeta } from '../hooks/usePageMeta'
 import './About.css'
@@ -17,7 +17,7 @@ export default function About() {
       <PageHero title={a.hero.titleA} soft={a.hero.titleB} lead={a.hero.p1} img="/img/join-tutor.webp" />
 
       <section className="section about-intro">
-        <div className="container"><p className="bigline" data-reveal>{a.hero.p2}</p></div>
+        <div className="container"><p className="bigline">{a.hero.p2}</p></div>
       </section>
 
       <section className="section story">
@@ -53,7 +53,7 @@ export default function About() {
           <p className="band__lead">{a.cta.lead}</p>
           <div className="band__actions">
             <Link to={requestLink({ role: 'tutor' })} className="btn btn--light">{a.cta.teach} <RiArrowRightLine aria-hidden="true" /></Link>
-            <Link to={requestLink({ role: 'other' })} className="btn btn--outline-light">{a.cta.touch}</Link>
+            <a href={`mailto:${site.email}`} className="btn btn--outline-light">{a.cta.touch}</a>
           </div>
         </div>
       </section>

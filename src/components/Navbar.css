@@ -16,8 +16,8 @@
 .nav--overlay .nav__logo--dark { opacity: 0; }
 
 .nav__actions { margin-inline-start: auto; display: flex; align-items: center; gap: 10px; }
-.nav__login { min-height: 44px; padding: 8px 22px; font-size: 0.9375rem; color: var(--ink); box-shadow: inset 0 0 0 1.5px currentColor; --fill: var(--ink); --fill-ink: #fff; }
-.nav--overlay .nav__login { color: var(--ink); background: var(--ivory); box-shadow: none; --fill: var(--sky); --fill-ink: var(--ink); }
+.nav__login { min-height: 44px; padding: 8px 22px; font-size: 0.9375rem; --btn-bg: transparent; --btn-ink: var(--ink); --btn-ring: inset 0 0 0 1.5px currentColor; --btn-fill: var(--ink); --btn-fill-ink: #fff; }
+.nav--overlay .nav__login { --btn-bg: var(--ivory); --btn-ink: var(--ink); --btn-ring: none; --btn-fill: var(--sky); --btn-fill-ink: var(--ink); }
 
 /* four dots in a square; open, each stretches toward the middle and the set forms a cross */
 .nav__menu { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: var(--ink); background: var(--tint); transition: background-color .2s var(--ease), color .2s var(--ease); }

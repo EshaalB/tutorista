@@ -36,8 +36,7 @@
 :lang(ur) .phero__title { line-height: 1.6; letter-spacing: 0; }
 .phero__lead { margin-top: 24px; max-width: 44ch; font-size: var(--step-1); line-height: 1.55; color: rgb(255 255 255 / 78%); }
 .phero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
-.phero__btn--main { background: #fff; color: var(--ink); }
-.phero__btn--main { --fill: var(--sky); }
+.phero__btn--main { --btn-bg: #fff; --btn-ink: var(--ink); --btn-fill: var(--sky); --btn-fill-ink: var(--ink); }
 .phero :focus-visible { outline-color: #fff; }
 
 
@@ -102,8 +101,8 @@ html[data-motion='off'] .marquee__group + .marquee__group { display: none; }
 :lang(ur) .join__title { letter-spacing: 0; line-height: 1.6; min-height: 3.2em; }
 .join__text { min-height: calc(1.55em * 3); max-width: 46ch; color: var(--ink); line-height: 1.55; }
 .join__points { display: grid; gap: 6px; padding-inline-start: 22px; list-style: disc; font-family: var(--font-display); font-size: var(--step-1); font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
-.join__cta { width: 100%; background: var(--ink); color: #fff; }
-.join__cta { --fill: var(--sky); --fill-ink: var(--ink); }
+.join__cta { width: 100%; }
+.join__cta { --btn-bg: var(--ink); --btn-ink: #fff; --btn-fill: var(--sky); --btn-fill-ink: var(--ink); }
 .join__link { justify-self: center; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; font-weight: 500; }
 @media (max-width: 860px) {
   .join__card { grid-template-columns: minmax(0, 1fr); }
@@ -224,16 +223,20 @@ html[data-motion='off'] .marquee__group + .marquee__group { display: none; }
 .phero__stats strong { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 1.4rem + 1.4vw, 2.6rem); letter-spacing: -0.04em; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
 .phero__stats span { font-size: 0.9375rem; color: rgb(255 255 255 / 78%); }
 .phero__search {
-  display: flex; align-items: center; gap: 10px; flex: 1 1 300px; max-width: 420px; min-height: 52px; padding: 4px 4px 4px 20px;
-  border-radius: 999px; background: rgb(255 255 255 / 16%); box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 55%); color: #fff; backdrop-filter: blur(8px);
+  display: flex; align-items: center; gap: 10px; flex: 1 1 280px; max-width: 380px; min-height: 52px; padding: 4px 4px 4px 18px;
+  border-radius: 999px; background: rgb(255 255 255 / 12%); color: #fff; transition: background-color .2s var(--ease);
 }
-:dir(rtl) .phero__search { padding: 4px 20px 4px 4px; }
-.phero__search svg { flex: none; width: 20px; height: 20px; }
-.phero__search input { flex: 1; min-width: 0; height: 44px; border: 0; background: none; color: #fff; font: inherit; outline: none; }
-.phero__search input::placeholder { color: rgb(255 255 255 / 72%); }
-.phero__search:focus-within { box-shadow: inset 0 0 0 2px #fff; }
-.phero__search-go { flex: none; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #fff; color: var(--ink); font-weight: 500; transition: background-color .2s var(--ease); }
-.phero__search-go:hover { background: var(--sky); }
+:dir(rtl) .phero__search { padding: 4px 18px 4px 4px; }
+.phero__search:hover { background: rgb(255 255 255 / 18%); }
+.phero__search:focus-within { background: rgb(255 255 255 / 22%); outline: 2px solid #fff; outline-offset: 2px; }
+.phero__search > svg { flex: none; width: 18px; height: 18px; opacity: .8; }
+.phero__search input { flex: 1; min-width: 0; height: 44px; border: 0; background: none; color: #fff; font: inherit; font-size: 0.9875rem; outline: none; }
+.phero__search input::placeholder { color: rgb(255 255 255 / 70%); }
+.phero__search input::-webkit-search-cancel-button { filter: invert(1); }
+.phero__search-go { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgb(255 255 255 / 16%); color: #fff; transition: background-color .2s var(--ease), color .2s var(--ease); }
+.phero__search-go svg { width: 20px; height: 20px; }
+:dir(rtl) .phero__search-go svg { transform: scaleX(-1); }
+.phero__search-go:hover { background: #fff; color: var(--ink); }
 @media (max-width: 760px) {
   .phero__stats { gap: 12px 24px; margin-bottom: 32px; }
   .phero__stats strong { font-size: 1.6rem; }

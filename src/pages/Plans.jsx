@@ -20,65 +20,42 @@ export default function Plans() {
 
       <section className="section plans">
         <div className="container">
-          <div className="compare" role="region" aria-label={p.compare.caption} tabIndex={0}>
-            <table className="compare__table">
-              <caption className="sr-only">{p.compare.caption}</caption>
-              <thead>
-                <tr>
-                  <th scope="col" className="compare__corner"><span className="sr-only">{p.compare.feature}</span></th>
-                  {p.items.map(plan => (
-                    <th key={plan.id} scope="col" className={`compare__plan ${plan.id === 'monthly' ? 'is-featured' : ''}`}>
-                      <span className="compare__name">{plan.name}</span>
-                      {plan.badge && <span className="compare__badge">{plan.badge}</span>}
-                      <span className="compare__desc">{plan.desc}</span>
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {p.compare.rows.map(row => (
-                  <tr key={row.label}>
-                    <th scope="row">{row.label}</th>
-                    {row.values.map((v, i) => (
-                      <td key={p.items[i].id} className={p.items[i].id === 'monthly' ? 'is-featured' : ''}>
-                        {v === true ? <><RiCheckLine className="compare__yes" aria-hidden="true" /><span className="sr-only">{p.compare.yes}</span></>
-                          : v === false ? <><span className="compare__no" aria-hidden="true">–</span><span className="sr-only">{p.compare.no}</span></>
-                          : v}
-                      </td>
+          <ul className="plancards">
+            {p.items.map((plan, i) => {
+              const featured = plan.id === 'monthly'
+              const points = p.compare.rows
+                .map(row => ({ label: row.label, v: row.values[i] }))
+                .filter(x => x.v !== false)
+              return (
+                <li key={plan.id} className={`plancard ${featured ? 'is-featured' : ''}`}>
+                  <div className="plancard__head">
+                    <h2>{plan.name}</h2>
+                    {plan.badge && <span className="plancard__badge">{plan.badge}</span>}
+                  </div>
+                  <p className="plancard__desc">{plan.desc}</p>
+                  <p className="plancard__price"><strong>{plan.price}</strong> <span>{plan.unit}</span></p>
+                  <ul className="plancard__points">
+                    {points.map(x => (
+                      <li key={x.label}><RiCheckLine aria-hidden="true" /><span>{x.v === true ? x.label : <><b>{x.label}:</b> {x.v}</>}</span></li>
                     ))}
-                  </tr>
-                ))}
-              </tbody>
-              <tfoot>
-                <tr>
-                  <th scope="row"><span className="sr-only">{p.compare.feature}</span></th>
-                  {p.items.map(plan => (
-                    <td key={plan.id} className={plan.id === 'monthly' ? 'is-featured' : ''}>
-                      <p className="compare__price"><strong>{plan.price}</strong> <span>{plan.unit}</span></p>
-                      <button type="button" onClick={() => auth.open('signup', { plan: plan.id })} className={`btn ${plan.id === 'monthly' ? 'btn--light' : 'btn--primary'} btn--block`}>
-                        {plan.cta}
-                      </button>
-                    </td>
-                  ))}
-                </tr>
-              </tfoot>
-            </table>
-          </div>
-          <p className="t-small plans__note">{p.note}</p>
-        </div>
-      </section>
-
-      <section className="section included">
-        <div className="container included__grid">
-          <h2 className="sec-title">{p.included.title}</h2>
-          <ul className="included__list">
-            {p.included.points.map(pt => (
-              <li key={pt}><span aria-hidden="true"><RiCheckLine /></span>{pt}</li>
-            ))}
+                  </ul>
+                  <button type="button" onClick={() => auth.open('signup', { plan: plan.id })} className={`btn ${featured ? 'btn--light' : 'btn--primary'} btn--block`}>
+                    {plan.cta}
+                  </button>
+                </li>
+              )
+            })}
           </ul>
-          <div className="included__tutor">
-            <h3>{p.tutors.title}</h3>
-            <p>{p.tutors.body}</p>
+          <div className="plans__included">
+            <h2>{p.included.title}</h2>
+            <ul>{p.included.points.map(pt => <li key={pt}>{pt}</li>)}</ul>
+          </div>
+          <p className="plans__note">{p.note}</p>
+          <div className="plans__tutor">
+            <div>
+              <h2>{p.tutors.title}</h2>
+              <p>{p.tutors.body}</p>
+            </div>
             <Link to={requestLink({ role: 'tutor' })} className="btn btn--light">{p.tutors.cta} <RiArrowRightLine aria-hidden="true" /></Link>
           </div>
         </div>

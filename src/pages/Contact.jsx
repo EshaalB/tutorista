@@ -7,7 +7,8 @@ import { usePageMeta } from '../hooks/usePageMeta'
 import PageHero from '../components/PageHero'
 import './Contact.css'
 
-const roleIds = ['parent', 'student', 'tutor', 'other']
+const roleIds = ['parent', 'student', 'tutor']
+const learnerRoles = ['parent', 'student']
 const subjectOptions = Object.keys(subjectInfo)
 const en = dictionaries.en
 
@@ -38,7 +39,7 @@ function Contact({ params }) {
   const [role, setRole] = useState(roleIds.includes(params.get('role')) ? params.get('role') : 'parent')
   const [sent, setSent] = useState(null)
   const isLearner = role === 'parent' || role === 'student'
-  const kind = isLearner ? 'learner' : role
+  const kind = isLearner ? 'learner' : 'tutor'
   const levelParam = params.get('level')
 
   usePageMeta({ title: role === 'tutor' ? t.meta.contact.tutorTitle : t.meta.contact.title, desc: t.meta.contact.desc })
@@ -62,13 +63,21 @@ function Contact({ params }) {
   return (
     <>
     <PageHero compact title={c.title[kind]} lead={c.lead[kind]} img={role === 'tutor' ? '/img/join-tutor.webp' : '/img/join-student.webp'}>
+      <div className="reqswitch" role="tablist" aria-label={c.who}>
+        {['learner', 'tutor'].map(k => (
+          <button key={k} type="button" role="tab" aria-selected={kind === k} className={kind === k ? 'is-on' : ''}
+            onClick={() => { setRole(k === 'tutor' ? 'tutor' : 'parent'); setSent(null) }}>
+            {c.switch[k]}
+          </button>
+        ))}
+      </div>
       <ul className="quick" aria-label={c.kicker.other}>
         {site.whatsapp && (
-          <li><a className="quick__item" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noreferrer">
+          <li><a className="btn btn--outline-light quick__item" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noreferrer">
             <RiWhatsappLine aria-hidden="true" /> {c.quick.whatsapp}
           </a></li>
         )}
-        <li><a className="quick__item" href={`mailto:${site.email}`}>
+        <li><a className="btn btn--outline-light quick__item" href={`mailto:${site.email}`}>
           <RiMailLine aria-hidden="true" /> <span dir="ltr">{site.email}</span>
         </a></li>
       </ul>
@@ -87,17 +96,19 @@ function Contact({ params }) {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="form">
-              <fieldset className="form__roles">
-                <legend className="form__label">{c.who}</legend>
-                <div className="form__seg">
-                  {roleIds.map(r => (
-                    <label key={r}>
-                      <input type="radio" name="role" value={r} checked={role === r} onChange={() => setRole(r)} />
-                      <span>{c.roles[r]}</span>
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
+              {isLearner && (
+                <fieldset className="form__roles">
+                  <legend className="form__label">{c.who}</legend>
+                  <div className="form__seg">
+                    {learnerRoles.map(r => (
+                      <label key={r}>
+                        <input type="radio" name="role" value={r} checked={role === r} onChange={() => setRole(r)} />
+                        <span>{c.roles[r]}</span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+              )}
 
               <div className="form__row">
                 <div className="field">
@@ -153,9 +164,9 @@ function Contact({ params }) {
 
               <div className="field">
                 <label htmlFor="message" className="form__label">
-                  {role === 'other' ? c.labels.message : <>{c.labels.anything} <span>{c.labels.optional}</span></>}
+                  <>{c.labels.anything} <span>{c.labels.optional}</span></>
                 </label>
-                <textarea id="message" name="message" rows="4" required={role === 'other'} placeholder={isLearner ? c.labels.messagePh : ''} />
+                <textarea id="message" name="message" rows="4"  placeholder={isLearner ? c.labels.messagePh : ''} />
               </div>
 
               <button type="submit" className="btn btn--primary btn--block form__submit">

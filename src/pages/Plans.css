@@ -1,43 +1,40 @@
-/* comparison table in one rounded card; the featured plan is a dark column */
-.compare { position: relative; overflow-x: auto; padding: 8px; border-radius: 24px; background: var(--paper); scrollbar-width: thin; }
-.compare__table { width: 100%; min-width: 720px; border-collapse: separate; border-spacing: 0; text-align: start; }
-.compare__table th, .compare__table td { padding: 16px 20px; text-align: start; vertical-align: top; }
-.compare__table tbody th { font-weight: 500; color: var(--ink); width: 28%; }
-.compare__table td { color: var(--muted); }
-.compare__table tbody tr:nth-child(odd) > * { background: var(--ivory); }
-.compare__table tbody tr:nth-child(odd) > :first-child { border-radius: 12px 0 0 12px; }
-.compare__table tfoot td, .compare__table tfoot th { padding-block: 24px; }
-.compare__table .is-featured, .compare__table tbody tr > .is-featured { background: var(--cobalt-900); color: rgb(247 244 243 / 82%); }
-.compare__table thead .is-featured { border-radius: 18px 18px 0 0; }
-.compare__table tfoot .is-featured { border-radius: 0 0 18px 18px; }
-.compare__name { display: block; font-family: var(--font-display); font-size: var(--step-2); font-weight: 600; letter-spacing: -0.03em; color: var(--ink); }
-.compare__badge { display: inline-block; margin-top: 8px; padding: 3px 10px; border-radius: 999px; background: var(--sky); color: var(--ink); font-size: 0.75rem; font-weight: 600; }
-.compare__desc { display: block; margin-top: 8px; font-weight: 400; font-size: var(--step--1); color: var(--muted); max-width: 28ch; }
-.compare__yes { width: 22px; height: 22px; color: var(--sky-600); }
-.compare__no { color: var(--muted); opacity: .5; font-size: 1.25rem; line-height: 1; }
-.compare__price { margin-bottom: 16px; display: grid; gap: 2px; }
-.compare__price strong { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.6rem, 1.3rem + 1vw, 2.2rem); letter-spacing: -0.03em; color: var(--ink); line-height: 1.1; font-variant-numeric: tabular-nums; }
-.compare__price span { font-size: var(--step--1); color: var(--muted); }
-.is-featured :is(.compare__name, .compare__price strong) { color: #fff; }
-.is-featured :is(.compare__desc, .compare__price span) { color: rgb(247 244 243 / 72%); }
-.is-featured .compare__yes { color: var(--sky); }
-.compare__table tfoot .btn { white-space: normal; }
-.plans__note { margin-top: 20px; }
+/* three plan cards side by side; the featured one is dark */
+.plancards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
+.plancard { display: flex; flex-direction: column; gap: 16px; padding: clamp(24px, 3vw, 32px); border-radius: 24px; background: var(--paper); }
+.plancard.is-featured { background: var(--cobalt-900); color: rgb(247 244 243 / 80%); }
+.plancard__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.plancard h2 { font-size: var(--step-2); font-weight: 600; letter-spacing: -0.03em; }
+.plancard.is-featured h2 { color: #fff; }
+.plancard__badge { padding: 4px 12px; border-radius: 999px; background: var(--sky); color: var(--ink); font-size: 0.8125rem; font-weight: 600; }
+.plancard__desc { color: var(--muted); }
+.plancard.is-featured .plancard__desc { color: rgb(247 244 243 / 72%); }
+.plancard__price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; }
+.plancard__price strong { font-family: var(--font-display); font-size: clamp(2rem, 1.5rem + 1.4vw, 2.75rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
+.plancard.is-featured .plancard__price strong { color: #fff; }
+.plancard__price span { font-size: 0.9375rem; color: var(--muted); }
+.plancard.is-featured .plancard__price span { color: rgb(247 244 243 / 70%); }
+.plancard__points { display: grid; gap: 10px; margin-bottom: auto; font-size: 0.9375rem; }
+.plancard__points li { display: flex; gap: 10px; align-items: flex-start; }
+.plancard__points svg { flex: none; width: 18px; height: 18px; margin-top: 2px; color: var(--sky-600); }
+.plancard.is-featured .plancard__points svg { color: var(--sky); }
+.plancard__points b { font-weight: 600; color: var(--ink); }
+.plancard.is-featured .plancard__points b { color: #fff; }
 
-/* what every plan includes: tick cards, and a dark card for tutors */
-.included { padding-top: 0; }
-.included__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.included__grid .sec-title { grid-column: 1 / -1; margin-bottom: 20px; }
-.included__list { display: contents; }
-.included__list li { display: flex; align-items: center; gap: 14px; padding: 20px 22px; border-radius: 18px; background: var(--paper); font-size: var(--step-1); color: var(--ink); }
-.included__list span { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--sky); color: var(--ink); }
-.included__list span svg { width: 18px; height: 18px; }
-.included__tutor { grid-column: 1 / -1; display: grid; gap: 10px; justify-items: start; margin-top: 8px; padding: clamp(28px, 4vw, 44px); border-radius: 22px; background: var(--cobalt-900); color: rgb(247 244 243 / 80%); }
-.included__tutor h3 { font-size: var(--step-3); font-weight: 600; letter-spacing: -0.035em; color: #fff; }
-.included__tutor .btn { margin-top: 8px; }
-@media (max-width: 760px) { .included__grid { grid-template-columns: minmax(0, 1fr); } }
+/* what every plan includes, as one row of pills */
+.plans__included { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 24px; }
+.plans__included h2 { font-size: 1rem; font-weight: 600; letter-spacing: 0; }
+.plans__included ul { display: flex; flex-wrap: wrap; gap: 8px; }
+.plans__included li { padding: 8px 14px; border-radius: 999px; background: var(--cream); font-size: 0.9375rem; color: var(--ink); }
+.plans__note { margin-top: 16px; font-size: 0.875rem; color: var(--muted); }
+
+/* a slim dark strip for tutors */
+.plans__tutor { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; margin-top: 40px; padding: clamp(24px, 3vw, 36px); border-radius: 24px; background: var(--cobalt-900); color: rgb(247 244 243 / 78%); }
+.plans__tutor h2 { font-size: var(--step-2); font-weight: 600; letter-spacing: -0.03em; color: #fff; }
+.plans__tutor p { margin-top: 4px; max-width: 56ch; }
+@media (max-width: 960px) { .plancards { grid-template-columns: minmax(0, 1fr); } }
 
 /* questions */
+.plans-faq { padding-top: 0; }
 .plans-faq__grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 80px); align-items: start; }
 .plans-faq__lead { margin-top: 16px; color: var(--muted); }
 @media (max-width: 860px) { .plans-faq__grid { grid-template-columns: minmax(0, 1fr); } }

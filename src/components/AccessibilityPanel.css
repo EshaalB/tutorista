@@ -23,7 +23,9 @@
 .a11y__label { display: block; font-weight: 500; font-size: 0.9375rem; }
 .a11y__hint { display: block; font-size: 0.8125rem; color: var(--muted); line-height: 1.4; }
 
-.a11y__group { padding: 10px 0 14px; border-bottom: 1px solid var(--line); }
+.a11y__group { padding: 10px 0 14px; }
+.a11y__langs { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+.a11y__langs button { min-height: 48px !important; }
 .a11y__sizes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
 .a11y__sizes button {
   display: grid; place-items: center; gap: 2px; min-height: 64px; border-radius: var(--r-btn);

@@ -87,7 +87,7 @@ export default {
         { num: '4.9/5', label: 'average parent rating' },
         { num: 'Rs 1,500', label: 'typical hourly fee' },
       ],
-      searchLabel: 'Search a subject or exam', searchHint: 'Physics, MDCAT, O Level Maths…', searchGo: 'Search',
+      searchLabel: 'Search subjects and exams', searchHint: 'Search a subject, like O Level Physics', searchGo: 'Search',
       stats: [
         { num: '20+', label: 'Subjects and tests' },
         { num: 'O/A Levels, Matric, FSc', label: 'and entry tests' },
@@ -388,6 +388,7 @@ export default {
     lead: { learner: 'A few details now saves a lot of back and forth later.', tutor: 'We will reply with the next step in our checks.', other: 'We read every message and reply by email.' },
     roles: { parent: 'I’m a parent', student: 'I’m a student', tutor: 'I want to teach', other: 'Something else' },
     who: 'Who is this for?',
+    switch: { learner: 'Find a tutor', tutor: 'Become a tutor' },
     labels: {
       nameParent: 'Your name', name: 'Name', email: 'Email', level: 'Level', levelPlaceholder: 'Choose a level', subject: 'Subject',
       format: 'Where should lessons happen?', formats: { online: 'Online', home: 'At home', either: 'Either' },

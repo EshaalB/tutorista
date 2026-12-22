@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { RiCloseLine, RiVolumeUpLine, RiStopFill } from 'react-icons/ri'
 import { usePreferences } from '../a11y'
-import { useLang } from '../i18n'
+import { useLang, languages } from '../i18n'
 import './AccessibilityPanel.css'
 
 function AccessIcon() {
@@ -74,7 +74,7 @@ function useReadAloud(lang) {
 }
 
 export default function AccessibilityPanel() {
-  const { t, lang } = useLang()
+  const { t, lang, setLang } = useLang()
   const a = t.a11y
   const { prefs, setPref, reset } = usePreferences()
   const [open, setOpen] = useState(false)
@@ -123,6 +123,17 @@ export default function AccessibilityPanel() {
             <button type="button" className="a11y__close" onClick={() => { setOpen(false); triggerRef.current?.focus() }} aria-label={a.close}>
               <RiCloseLine aria-hidden="true" />
             </button>
+          </div>
+
+          <div className="a11y__group" role="group" aria-label={t.nav.language}>
+            <span className="a11y__label">{t.nav.language}</span>
+            <div className="a11y__sizes a11y__langs">
+              {languages.map(l => (
+                <button key={l.id} type="button" lang={l.htmlLang} aria-pressed={lang === l.id} onClick={() => setLang(l.id)}>
+                  <span className="a11y__size-name">{l.name}</span>
+                </button>
+              ))}
+            </div>
           </div>
 
           <div className="a11y__group" role="group" aria-label={a.text}>
