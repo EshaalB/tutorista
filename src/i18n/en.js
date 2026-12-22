@@ -179,6 +179,7 @@ export default {
           "who": "Mother of an O Level student",
           "place": "Lahore",
           "subject": "O Level Physics",
+          "result": "D to B in six weeks",
           "text": "Hassan dreaded physics. After six weeks with Ayesha he asks for extra past papers on weekends. His mock went from a D to a B, and I get a short note after every lesson, so I always know where he stands.",
           "stars": 5
         },
@@ -187,6 +188,7 @@ export default {
           "who": "A Level student",
           "place": "Karachi",
           "subject": "A Level Maths",
+          "result": "Marked for method, not just answers",
           "text": "My tutor marks my working, not just the answer. That changed how I study.",
           "stars": 5
         },
@@ -195,6 +197,7 @@ export default {
           "who": "Mother of two",
           "place": "Dubai, UAE",
           "subject": "Urdu and Islamiyat",
+          "result": "Pakistani syllabus, from Dubai",
           "text": "We live in Dubai and wanted the children to keep up with Pakistani curriculum Urdu. Lessons fit around their school day here, and the fee is a fraction of local tutors.",
           "stars": 5
         },
@@ -203,6 +206,7 @@ export default {
           "who": "MDCAT candidate",
           "place": "Multan",
           "subject": "MDCAT Biology",
+          "result": "A full mock every Sunday",
           "text": "Daily practice and a mock every Sunday. I finally stopped panicking at the timer.",
           "stars": 5
         },
@@ -211,6 +215,7 @@ export default {
           "who": "Father of a Matric student",
           "place": "Faisalabad",
           "subject": "Matric Chemistry",
+          "result": "Understands it, no cramming",
           "text": "Sana explains in Urdu first, then in exam English. My daughter understands it now instead of memorising it.",
           "stars": 5
         },
@@ -219,6 +224,7 @@ export default {
           "who": "IELTS candidate",
           "place": "London, UK",
           "subject": "IELTS",
+          "result": "Band 6 to 7.5 in two months",
           "text": "Went from band 6 to 7.5 in two months. Maryam gave me honest feedback on every essay, and evening slots worked with my job.",
           "stars": 5
         }

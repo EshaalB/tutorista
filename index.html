@@ -5,13 +5,79 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tutorista | Tested online tutors, fair fees</title>
     <meta name="description" content="Tutorista matches students in Pakistan and abroad with tested, verified one-to-one tutors for O and A Levels, Matric, FSc and entry tests, at fair fees." />
-    <meta name="theme-color" content="#172c5c" />
+    <meta name="theme-color" content="#1b2c3b" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://tutorista.vercel.app/" />
+    <link rel="alternate" hreflang="en" href="https://tutorista.vercel.app/" />
+    <link rel="alternate" hreflang="ur" href="https://tutorista.vercel.app/?lang=ur" />
+    <link rel="alternate" hreflang="x-default" href="https://tutorista.vercel.app/" />
     <link rel="icon" type="image/png" href="/brand/favicon.png" />
+    <link rel="apple-touch-icon" href="/brand/favicon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Tutorista" />
-    <meta property="og:title" content="Tutorista | Tested tutors, fair fees" />
-    <meta property="og:description" content="Every tutor tested and verified. O and A Levels, Matric, FSc and entry tests online, online or at home." />
-    <meta property="og:image" content="https://tutorista.vercel.app/img/pk-uniform.webp" />
+    <meta property="og:locale" content="en_PK" />
+    <meta property="og:locale:alternate" content="ur_PK" />
+    <meta property="og:url" content="https://tutorista.vercel.app/" />
+    <meta property="og:title" content="Tutorista | Tested online tutors, fair fees" />
+    <meta property="og:description" content="Tested one-to-one online tutors for O and A Levels, Matric, FSc, MDCAT, ECAT and IELTS. Fees from Rs 1,500 a lesson, shown upfront." />
+    <meta property="og:image" content="https://tutorista.vercel.app/img/hero.webp" />
+    <meta property="og:image:alt" content="A student in a live online lesson with a Tutorista tutor" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Tutorista | Tested online tutors, fair fees" />
+    <meta name="twitter:description" content="Tested one-to-one online tutors for O and A Levels, Matric, FSc, MDCAT, ECAT and IELTS. Fees from Rs 1,500 a lesson, shown upfront." />
+    <meta name="twitter:image" content="https://tutorista.vercel.app/img/hero.webp" />
+    <link rel="alternate" type="text/plain" title="Tutorista summary for AI assistants" href="/llms.txt" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "EducationalOrganization",
+          "@id": "https://tutorista.vercel.app/#org",
+          "name": "Tutorista",
+          "url": "https://tutorista.vercel.app/",
+          "logo": "https://tutorista.vercel.app/brand/favicon.png",
+          "email": "hello@tutorista.pk",
+          "description": "Online one-to-one tutoring for students in Pakistan and Pakistani families abroad. Every tutor passes five checks (ID, degrees, a subject test, an interview and a supervised trial lesson) before teaching.",
+          "foundingLocation": { "@type": "Place", "name": "Lahore, Pakistan" },
+          "areaServed": [{ "@type": "Country", "name": "Pakistan" }, { "@type": "Country", "name": "United Arab Emirates" }, { "@type": "Country", "name": "United Kingdom" }],
+          "knowsLanguage": ["en", "ur"],
+          "founder": [
+            { "@type": "Person", "name": "Eshaal Rehmatullah", "jobTitle": "Chief Executive Officer" },
+            { "@type": "Person", "name": "Asad Usman", "jobTitle": "Chief Technology Officer" }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://tutorista.vercel.app/#site",
+          "url": "https://tutorista.vercel.app/",
+          "name": "Tutorista",
+          "inLanguage": ["en", "ur"],
+          "publisher": { "@id": "https://tutorista.vercel.app/#org" }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://tutorista.vercel.app/#tutoring",
+          "name": "One-to-one online tutoring",
+          "serviceType": "Online tutoring",
+          "provider": { "@id": "https://tutorista.vercel.app/#org" },
+          "areaServed": { "@type": "Country", "name": "Pakistan" },
+          "availableChannel": { "@type": "ServiceChannel", "serviceUrl": "https://tutorista.vercel.app/contact" },
+          "audience": { "@type": "EducationalAudience", "educationalRole": "student" },
+          "description": "Live one-to-one online lessons for O Levels, A Levels, Matric, FSc, MDCAT, ECAT, NUST NET, SAT and IELTS, with tested tutors and fees shown before booking.",
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Plans",
+            "itemListElement": [
+              { "@type": "Offer", "name": "Single lessons", "description": "Book one lesson at a time.", "priceSpecification": { "@type": "UnitPriceSpecification", "price": 1500, "priceCurrency": "PKR", "unitText": "lesson", "minPrice": 1500 } },
+              { "@type": "Offer", "name": "Monthly", "description": "Eight lessons a month with the same tutor.", "priceSpecification": { "@type": "UnitPriceSpecification", "price": 10000, "priceCurrency": "PKR", "unitText": "month", "minPrice": 10000 } },
+              { "@type": "Offer", "name": "Exam sprint", "description": "16 lessons in 4 weeks before MDCAT, ECAT or board exams.", "priceSpecification": { "@type": "PriceSpecification", "price": 18000, "priceCurrency": "PKR", "minPrice": 18000 } }
+            ]
+          }
+        }
+      ]
+    }
+    </script>
     <link rel="preload" href="/fonts/satoshi-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/figtree-variable.woff2" as="font" type="font/woff2" crossorigin />
     <script>
@@ -30,6 +96,23 @@
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main>
+        <h1>Tutorista: tested one-to-one online tutors in Pakistan</h1>
+        <p>Tutorista matches students in Pakistan and Pakistani families abroad with tested tutors for live one-to-one online lessons in O Levels, A Levels, Matric, FSc, MDCAT, ECAT, NUST NET, SAT and IELTS, in English and Urdu.</p>
+        <h2>How it works</h2>
+        <ol>
+          <li>Send a request with the subject, level, board and your free times. It is free.</li>
+          <li>Get a shortlist of tested tutors who teach that syllabus, each with their rate.</li>
+          <li>Book a first lesson. If it clicks, set up a regular slot. If not, we suggest someone else.</li>
+        </ol>
+        <h2>Fees</h2>
+        <p>Single lessons from Rs 1,500. Monthly plans of eight lessons from Rs 10,000. A four-week exam sprint of 16 lessons from Rs 18,000. Tutors set their own rates, shown before you book, with nothing added on top. Pay by EasyPaisa, JazzCash, card or bank transfer.</p>
+        <h2>Every tutor passes five checks</h2>
+        <p>ID, degrees, a written subject test, an interview and a supervised trial lesson.</p>
+        <p><a href="/contact">Request a tutor</a> · <a href="/tutors">Our tutors</a> · <a href="/plans">Plans and fees</a> · <a href="/subjects">Subjects</a> · <a href="/about">About</a> · <a href="mailto:hello@tutorista.pk">hello@tutorista.pk</a></p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

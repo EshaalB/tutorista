@@ -6,7 +6,7 @@ import Accordion from '../components/Accordion'
 import { requestLink } from '../content/site'
 import { useLang } from '../i18n'
 import { useAuthModal } from '../auth'
-import { usePageMeta } from '../hooks/usePageMeta'
+import { usePageMeta, useJsonLd, faqLd } from '../hooks/usePageMeta'
 import './Plans.css'
 
 export default function Plans() {
@@ -15,6 +15,7 @@ export default function Plans() {
   const p = t.plans
   const auth = useAuthModal()
   usePageMeta(t.meta.plans)
+  useJsonLd('faq', faqLd(t.how.faq.items))
 
   return (
     <div>

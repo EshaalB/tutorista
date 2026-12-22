@@ -8,7 +8,7 @@ import { useLang } from '../i18n'
 import Accordion from '../components/Accordion'
 import SearchDialog from '../components/SearchDialog'
 import { examLogos, requestLink } from '../content/site'
-import { usePageMeta } from '../hooks/usePageMeta'
+import { usePageMeta, useJsonLd, faqLd } from '../hooks/usePageMeta'
 import { useMoney } from '../hooks/useMoney'
 import './Home.css'
 
@@ -110,8 +110,10 @@ function Join({ data }) {
                     <ul className="join__points">
                       {d.points.map(p => <li key={p}>{p}</li>)}
                     </ul>
-                    <Link to={r === 'student' ? requestLink() : requestLink({ role: 'tutor' })} className="btn join__cta">{d.cta} <RiArrowRightLine aria-hidden="true" /></Link>
-                    <Link to={r === 'student' ? '/plans' : '/plans#faq'} className="join__link">{d.link}</Link>
+                    <div className="join__actions">
+                      <Link to={r === 'student' ? requestLink() : requestLink({ role: 'tutor' })} className="btn join__cta">{d.cta} <RiArrowRightLine aria-hidden="true" /></Link>
+                      <Link to={r === 'student' ? '/plans' : '/plans#faq'} className="join__link">{d.link}</Link>
+                    </div>
                   </div>
                 )
               })}
@@ -175,11 +177,13 @@ function Reviews({ data }) {
 
         <ul className="reviews__list">
           {data.items.map((r, i) => (
-            <li key={r.name} className={`review ${i === 0 ? 'review--lead' : ''}`} data-reveal style={{ '--i': i % 3 }}>
+            <li key={r.name} className={`review review--${i % 6}`} data-reveal style={{ '--i': i % 3 }}>
+              <span className="review__sticker">{r.subject}</span>
               <div className="review__top">
+                <span className="review__num" dir="ltr">{String(i + 1).padStart(2, '0')}</span>
                 <span className="reviews__stars" role="img" aria-label={`${r.stars}/5`}>{[0, 1, 2, 3, 4].map(s => <RiStarFill key={s} />)}</span>
-                <span className="review__subject">{r.subject}</span>
               </div>
+              <p className="review__result">{r.result}</p>
               <blockquote><p>{r.text}</p></blockquote>
               <div className="review__who">
                 <span className="review__avatar" aria-hidden="true" dir="ltr">{initials(r.name)}</span>
@@ -210,6 +214,7 @@ export default function Home() {
   const { t } = useLang()
   const h = t.home
   usePageMeta(t.meta.home)
+  useJsonLd('faq', faqLd(t.how.faq.items))
 
   return (
     <div>
