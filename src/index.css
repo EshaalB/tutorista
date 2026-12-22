@@ -83,7 +83,7 @@
   --shadow-1: 0 1px 2px rgb(35 54 83 / 6%), 0 10px 28px -14px rgb(35 54 83 / 28%);
   --shadow-2: 0 2px 4px rgb(35 54 83 / 6%), 0 24px 48px -20px rgb(35 54 83 / 35%);
   /* one easing curve for the whole site; hover 150ms, menus and panels 200 to 300ms */
-  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Urdu: Nastaliq needs room and must never be letter-spaced */
@@ -264,5 +264,6 @@ h1 em, h2 em { font-style: normal; color: var(--cobalt); }
 }
 
 
-/* every photo pulled slightly toward the slate-blue brand: a little less saturation and a cool cast */
-main img:not([src*='/brand/']):not(.marquee img):not([src$='.svg']) { filter: saturate(.8) sepia(.12) hue-rotate(175deg) brightness(.98); }
+/* photos keep their true colours; a soft brand shade rises from the bottom instead */
+.shade { position: relative; isolation: isolate; }
+.shade::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to top, rgb(27 44 59 / 55%) 0%, rgb(27 44 59 / 12%) 40%, transparent 70%); }

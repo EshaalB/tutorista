@@ -31,8 +31,8 @@ function useReveal() {
 function Hero({ h, stats }) {
   return (
     <section className="phero" aria-labelledby="hero-title">
-      <div className="phero__media" aria-hidden="true">
-        <img src="/img/pk-reading.webp" alt="" width="800" height="450" fetchPriority="high" />
+      <div className="phero__media shade" aria-hidden="true">
+        <img src="/img/hero.webp" alt="" width="2400" height="1600" fetchPriority="high" />
       </div>
       <div className="container phero__inner">
         <div className="phero__body">
@@ -84,8 +84,8 @@ function Join({ data }) {
     <section className="section join" aria-labelledby="join-title">
       <div className="container">
         <div className="join__card" data-reveal>
-          <div className="join__media" aria-hidden="true">
-            <img key={role} className="join__img" src={role === 'student' ? '/img/pk-uniform.webp' : '/video/hero.webp'} alt="" loading="lazy" />
+          <div className="join__media shade" aria-hidden="true">
+            <img key={role} className="join__img" src={role === 'student' ? '/img/join-student.webp' : '/img/join-tutor.webp'} alt="" loading="lazy" />
           </div>
           <div className={`join__panel join__panel--${role}`}>
             <div className="join__switch" role="tablist" aria-label={data.label}>
@@ -182,8 +182,8 @@ function Works({ data }) {
                   </div>
                 )}
                 {i === 1 && (
-                  <div className="call">
-                    <img src="/video/hero.webp" alt="" loading="lazy" />
+                  <div className="call shade">
+                    <img src="/img/live-lesson.webp" alt="" loading="lazy" />
                     <span className="call__live">{data.live}</span>
                   </div>
                 )}

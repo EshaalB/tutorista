@@ -11,8 +11,8 @@
           mask-image: linear-gradient(to right, transparent 0%, #000 34%);
 }
 :dir(rtl) .phero__media { -webkit-mask-image: linear-gradient(to left, transparent 0%, #000 34%); mask-image: linear-gradient(to left, transparent 0%, #000 34%); }
-.phero__media img { width: 100%; height: 100%; object-fit: cover; object-position: 28% 40%; transform: scaleX(-1); }
-:dir(rtl) .phero__media img { transform: none; }
+.phero__media img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%; }
+:dir(rtl) .phero__media img { transform: scaleX(-1); }
 /* a cool wash so the wall matches the navy palette, and a little shade behind the text */
 .phero::before {
   content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
@@ -86,7 +86,7 @@ html[data-motion='off'] .marquee__group + .marquee__group { display: none; }
   border-radius: 20px;
 }
 .join__media { position: relative; background: var(--cream); }
-.join__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; animation: join-fade .4s var(--ease); }
+.join__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; animation: join-fade .4s var(--ease); }
 .join__panel { display: grid; align-content: center; gap: 28px; padding: clamp(32px, 5vw, 72px); transition: background-color .3s var(--ease); }
 .join__panel--student { background: var(--sky); }
 .join__panel--tutor { background: var(--sky-100); }

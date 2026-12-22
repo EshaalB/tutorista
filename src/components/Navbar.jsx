@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
-import { RiSearchLine, RiQuestionLine, RiArrowRightUpLine } from 'react-icons/ri'
+import { RiSearchLine, RiQuestionLine } from 'react-icons/ri'
 import { catalog, requestLink } from '../content/site'
 import { useLang, languages } from '../i18n'
 import SearchDialog from './SearchDialog'
@@ -21,14 +21,15 @@ function useOverlay() {
 }
 
 // The logo, Log in, and one menu button: four dots that fold into a cross when the
-// full-screen menu opens.
+// menu card opens.
 export default function Navbar() {
   const { t, lang, setLang } = useLang()
   const [open, setOpen] = useState(false)
   const [searching, setSearching] = useState(false)
-  const overlay = useOverlay() && !open
+  const overlay = useOverlay()
   const auth = useAuthModal()
   const button = useRef(null)
+  const panel = useRef(null)
   const other = languages.find(l => l.id !== lang)
 
   useEffect(() => {
@@ -45,9 +46,10 @@ export default function Navbar() {
   useEffect(() => {
     if (!open) return
     const onKey = (e) => { if (e.key === 'Escape') { setOpen(false); button.current?.focus() } }
-    document.body.style.overflow = 'hidden'
+    const onDown = (e) => { if (!panel.current?.contains(e.target) && !button.current?.contains(e.target)) setOpen(false) }
     document.addEventListener('keydown', onKey)
-    return () => { document.body.style.overflow = ''; document.removeEventListener('keydown', onKey) }
+    document.addEventListener('pointerdown', onDown)
+    return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('pointerdown', onDown) }
   }, [open])
 
   const close = () => setOpen(false)
@@ -75,30 +77,24 @@ export default function Navbar() {
         </div>
       </div>
 
-      <div className="menu" id="site-menu" inert={!open} onClick={(e) => e.target.closest('a') && close()}>
-        <div className="container menu__inner">
-          <div className="menu__side">
-            <p className="menu__label">{t.nav.subjects}</p>
-            <ul className="menu__levels">
-              {catalog.map(c => (
-                <li key={c.id}><Link to={requestLink({ level: c.id })}>{t.levels[c.id].label}</Link></li>
-              ))}
-            </ul>
-            <div className="menu__tools">
-              <button type="button" onClick={() => { close(); setSearching(true) }}><RiSearchLine aria-hidden="true" /> {t.nav.search}</button>
-              <Link to="/plans#faq"><RiQuestionLine aria-hidden="true" /> {t.nav.help}</Link>
-              <button type="button" lang={other.htmlLang} onClick={() => setLang(other.id)}>{other.name}</button>
-            </div>
-          </div>
-          <nav aria-label={t.nav.main}>
-            <ul className="menu__links">
-              {links.map(([to, label], i) => (
-                <li key={label} style={{ '--i': i }}>
-                  <NavLink to={to} end>{label}<RiArrowRightUpLine aria-hidden="true" /></NavLink>
-                </li>
-              ))}
-            </ul>
-          </nav>
+      <div className="menu" id="site-menu" ref={panel} inert={!open} onClick={(e) => e.target.closest('a') && close()}>
+        <nav aria-label={t.nav.main}>
+          <ul className="menu__links">
+            {links.map(([to, label], i) => (
+              <li key={label} style={{ '--i': i }}><NavLink to={to} end>{label}</NavLink></li>
+            ))}
+          </ul>
+        </nav>
+        <p className="menu__label">{t.nav.subjects}</p>
+        <ul className="menu__levels">
+          {catalog.map(c => (
+            <li key={c.id}><Link to={requestLink({ level: c.id })}>{t.levels[c.id].label}</Link></li>
+          ))}
+        </ul>
+        <div className="menu__tools">
+          <button type="button" onClick={() => { close(); setSearching(true) }}><RiSearchLine aria-hidden="true" /> {t.nav.search}</button>
+          <Link to="/plans#faq"><RiQuestionLine aria-hidden="true" /> {t.nav.help}</Link>
+          <button type="button" lang={other.htmlLang} onClick={() => setLang(other.id)}>{other.name}</button>
         </div>
       </div>
 
