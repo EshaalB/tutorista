@@ -73,7 +73,8 @@ export default {
       heroAlt: 'A student in a white hijab reading at her desk',
       titleA: 'Quality tutoring,',
       titleB: 'online and affordable',
-      lead: 'Verified one-to-one tutors for O and A Levels, Matric, FSc and entry tests. See each tutor’s qualifications and rate before you book.',
+      leadStrong: 'Pakistan’s most trusted online tutors.',
+      lead: 'Every tutor tested before they teach, every fee shown upfront, from O Levels to MDCAT.',
       cta: 'Find a tutor',
       secondary: 'How it works',
       search: { label: 'Find a tutor', level: 'Level', subject: 'Subject', anyLevel: 'Any level', anySubject: 'Any subject', go: 'Find tutors' },
@@ -89,7 +90,7 @@ export default {
         { num: '4.9/5', label: 'average parent rating' },
         { num: 'Rs 1,500', label: 'typical hourly fee' },
       ],
-      searchLabel: 'Search subjects and exams', searchHint: 'Search a subject, like O Level Physics', searchGo: 'Search',
+      searchLabel: 'Search subjects and exams', searchHint: 'Try O Level Physics', searchGo: 'Search',
       stats: [
         { num: '20+', label: 'Subjects and tests' },
         { num: 'O/A Levels, Matric, FSc', label: 'and entry tests' },

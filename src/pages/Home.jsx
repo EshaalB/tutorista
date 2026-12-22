@@ -36,7 +36,7 @@ function Hero({ h }) {
           <h1 id="hero-title" className="phero__title">
             <span>{h.titleA}</span> <span className="phero__soft">{h.titleB}</span>
           </h1>
-          <p className="phero__lead">{h.lead}</p>
+          <p className="phero__lead"><strong>{h.leadStrong}</strong> {h.lead}</p>
           <div className="phero__actions">
             <Link to={requestLink()} className="btn phero__btn phero__btn--main">{h.cta} <RiArrowRightLine aria-hidden="true" /></Link>
             <form className="phero__search" role="search" onSubmit={(e) => { e.preventDefault(); setQuery(e.currentTarget.q.value.trim()); setSearching(true) }}>
