@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom'
 import { RiCloseLine, RiVolumeUpLine, RiStopFill } from 'react-icons/ri'
 import { usePreferences } from '../a11y'
 import { useLang, languages } from '../i18n'
+import { currencies } from '../hooks/useMoney'
 import './AccessibilityPanel.css'
 
 function AccessIcon() {
@@ -134,6 +135,18 @@ export default function AccessibilityPanel() {
                 </button>
               ))}
             </div>
+          </div>
+
+          <div className="a11y__group" role="group" aria-label={t.nav.currency}>
+            <span className="a11y__label">{t.nav.currency}</span>
+            <div className="a11y__sizes a11y__currencies">
+              {currencies.map(c => (
+                <button key={c.id} type="button" aria-pressed={(prefs.currency ?? 'PKR') === c.id} onClick={() => setPref('currency', c.id)}>
+                  <span className="a11y__size-name" dir="ltr">{c.id}</span>
+                </button>
+              ))}
+            </div>
+            <span className="a11y__hint">{t.nav.currencyHint}</span>
           </div>
 
           <div className="a11y__group" role="group" aria-label={a.text}>

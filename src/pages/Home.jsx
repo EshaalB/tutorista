@@ -9,6 +9,7 @@ import Accordion from '../components/Accordion'
 import SearchDialog from '../components/SearchDialog'
 import { examLogos, requestLink } from '../content/site'
 import { usePageMeta } from '../hooks/usePageMeta'
+import { useMoney } from '../hooks/useMoney'
 import './Home.css'
 
 // The intro sentence with small rounded photos set into the line where [1], [2], [3] sit.
@@ -22,6 +23,7 @@ function IntroText({ text }) {
 // One calm photo, the promise on the quiet side of it, one action, and four small
 // figures along the bottom edge. The details come further down the page.
 function Hero({ h }) {
+  const money = useMoney()
   const [searching, setSearching] = useState(false)
   const [query, setQuery] = useState('')
   return (
@@ -47,7 +49,7 @@ function Hero({ h }) {
         </div>
         <ul className="phero__stats">
           {h.proofs.map(pr => (
-            <li key={pr.label}><strong dir="ltr">{pr.num}</strong> <span>{pr.label}</span></li>
+            <li key={pr.label}><strong dir="ltr">{money(pr.num)}</strong> <span>{pr.label}</span></li>
           ))}
         </ul>
       </div>

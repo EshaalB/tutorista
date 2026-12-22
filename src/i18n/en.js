@@ -16,6 +16,7 @@ export default {
 
   subjectsPage: { title: 'Subjects we teach', lead: 'Pick a subject to request a tutor for it. Not listed? Ask anyway, we may still have someone.' },
   nav: {
+    currency: 'Currency', currencyHint: 'Other currencies are estimates. You pay in rupees.',
     home: 'Home', tutors: 'Our tutors', contact: 'Contact', help: 'Questions and help', main: 'Main', subjects: 'Subjects', how: 'How it works', plans: 'Plans', about: 'About', teach: 'Teach with us', find: 'Find a tutor', login: 'Log in', signup: 'Sign up',
     search: 'Search subjects', searchLabel: 'Search subjects and pages', searchHint: 'Try “physics”, “MDCAT” or “fees”',
     noResults: 'Nothing matched. Ask us anyway, we may still have a tutor.', groupSubjects: 'Subjects', groupPages: 'Pages',
@@ -38,7 +39,7 @@ export default {
 
   a11y: {
     open: 'Reading and accessibility options',
-    title: 'Make reading easier',
+    title: 'Language, currency and reading',
     text: 'Text size',
     sizes: { base: 'Normal', lg: 'Large', xl: 'Larger' },
     contrast: 'Stronger contrast', contrastHint: 'Easier to read outdoors or on a dim screen',
@@ -401,7 +402,7 @@ export default {
     labels: {
       nameParent: 'Your name', name: 'Name', email: 'Email', level: 'Level', levelPlaceholder: 'Choose a level', subject: 'Subject',
       format: 'Where should lessons happen?', formats: { online: 'Online', home: 'At home', either: 'Either' },
-      area: 'Area in Lahore', areaPh: 'e.g. Johar Town', phone: 'Phone or WhatsApp', optional: 'optional',
+      area: 'City and country', areaPh: 'e.g. Lahore, Dubai or London', phone: 'Phone or WhatsApp', optional: 'optional',
       teaches: 'Subjects and levels you teach', teachesPh: 'e.g. A Level Chemistry, FSc Biology', qualifications: 'Highest qualification',
       message: 'Message', anything: 'Anything else?', messagePh: 'Exam date, topics you are stuck on, days and times that suit you',
     },
@@ -425,30 +426,219 @@ export default {
   },
 
   privacy: {
-    title: 'Privacy policy',
-    updated: 'Last updated 30 October 2026',
-    sections: [
-      { h: 'What we collect', p: 'When you send our form, your own email app sends us what you typed: your name and email, and if you add them, your phone number, area, subject and message. This website does not store those details, does not use tracking cookies and does not run analytics.' },
-      { h: 'Why we use it', p: 'Only to reply to you, find suitable tutors and arrange lessons. We never sell your details. We share them only with the tutor you choose, and only what they need to teach you.' },
-      { h: 'How long we keep it', p: 'We keep your emails while we are helping you, and delete them when you ask.' },
-      { h: 'Your choices', p: 'You can ask to see, correct or delete your details at any time. Email us at the address below.' },
-      { h: 'Settings on this device', p: 'Your language and reading preferences are saved in your own browser. They are never sent to us.' },
+    "title": "Privacy policy",
+    "updated": "Last updated 22 December 2026",
+    "summaryTitle": "In short",
+    "contents": "On this page",
+    "other": [
+      "Read our terms of service",
+      "/terms"
     ],
-    contact: 'Questions about privacy:',
+    "summary": [
+      "We collect only what we need to find and run your lessons",
+      "We never sell your data or show you ads",
+      "Students under 18 use Tutorista with a parent or guardian",
+      "You can see, correct, export or delete your data at any time"
+    ],
+    "sections": [
+      {
+        "id": "who",
+        "h": "Who we are",
+        "p": "Tutorista (“we”, “us”) runs this website and the tutoring service. We decide how your personal data is used, which makes us its controller under data protection law. You can reach us at the email address at the end of this page."
+      },
+      {
+        "id": "collect",
+        "h": "What we collect",
+        "p": "We collect only what we need to match you with a tutor and run your lessons.",
+        "list": [
+          "Details you give us: name, email, phone or WhatsApp number, city, level, subject and your message",
+          "Account details: name, email and a password, which we store only in scrambled (hashed) form",
+          "Lesson details: bookings, lesson times, attendance and your tutor’s progress notes",
+          "Payment details: amount, date and method. Card numbers are handled by the payment provider and never reach us",
+          "Tutor applicants: degrees, test results, ID and references we check during vetting",
+          "Device settings: language, currency and reading preferences, kept in your own browser"
+        ]
+      },
+      {
+        "id": "use",
+        "h": "How we use it and why",
+        "p": "We use your data only for these purposes, each with a legal basis.",
+        "list": [
+          "To find tutors and run your lessons, because you asked us to (contract)",
+          "To take payments and keep records, because the law requires it (legal obligation)",
+          "To check tutors and keep lessons safe (legitimate interest and safeguarding)",
+          "To send lesson reminders and reports (contract)",
+          "To send news or offers, only if you say yes, and you can stop at any time (consent)"
+        ]
+      },
+      {
+        "id": "children",
+        "h": "Students under 18",
+        "p": "Many of our students are under 18. A parent or guardian makes the request, agrees to our terms and can see every lesson report. We do not knowingly collect data from a child under 13 without a parent’s consent. Parents can ask us to delete their child’s data at any time."
+      },
+      {
+        "id": "share",
+        "h": "Who we share it with",
+        "p": "We never sell your data and we do not work with advertising networks. We share only what is needed:",
+        "list": [
+          "With the tutor you choose: your first name, level, subject and goals",
+          "With providers who work for us, such as email, hosting, video lessons and payments (for example EasyPaisa, JazzCash and card processors)",
+          "With authorities, only when the law requires it"
+        ]
+      },
+      {
+        "id": "transfers",
+        "h": "International transfers",
+        "p": "We are based in Pakistan and some of our providers store data in other countries. If you live in the UK, the EU or elsewhere, your data may be handled outside your country. We only use providers that protect it with standard contractual clauses or equal safeguards."
+      },
+      {
+        "id": "keep",
+        "h": "How long we keep it",
+        "p": "We keep data only as long as we need it, then delete it or make it anonymous.",
+        "list": [
+          "Enquiries: 12 months after we last hear from you",
+          "Account and lesson records: while your account is open, and up to 2 years after",
+          "Payment records: as long as tax law requires, usually 6 years"
+        ]
+      },
+      {
+        "id": "rights",
+        "h": "Your rights",
+        "p": "Wherever you live, you can ask us to:",
+        "list": [
+          "See the data we hold about you",
+          "Correct anything that is wrong",
+          "Delete your data",
+          "Send you a copy in a common format",
+          "Stop using it for a purpose, or withdraw your consent"
+        ]
+      },
+      {
+        "id": "complain",
+        "h": "Questions and complaints",
+        "p": "Email us and we will reply within 30 days. If you are in the UK or EU and are not happy with our answer, you can also complain to your data protection authority, such as the ICO in the UK."
+      },
+      {
+        "id": "cookies",
+        "h": "Cookies and local storage",
+        "p": "We do not use advertising or tracking cookies. Your language, currency and reading settings are saved in your browser’s local storage so the site remembers them next time. You can remove them by clearing this site’s data in your browser."
+      },
+      {
+        "id": "security",
+        "h": "Keeping it safe",
+        "p": "Every page is served over an encrypted connection, only the people who need your data can see it, and passwords are stored hashed. If a breach puts you at risk, we will tell you and the authorities as the law requires."
+      },
+      {
+        "id": "changes",
+        "h": "Changes to this policy",
+        "p": "When we change this policy we update the date at the top. If the change is important, we email account holders before it takes effect."
+      }
+    ],
+    "contact": "Questions about your privacy?",
+    "contactCta": "Email us"
   },
 
   terms: {
-    title: 'Terms of service',
-    updated: 'Last updated 30 October 2026',
-    sections: [
-      { h: 'What Tutorista does', p: 'Tutorista introduces students and parents to independent tutors who have passed our checks. Lessons are given by the tutor, not by Tutorista.' },
-      { h: 'Requests and bookings', p: 'Sending a request is free and does not commit you to anything. A booking is made only when you confirm a lesson with a tutor.' },
-      { h: 'Fees', p: 'Students pay the tutor’s listed rate per lesson, with nothing added by Tutorista. Tutors pay Tutorista a 15% service fee on each lesson.' },
-      { h: 'Cancelling', p: 'You can stop at any time. There is no contract and no minimum number of lessons.' },
-      { h: 'Tutor conduct', p: 'Tutors agree to teach honestly, arrive on time and treat students with respect. Tell us about any problem and we will act on it.' },
-      { h: 'Changes', p: 'We may update these terms. The date at the top shows the latest version.' },
+    "title": "Terms of service",
+    "updated": "Last updated 22 December 2026",
+    "summaryTitle": "In short",
+    "contents": "On this page",
+    "other": [
+      "Read our privacy policy",
+      "/privacy"
     ],
-    contact: 'Questions about these terms:',
+    "summary": [
+      "Requesting a tutor is free. You pay only the tutor’s listed rate",
+      "Cancel or reschedule free up to 24 hours before a lesson",
+      "Tutors keep 85% of their rate. Tutorista’s fee is 15%",
+      "Students under 18 need a parent or guardian to agree"
+    ],
+    "sections": [
+      {
+        "id": "about",
+        "h": "About these terms",
+        "p": "These terms are an agreement between you and Tutorista for using this website and booking lessons. By using the service you agree to them. If you are under 18, a parent or guardian must agree to them for you."
+      },
+      {
+        "id": "service",
+        "h": "What Tutorista does",
+        "p": "We find, test and match tutors, and help you arrange live online lessons. Tutors are independent teachers, not our employees. We check every tutor’s degree, subject knowledge and a demo lesson, but results depend on many things, so we cannot promise a particular grade."
+      },
+      {
+        "id": "account",
+        "h": "Your account",
+        "p": "Keep your account details accurate and your password private. One account is for one person or family. Tell us straight away if you think someone else has used it."
+      },
+      {
+        "id": "lessons",
+        "h": "Booking and lessons",
+        "p": "",
+        "list": [
+          "Lessons happen online at the time you agree with your tutor",
+          "If a tutor is more than 10 minutes late or misses a lesson, you get a free replacement or a full refund",
+          "Monthly plans renew each month until you pause or stop them"
+        ]
+      },
+      {
+        "id": "fees",
+        "h": "Fees and payment",
+        "p": "",
+        "list": [
+          "Every price is shown before you book. Students pay no booking fee",
+          "Prices are set in Pakistani rupees. Prices in other currencies are estimates; your bank or card converts the rupee amount",
+          "You pay in advance by EasyPaisa, JazzCash, card or bank transfer",
+          "Tutors set their own rate. Tutorista keeps a 15% service fee from it"
+        ]
+      },
+      {
+        "id": "cancel",
+        "h": "Cancellations and refunds",
+        "p": "",
+        "list": [
+          "Cancel or reschedule free up to 24 hours before a lesson",
+          "Within 24 hours, the lesson is charged, unless there is an emergency",
+          "Stop a monthly plan at any time and ask for unused lessons to be refunded",
+          "Refunds reach your original payment method within 7 working days"
+        ]
+      },
+      {
+        "id": "safety",
+        "h": "Safe and respectful lessons",
+        "p": "Students, parents and tutors treat each other with respect. Parents are always welcome to sit in. Tutors must not contact students under 18 outside the channels agreed with their parents. Report any concern to us and we will act on it within 24 hours."
+      },
+      {
+        "id": "tutors",
+        "h": "For tutors",
+        "p": "",
+        "list": [
+          "Pass our checks before teaching, and keep your details up to date",
+          "Turn up on time and keep student information private",
+          "Your 15% service fee is taken from each lesson, and the rest is paid to you every month"
+        ]
+      },
+      {
+        "id": "content",
+        "h": "Lesson materials",
+        "p": "Notes and worksheets your tutor shares are for your own study. Please do not sell or publish them. The Tutorista name, website and design belong to us."
+      },
+      {
+        "id": "liability",
+        "h": "Our responsibility",
+        "p": "We work hard to keep the service running and our tutors reliable. We are not responsible for losses outside our control, and our total responsibility is limited to what you paid us in the last 3 months. Nothing here removes rights you have by law."
+      },
+      {
+        "id": "law",
+        "h": "Governing law",
+        "p": "These terms follow the law of Pakistan, and disputes go to the courts of Lahore. If you live in the UK or EU, you also keep the consumer protections of your own country."
+      },
+      {
+        "id": "changes",
+        "h": "Changes to these terms",
+        "p": "We may update these terms. We update the date at the top and email account holders at least 14 days before an important change."
+      }
+    ],
+    "contact": "Questions about these terms?",
+    "contactCta": "Email us"
   },
 
   footer: {

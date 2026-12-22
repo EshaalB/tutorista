@@ -4,6 +4,7 @@ import { RiStarFill, RiArrowRightLine } from 'react-icons/ri'
 import { catalog, requestLink, subjectName, tutors } from '../content/site'
 import { useLang } from '../i18n'
 import { usePageMeta } from '../hooks/usePageMeta'
+import { useMoney } from '../hooks/useMoney'
 import PageHero from '../components/PageHero'
 import './Tutors.css'
 
@@ -12,6 +13,7 @@ const num = (n, lang) => n.toLocaleString(lang === 'ur' ? 'ur-PK' : 'en-PK')
 // Tutor cards: who they are and what they cost first, the proof underneath,
 // one request button. A level filter keeps the grid short.
 export default function Tutors() {
+  const money = useMoney()
   const { t, lang } = useLang()
   const p = t.tutorsPage
   usePageMeta(t.meta.tutors)
@@ -37,7 +39,7 @@ export default function Tutors() {
                 <img className="tcard__img" src={x.pic} alt="" loading="lazy" decoding="async" />
                 <div className="tcard__tags">
                   <span className="tcard__level">{t.levels[x.level].label}</span>
-                  <span className="tcard__badge"><bdi>Rs {num(x.rate, 'en')}</bdi><small>{p.perHour}</small></span>
+                  <span className="tcard__badge"><bdi>{money(`Rs ${num(x.rate, 'en')}`)}</bdi><small>{p.perHour}</small></span>
                 </div>
 
                 <div className="tcard__body">

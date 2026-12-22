@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { RiArrowRightLine, RiCheckLine } from 'react-icons/ri'
+import { useMoney } from '../hooks/useMoney'
 import PageHero from '../components/PageHero'
 import Accordion from '../components/Accordion'
 import { requestLink } from '../content/site'
@@ -9,6 +10,7 @@ import { usePageMeta } from '../hooks/usePageMeta'
 import './Plans.css'
 
 export default function Plans() {
+  const money = useMoney()
   const { t } = useLang()
   const p = t.plans
   const auth = useAuthModal()
@@ -33,7 +35,7 @@ export default function Plans() {
                     {plan.badge && <span className="plancard__badge">{plan.badge}</span>}
                   </div>
                   <p className="plancard__desc">{plan.desc}</p>
-                  <p className="plancard__price"><strong>{plan.price}</strong> <span>{plan.unit}</span></p>
+                  <p className="plancard__price"><strong>{money(plan.price)}</strong> <span>{plan.unit}</span></p>
                   <ul className="plancard__points">
                     {points.map(x => (
                       <li key={x.label}><RiCheckLine aria-hidden="true" /><span>{x.v === true ? x.label : <><b>{x.label}:</b> {x.v}</>}</span></li>

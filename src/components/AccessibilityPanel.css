@@ -51,3 +51,6 @@
 
 .a11y__read { display: grid; gap: 6px; padding: 14px 0 6px; }
 .a11y__reset { justify-self: start; padding: 8px 0; font-size: var(--step--1); font-weight: 500; color: var(--cobalt); text-decoration: underline; text-underline-offset: 3px; }
+
+.a11y__currencies { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; margin-bottom: 6px; }
+.a11y__currencies button { min-height: 44px !important; }
