@@ -44,7 +44,10 @@ function NotFound() {
   usePageMeta(t.meta.notFound)
   return (
     <PageHero title={t.notFound.title} lead={t.notFound.body} img="/img/hero.webp">
-      <div className="band__actions"><Link to="/" className="btn btn--light">{t.notFound.home}</Link></div>
+      <div className="band__actions">
+        <Link to="/" className="btn btn--light">{t.notFound.home}</Link>
+        <Link to="/contact" className="btn btn--outline-light">{t.notFound.request}</Link>
+      </div>
     </PageHero>
   )
 }

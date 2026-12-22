@@ -275,3 +275,6 @@ html[data-motion='off'] .marquee__group + .marquee__group { display: none; }
   .reviews__list::-webkit-scrollbar { display: none; }
   .review { flex: 0 0 84%; margin-bottom: 0; scroll-snap-align: start; }
 }
+
+/* sections on the same ivory ground: don't stack two full paddings between them */
+.section.reviews + .section.join, .section.join + .section.faqs { padding-top: clamp(8px, 2vw, 24px); }

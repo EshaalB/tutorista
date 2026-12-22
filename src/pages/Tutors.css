@@ -33,3 +33,9 @@
 @media (max-width: 340px) { .tcards { grid-template-columns: minmax(0, 1fr); } .tcard { aspect-ratio: 4 / 5; } }
 
 .tutors__note { margin-top: 20px; font-size: 0.8125rem; color: var(--muted); }
+
+/* on phones, give the level tag room so it never cuts off */
+@media (max-width: 700px) {
+  .tcard__level { padding: 0 8px; font-size: 0.65625rem; letter-spacing: -0.01em; }
+  .tcard__badge { padding: 0 8px; }
+}

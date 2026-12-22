@@ -38,7 +38,7 @@ export default function Tutors() {
               <li key={x.id} className={`tcard tcard--${i % 3}`} data-reveal style={{ '--i': i % 4 }}>
                 <img className="tcard__img" src={x.pic} alt="" loading="lazy" decoding="async" />
                 <div className="tcard__tags">
-                  <span className="tcard__level">{t.levels[x.level].label}</span>
+                  <span className="tcard__level">{t.levels[x.level].tag || t.levels[x.level].label}</span>
                   <span className="tcard__badge"><bdi>{money(`Rs ${num(x.rate, 'en')}`)}</bdi><small>{p.perHour}</small></span>
                 </div>
 

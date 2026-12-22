@@ -5,16 +5,6 @@
   transition: opacity .3s var(--ease), transform .3s var(--ease);
 }
 .dock.is-shown { opacity: 1; transform: none; pointer-events: auto; }
-.dock__find, .dock__top { box-shadow: var(--shadow-2); }
-.dock__find {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 10px 18px;
-  border-radius: 999px; background: var(--cobalt); color: var(--on-primary); font-weight: 500;
-  transition: background-color .2s var(--ease), transform .2s var(--ease);
-}
-.dock__find:hover { background: var(--cobalt-700); transform: translateY(-2px); }
-.dock__find svg { transition: transform .2s var(--ease); }
-.dock__find:hover svg { transform: translateX(3px); }
-:dir(rtl) .dock__find svg { transform: scaleX(-1); }
 .dock__top {
   width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%;
   background: var(--paper); color: var(--cobalt); box-shadow: var(--shadow-1);
@@ -24,13 +14,4 @@
 .dock__top:hover { background: var(--sky); color: var(--ink); }
 .dock__top:hover svg { transform: translateY(-3px); }
 
-.dock__request { display: none; }
-@media (max-width: 760px) {
-  .dock { inset-inline-start: 76px; }
-  .dock__top { display: none; }
-  .dock__request {
-    display: flex; align-items: center; justify-content: center; gap: 8px; flex: 1; min-height: 52px;
-    border-radius: 999px; background: var(--ink); color: #fff; font-weight: 500; box-shadow: var(--shadow-2);
-  }
-  :dir(rtl) .dock__request svg { transform: scaleX(-1); }
-}
+@media (max-width: 760px) { .dock { display: none; } }

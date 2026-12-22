@@ -30,12 +30,12 @@ export default {
     cambridge: { label: 'O & A Levels', blurb: 'Cambridge, paper by paper' },
     board: { label: 'Matric & FSc', blurb: 'Punjab and Federal Board' },
     entry: { label: 'Entry tests', blurb: 'MDCAT, ECAT, NET, SAT and more' },
-    language: { label: 'Language & skills', blurb: 'IELTS, speaking and writing' },
+    language: { label: 'Language & skills', tag: 'Languages', blurb: 'IELTS, speaking and writing' },
     university: 'University',
     other: 'Other',
   },
 
-  dock: { find: 'Find a tutor', top: 'Back to top', request: 'Request a tutor, free' },
+  dock: { top: 'Back to top' },
   video: { pause: 'Pause video', play: 'Play video' },
 
   a11y: {
@@ -719,5 +719,5 @@ export default {
     rights: 'All rights reserved. Exam board and university names and logos belong to their owners.',
   },
 
-  notFound: { title: 'Oho, we couldn’t find that page', body: 'It may have moved. Try the home page or start a tutor request.', home: 'Go home' },
+  notFound: { title: 'Oho, we couldn’t find that page', body: 'It may have moved. Try the home page or start a tutor request.', home: 'Go home', request: 'Request a tutor' },
 }

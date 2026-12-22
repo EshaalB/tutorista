@@ -26,5 +26,11 @@
   .footer__bottom { grid-template-columns: 1fr; }
   .footer__bottom span:nth-child(2) { text-align: start; }
   .footer__bottom button { justify-self: start; }
-  .footer { padding-bottom: 100px; }
+}
+
+/* a real tap target for back to the top, and two columns of links on phones */
+.footer__bottom button { min-height: 44px; }
+@media (max-width: 560px) {
+  .footer__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
+  .footer__cols ul { gap: 8px; }
 }
