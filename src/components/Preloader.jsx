@@ -33,7 +33,7 @@ export default function Preloader() {
     const start = performance.now()
     let raf
     const tick = (now) => {
-      const k = Math.min(1, (now - start) / 1400)
+      const k = Math.min(1, (now - start) / 1000)
       setP(k)
       if (k < 1) raf = requestAnimationFrame(tick)
       else {

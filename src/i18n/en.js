@@ -120,18 +120,6 @@ export default {
         { pill: 'Achieve', head: 'Exam ready', body: 'Past papers marked by your tutor before the day.', tone: 'gold' },
       ],
     },
-    why: {
-      label: 'Who it’s for',
-      title: 'Built around the exam you’re sitting',
-      drag: 'drag',
-      hint: 'Swipe or drag sideways to read on',
-      items: [
-        { title: 'Board students', img: '/img/pk-classroom.webp', alt: 'Students at their desks in a Pakistani school', body: 'Matric and FSc students get a tutor who knows the Punjab or Federal Board paper pattern, the marking, and which chapters carry the most marks.' },
-        { title: 'Cambridge students', img: '/img/pk-reading.webp', alt: 'A student reading in class', body: 'O and A Level students work paper by paper with someone who has sat the same exams, with past papers marked against the real scheme.' },
-        { title: 'Entry test candidates', img: '/img/pk-lab.webp', alt: 'Students working in a school lab', body: 'MDCAT, ECAT, NET and university tests need speed as much as knowledge. Your tutor builds both, with timed practice every week.' },
-        { title: 'Busy families', img: '/img/pk-uniform.webp', alt: 'A smiling student in school uniform', body: 'Lessons happen at home and fit around school and family. Parents can sit in on any lesson from their own phone.' },
-      ],
-    },
     testimonials: {
       label: 'Before you start',
       title: 'Fair questions, straight answers',

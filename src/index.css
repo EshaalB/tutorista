@@ -282,3 +282,4 @@ h1 em, h2 em { font-style: normal; color: var(--cobalt); }
 @keyframes btn-spin { to { transform: rotate(360deg); } }
 @keyframes btn-tick { from { opacity: 0; transform: rotate(-45deg) scale(.6); } }
 @media (prefers-reduced-motion: reduce) { .btn[data-state='busy']::after { animation-duration: 1.6s; } }
+.page-loading { min-height: 100svh; }

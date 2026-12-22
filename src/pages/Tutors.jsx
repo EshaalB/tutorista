@@ -7,6 +7,7 @@ import { usePageMeta } from '../hooks/usePageMeta'
 import { useMoney } from '../hooks/useMoney'
 import PageHero from '../components/PageHero'
 import './Tutors.css'
+import { srcSet } from '../lib/img'
 
 const num = (n, lang) => n.toLocaleString(lang === 'ur' ? 'ur-PK' : 'en-PK')
 
@@ -36,7 +37,7 @@ export default function Tutors() {
           <ul className="tcards">
             {shown.map((x, i) => (
               <li key={x.id} className={`tcard tcard--${i % 3}`} data-reveal style={{ '--i': i % 4 }}>
-                <img className="tcard__img" src={x.pic} alt="" loading="lazy" decoding="async" />
+                <img className="tcard__img" src={x.pic} srcSet={srcSet(x.pic)} sizes="(max-width: 340px) 100vw, (max-width: 700px) 50vw, 300px" alt="" loading="lazy" decoding="async" />
                 <div className="tcard__tags">
                   <span className="tcard__level">{t.levels[x.level].tag || t.levels[x.level].label}</span>
                   <span className="tcard__badge"><bdi>{money(`Rs ${num(x.rate, 'en')}`)}</bdi><small>{p.perHour}</small></span>

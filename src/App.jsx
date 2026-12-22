@@ -1,19 +1,21 @@
 import { BrowserRouter, Routes, Route, Link, Navigate, useLocation, useSearchParams } from 'react-router-dom'
-import { useEffect } from 'react'
+import { useEffect, lazy, Suspense } from 'react'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import FloatingDock from './components/FloatingDock'
 import Home from './pages/Home'
-import About from './pages/About'
-import Contact from './pages/Contact'
-import Legal from './pages/Legal'
-import Plans from './pages/Plans'
-import Subjects from './pages/Subjects'
+
+// Home ships in the first bundle; every other page loads when it is first opened.
+const About = lazy(() => import('./pages/About'))
+const Contact = lazy(() => import('./pages/Contact'))
+const Legal = lazy(() => import('./pages/Legal'))
+const Plans = lazy(() => import('./pages/Plans'))
+const Subjects = lazy(() => import('./pages/Subjects'))
+const Tutors = lazy(() => import('./pages/Tutors'))
 import AuthProvider from './auth/AuthModal'
 import { useAuthModal } from './auth'
 import Preloader from './components/Preloader'
 import { useReveal } from './hooks/useReveal'
-import Tutors from './pages/Tutors'
 import PageHero from './components/PageHero'
 import SmoothScroll from './motion/SmoothScroll'
 import LanguageProvider from './i18n/LanguageProvider'
@@ -60,6 +62,7 @@ function Pages() {
   const { prefs } = usePreferences()
   return (
     <main id="main" tabIndex={-1} key={`${lang}-${prefs.motion}`}>
+      <Suspense fallback={<div className="page-loading" />}>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/services" element={<Navigate to="/plans" replace />} />
@@ -74,6 +77,7 @@ function Pages() {
         <Route path="/terms" element={<Legal key="terms" doc="terms" />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
+      </Suspense>
     </main>
   )
 }

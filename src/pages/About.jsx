@@ -6,6 +6,7 @@ import { requestLink, site } from '../content/site'
 import { useLang } from '../i18n'
 import { usePageMeta } from '../hooks/usePageMeta'
 import './About.css'
+import { srcSet } from '../lib/img'
 
 export default function About() {
   const { t } = useLang()
@@ -22,7 +23,7 @@ export default function About() {
 
       <section className="section story">
         <div className="container story__grid">
-          <img className="story__media" src="/img/live-lesson.webp" alt={a.story.alt} loading="lazy" />
+          <img className="story__media" src="/img/live-lesson.webp" srcSet={srcSet('/img/live-lesson.webp')} sizes="(max-width: 860px) 100vw, 40vw" alt={a.story.alt} loading="lazy" />
           <div>
             <h2 className="sec-title">{a.story.title}</h2>
             <p className="story__body">{a.story.body}</p>

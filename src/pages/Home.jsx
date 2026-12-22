@@ -11,12 +11,13 @@ import { examLogos, requestLink } from '../content/site'
 import { usePageMeta, useJsonLd, faqLd } from '../hooks/usePageMeta'
 import { useMoney } from '../hooks/useMoney'
 import './Home.css'
+import { srcSet } from '../lib/img'
 
 // The intro sentence with small rounded photos set into the line where [1], [2], [3] sit.
 const introPics = { 1: '/img/live-lesson.webp', 2: '/img/join-tutor.webp', 3: '/img/join-student.webp' }
 function IntroText({ text }) {
   return text.split(/\[(\d)\]/).map((part, i) => (i % 2
-    ? <img key={i} className="intro__pic" src={introPics[part]} alt="" loading="lazy" style={{ '--k': part }} />
+    ? <img key={i} className="intro__pic" src={introPics[part].replace('.webp', '-400.webp')} alt="" loading="lazy" style={{ '--k': part }} />
     : part))
 }
 
@@ -29,7 +30,7 @@ function Hero({ h }) {
   return (
     <section className="phero" aria-labelledby="hero-title">
       <div className="phero__media shade" aria-hidden="true">
-        <img src="/img/hero.webp" alt="" width="2400" height="1600" fetchPriority="high" />
+        <img src="/img/hero.webp" srcSet={srcSet('/img/hero.webp')} sizes="100vw" alt="" width="2400" height="1600" fetchPriority="high" />
       </div>
       <div className="container phero__inner">
         <div className="phero__body">
@@ -64,7 +65,7 @@ function Institutes({ label }) {
     <ul className="marquee__group" aria-hidden={copy || undefined}>
       {examLogos.map(l => (
         <li key={l.src} className="marquee__item" title={l.alt}>
-          <img src={l.src} alt={copy ? '' : l.alt} loading="lazy" />
+          <img src={l.src} alt="" width={l.w} height={l.h || 96} loading="lazy" />
           <span dir="ltr">{l.name}</span>
         </li>
       ))}
@@ -89,7 +90,7 @@ function Join({ data }) {
       <div className="container">
         <div className="join__card" data-reveal>
           <div className="join__media shade" aria-hidden="true">
-            <img key={role} className="join__img" src={role === 'student' ? '/img/join-student.webp' : '/img/join-tutor.webp'} alt="" loading="lazy" />
+            <img key={role} className="join__img" src={role === 'student' ? '/img/join-student.webp' : '/img/join-tutor.webp'} srcSet={srcSet(role === 'student' ? '/img/join-student.webp' : '/img/join-tutor.webp')} sizes="(max-width: 860px) 100vw, 42vw" alt="" loading="lazy" />
           </div>
           <div className={`join__panel join__panel--${role}`}>
             <div className="join__switch" role="tablist" aria-label={data.label}>
@@ -140,7 +141,7 @@ function Works({ data }) {
           <ol className="works__grid">
             {data.steps.map((step, i) => (
               <li key={step.title} className={`works__card works__card--${i + 1}`} data-reveal style={{ '--i': i }}>
-                <img className="works__bg" src={stepPics[i]} alt="" loading="lazy" />
+                <img className="works__bg" src={stepPics[i]} srcSet={srcSet(stepPics[i])} sizes="(max-width: 760px) 86vw, 33vw" alt="" loading="lazy" />
                 <span className="works__badge">{step.badge}</span>
                 <span className="works__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                 <div className="works__text">

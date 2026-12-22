@@ -6,6 +6,7 @@ import { useLang, dictionaries } from '../i18n'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { useFakeSubmit } from '../hooks/useFakeSubmit'
 import './Contact.css'
+import { srcSet } from '../lib/img'
 
 const roleIds = ['parent', 'student', 'tutor']
 const learnerRoles = ['parent', 'student']
@@ -63,7 +64,7 @@ function Contact({ params }) {
   return (
     <section className="reqsplit">
       <div className="reqsplit__media">
-        <img src={role === 'tutor' ? '/img/join-tutor.webp' : '/img/join-student.webp'} alt="" />
+        <img src={role === 'tutor' ? '/img/join-tutor.webp' : '/img/join-student.webp'} srcSet={srcSet(role === 'tutor' ? '/img/join-tutor.webp' : '/img/join-student.webp')} sizes="(max-width: 960px) 100vw, 50vw" alt="" />
         <div className="reqsplit__next">
           <p className="reqsplit__next-title">{c.nextTitle}</p>
           <ol>

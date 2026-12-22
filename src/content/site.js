@@ -61,7 +61,7 @@ export const examLogos = [
   { src: '/logos/fbise.webp', name: 'Federal Board', alt: 'Federal Board of Intermediate and Secondary Education', w: 96 },
   { src: '/logos/lums.webp', name: 'LUMS', alt: 'LUMS', w: 117 },
   { src: '/logos/fast.webp', name: 'FAST-NUCES', alt: 'FAST-NUCES', w: 96 },
-  { src: '/logos/giki.webp', name: 'GIKI', alt: 'GIK Institute', w: 379 },
+  { src: '/logos/giki.webp', name: 'GIKI', alt: 'GIK Institute', w: 225, h: 57 },
   { src: '/logos/nust.webp', name: 'NUST', alt: 'NUST (NET)', w: 142 },
   { src: '/logos/uet.webp', name: 'UET Lahore', alt: 'UET Lahore (ECAT)', w: 95 },
   { src: '/logos/sat.webp', name: 'SAT', alt: 'SAT', w: 139 },
