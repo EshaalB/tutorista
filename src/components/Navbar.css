@@ -9,11 +9,9 @@
 
 .nav__inner { position: relative; z-index: 2; display: flex; align-items: center; gap: 16px; min-height: var(--nav-h); padding-inline: calc(var(--gutter) + 8px); max-width: calc(var(--max-w) + 80px); }
 .nav__brand { position: relative; flex: none; padding-block: 4px; }
-.nav__logo { display: block; width: auto; height: 46px; }
-.nav__logo--light { position: absolute; inset-inline-start: 0; top: 4px; opacity: 0; transition: opacity .3s var(--ease); }
-.nav__logo--dark { transition: opacity .3s var(--ease); }
-.nav--overlay .nav__logo--light { opacity: 1; }
-.nav--overlay .nav__logo--dark { opacity: 0; }
+.nav__word { display: block; font-family: var(--font-display); font-weight: 600; font-size: 1.625rem; letter-spacing: -0.04em; line-height: 1; color: var(--ink); transition: color .3s var(--ease); }
+.nav--overlay .nav__word { color: #fff; }
+.nav.is-open .nav__word { color: #fff; }
 
 .nav__actions { margin-inline-start: auto; display: flex; align-items: center; gap: 10px; }
 .nav__login { min-height: 44px; padding: 8px 22px; font-size: 0.9375rem; --btn-bg: transparent; --btn-ink: var(--ink); --btn-ring: inset 0 0 0 1.5px currentColor; --btn-fill: var(--ink); --btn-fill-ink: #fff; }

@@ -15,8 +15,8 @@ export default function Subjects() {
     <section className="section subjects">
       <div className="container">
         <div className="subjects__levels">
-          {catalog.map(c => (
-            <section key={c.id} className="subjects__level" aria-labelledby={`lvl-${c.id}`}>
+          {catalog.map((c, i) => (
+            <section key={c.id} className="subjects__level" aria-labelledby={`lvl-${c.id}`} data-reveal style={{ '--i': i }}>
               <h2 id={`lvl-${c.id}`}>{t.levels[c.id].label}</h2>
               <p>{t.levels[c.id].blurb}</p>
               <ul>

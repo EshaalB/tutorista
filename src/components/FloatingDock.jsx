@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { RiArrowUpLine, RiArrowRightLine } from 'react-icons/ri'
 import { requestLink } from '../content/site'
 import { useLang } from '../i18n'
@@ -10,6 +10,8 @@ import './FloatingDock.css'
 export default function FloatingDock() {
   const { t } = useLang()
   const [shown, setShown] = useState(false)
+  // pages that already carry their own request buttons on every card or form
+  const busyPage = ['/contact', '/tutors'].includes(useLocation().pathname)
 
   useEffect(() => {
     // React skips the re-render when the boolean hasn't changed, so this stays cheap.
@@ -27,7 +29,7 @@ export default function FloatingDock() {
 
   return (
     <div className={`dock ${shown ? 'is-shown' : ''}`} inert={!shown}>
-      <Link to={requestLink()} className="dock__request">{t.dock.request} <RiArrowRightLine aria-hidden="true" /></Link>
+      {!busyPage && <Link to={requestLink()} className="dock__request">{t.dock.request} <RiArrowRightLine aria-hidden="true" /></Link>}
       <button type="button" className="dock__top" onClick={toTop} aria-label={t.dock.top} title={t.dock.top}>
         <RiArrowUpLine aria-hidden="true" />
       </button>

@@ -6,7 +6,7 @@ import './Preloader.css'
 // runs 000 to 100 in the corner, then the screen lifts away and the hero photo wipes in.
 // First visit in a session only; skipped under reduced motion or Lite mode.
 const KEY = 'tutorista-intro-seen'
-const NAME = 'TUTORISTA'
+const NAME = 'Tutorista'
 const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#/<>'
 
 function shouldShow() {

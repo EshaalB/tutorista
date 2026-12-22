@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   RiArrowRightLine, RiArrowDownSLine, RiStarFill,
@@ -7,7 +7,6 @@ import {
 import { useLang } from '../i18n'
 import Accordion from '../components/Accordion'
 import SearchDialog from '../components/SearchDialog'
-import { useMotionAllowed } from '../a11y'
 import { examLogos, requestLink } from '../content/site'
 import { usePageMeta } from '../hooks/usePageMeta'
 import './Home.css'
@@ -18,21 +17,6 @@ function IntroText({ text }) {
   return text.split(/\[(\d)\]/).map((part, i) => (i % 2
     ? <img key={i} className="intro__pic" src={introPics[part]} alt="" loading="lazy" style={{ '--k': part }} />
     : part))
-}
-
-// Sections and cards marked data-reveal fade and rise once as they scroll into view.
-// With motion off (Lite mode or the OS setting) everything is simply shown.
-function useReveal() {
-  const motionOk = useMotionAllowed()
-  useEffect(() => {
-    const els = [...document.querySelectorAll('[data-reveal]')]
-    if (!motionOk) { els.forEach(el => el.classList.add('is-in')); return }
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target) } })
-    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' })
-    els.forEach(el => io.observe(el))
-    return () => io.disconnect()
-  }, [motionOk])
 }
 
 // One calm photo, the promise on the quiet side of it, one action, and four small
@@ -86,6 +70,7 @@ function Institutes({ label }) {
   )
   return (
     <section className="institutes" aria-label={label}>
+      <p className="institutes__label">{label}</p>
       <div className="marquee">
         <div className="marquee__track">{row(false)}{row(true)}</div>
       </div>
@@ -184,7 +169,6 @@ export default function Home() {
   const { t } = useLang()
   const h = t.home
   usePageMeta(t.meta.home)
-  useReveal()
 
   return (
     <div>

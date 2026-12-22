@@ -54,8 +54,7 @@ export default function Footer() {
         </div>
 
         <div className="footer__mark" aria-hidden="true" dir="ltr">
-          <span className="footer__tile"><img src="/brand/logo.webp" alt="" width="271" height="182" loading="lazy" /></span>
-          <span className="footer__word">tutorista</span>
+          <span className="footer__word">Tutorista</span>
         </div>
 
         <div className="footer__bottom">

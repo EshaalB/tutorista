@@ -51,6 +51,7 @@ export default function Navbar() {
   const links = [
     ['/', t.nav.home],
     ['/subjects', t.nav.subjects],
+    ['/tutors', t.nav.tutors],
     ['/plans', t.nav.plans],
     ['/about', t.nav.about],
     ['/contact', t.nav.contact],
@@ -60,8 +61,7 @@ export default function Navbar() {
     <header className={`nav ${overlay ? 'nav--overlay' : ''} ${open ? 'is-open' : ''}`}>
       <div className="container nav__inner">
         <Link to="/" className="nav__brand" aria-label="Tutorista" onClick={close}>
-          <img className="nav__logo nav__logo--dark" src="/brand/logo.webp" alt="" width="271" height="182" />
-          <img className="nav__logo nav__logo--light" src="/brand/logo-light.webp" alt="" width="271" height="182" />
+          <span className="nav__word" dir="ltr">Tutorista</span>
         </Link>
         <div className="nav__actions">
           <button type="button" className="btn nav__login" onClick={() => { close(); auth.open('login') }}>{t.nav.login}</button>

@@ -7,6 +7,7 @@ export default {
     contact: { title: 'Request a tutor', tutorTitle: 'Apply to teach', desc: 'Tell us what you need and we will reply with tested tutors who fit your subject, level and schedule.' },
     privacy: { title: 'Privacy policy', desc: 'What Tutorista collects, why, and how to ask us to delete it.' },
     terms: { title: 'Terms of service', desc: 'The terms for using Tutorista as a student, parent or tutor.' },
+    tutors: { title: 'Our tutors', desc: 'Meet Tutorista tutors: their degrees, subjects, ratings, rates and timings, before you book.' },
     plans: { title: 'Plans', desc: 'Tutorista plans: single lessons, monthly tutoring or an exam sprint, with tested tutors and fees shown upfront.' },
     login: { title: 'Log in', desc: 'Log in to your Tutorista account.' },
     signup: { title: 'Sign up', desc: 'Create a free Tutorista account.' },
@@ -15,7 +16,7 @@ export default {
 
   subjectsPage: { title: 'Subjects we teach', lead: 'Pick a subject to request a tutor for it. Not listed? Ask anyway, we may still have someone.' },
   nav: {
-    home: 'Home', contact: 'Contact', help: 'Questions and help', main: 'Main', subjects: 'Subjects', how: 'How it works', plans: 'Plans', about: 'About', teach: 'Teach with us', find: 'Find a tutor', login: 'Log in', signup: 'Sign up',
+    home: 'Home', tutors: 'Our tutors', contact: 'Contact', help: 'Questions and help', main: 'Main', subjects: 'Subjects', how: 'How it works', plans: 'Plans', about: 'About', teach: 'Teach with us', find: 'Find a tutor', login: 'Log in', signup: 'Sign up',
     search: 'Search subjects', searchLabel: 'Search subjects and pages', searchHint: 'Try “physics”, “MDCAT” or “fees”',
     noResults: 'Nothing matched. Ask us anyway, we may still have a tutor.', groupSubjects: 'Subjects', groupPages: 'Pages',
     prev: 'Previous', next: 'Next', openMenu: 'Open menu', closeMenu: 'Close menu', language: 'Language', seeAll: 'See every subject', close: 'Close',
@@ -179,7 +180,7 @@ export default {
       weeks: ['Wk 1', 'Wk 2', 'Wk 3', 'Wk 4', 'Wk 5'],
     },
     picker: { title: 'Find a tutor in one line', need: 'I need help with', for: 'for', anySubject: 'any subject', anyLevel: 'any level', go: 'Find a tutor' },
-    marquee: 'Boards and entry tests our students prepare for',
+    marquee: 'Our students come from these boards and prepare for these universities',
     marqueeNote: 'Tutorista is not affiliated with these institutions.',
     exams: {
       title: 'Which exam are you preparing for?',
@@ -230,6 +231,14 @@ export default {
       learn: { kicker: 'For parents and students', title: 'Tell us the subject, the board and the exam date', body: 'We send tutors who teach exactly that, with their rates. You pick one, book a lesson, and carry on only if it works.', cta: 'Request a tutor', alt: 'A smiling student in school uniform' },
       teach: { kicker: 'For tutors', title: 'Good at explaining? Get paid fairly for it', body: 'Set your own rate and hours, keep 85%, and get students who need your subject. You will pass our checks first.', cta: 'Apply to teach', alt: 'A student taking notes in class' },
     },
+  },
+
+  tutorsPage: {
+    title: 'Meet the tutors', soft: 'before you book',
+    lead: 'Every tutor passed our subject test and a demo lesson. See their degree, rating, rate and timings, then ask for the one you like.',
+    all: 'All', filter: 'Filter by level',
+    rating: 'rating', reviews: 'reviews', lessons: 'lessons', years: 'yrs teaching', perHour: '/ hour', speaks: 'Speaks', free: 'Free', request: 'Request', profile: 'Verified',
+    note: 'Tutors shown are examples for this concept site.',
   },
 
   plans: {
@@ -412,7 +421,7 @@ export default {
     preferEmail: 'Prefer plain email?',
     privacy: 'How we use your details',
     follow: 'Follow us',
-    sent: { title: 'Shukriya. Your email is ready to send', body: 'Your email app should have opened with everything filled in. Press send there and we’ll take it from here.', fallback: 'If nothing opened, copy this and email it to', edit: 'Edit my details' },
+    sent: { title: 'Shukriya, we have your request', body: 'A coordinator will reply within one working day with two or three tutors who fit your subject, level and timings.', fallback: 'Need to add something? Email', edit: 'Edit my details' },
   },
 
   privacy: {

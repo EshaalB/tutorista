@@ -13,6 +13,8 @@ import AuthProvider from './auth/AuthModal'
 import { useAuthModal } from './auth'
 import AccessibilityPanel from './components/AccessibilityPanel'
 import Preloader from './components/Preloader'
+import { useReveal } from './hooks/useReveal'
+import Tutors from './pages/Tutors'
 import PageHero from './components/PageHero'
 import SmoothScroll from './motion/SmoothScroll'
 import LanguageProvider from './i18n/LanguageProvider'
@@ -51,6 +53,7 @@ function NotFound() {
 // Pages remount when the language or Lite mode changes, so every page starts
 // from a clean state in the new language or motion setting.
 function Pages() {
+  useReveal()
   const { lang } = useLang()
   const { prefs } = usePreferences()
   return (
@@ -60,6 +63,7 @@ function Pages() {
         <Route path="/services" element={<Navigate to="/plans" replace />} />
         <Route path="/plans" element={<Plans />} />
         <Route path="/subjects" element={<Subjects />} />
+        <Route path="/tutors" element={<Tutors />} />
         <Route path="/about" element={<About />} />
         <Route path="/login" element={<OpenAuth mode="login" />} />
         <Route path="/signup" element={<OpenAuth mode="signup" />} />

@@ -1,3 +1,4 @@
+import { useFakeSubmit } from '../hooks/useFakeSubmit'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { RiCloseLine, RiCheckboxCircleLine, RiAppleFill } from 'react-icons/ri'
@@ -42,6 +43,7 @@ function AuthDialog({ mode, setMode, plan, onClose }) {
   const titleId = useId()
   const [errors, setErrors] = useState({})
   const [done, setDone] = useState(false)
+  const [sendState, send] = useFakeSubmit(900)
 
   useEffect(() => {
     const dialog = ref.current
@@ -62,7 +64,7 @@ function AuthDialog({ mode, setMode, plan, onClose }) {
     if (mode === 'signup' && !f.get('terms')) next.terms = a.errors.terms
     setErrors(next)
     if (Object.keys(next).length) { setTimeout(() => form.querySelector('[aria-invalid="true"]')?.focus()); return }
-    setDone(true)
+    send(() => setDone(true))
   }
 
   const copy = mode === 'login' ? a.login : a.signup
@@ -122,7 +124,7 @@ function AuthDialog({ mode, setMode, plan, onClose }) {
               </div>
             )}
             {plan && <input type="hidden" name="plan" value={plan} />}
-            <button type="submit" className="btn btn--primary btn--block">{copy.submit}</button>
+            <button type="submit" className="btn btn--primary btn--block" data-state={sendState === 'idle' ? undefined : sendState} aria-busy={sendState === 'busy'}>{copy.submit}</button>
           </form>
           </>
         )}

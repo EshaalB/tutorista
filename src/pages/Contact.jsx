@@ -4,6 +4,7 @@ import { RiArrowRightLine, RiMailSendLine, RiWhatsappLine, RiMailLine } from 're
 import { site, catalog, subjectInfo } from '../content/site'
 import { useLang, dictionaries } from '../i18n'
 import { usePageMeta } from '../hooks/usePageMeta'
+import { useFakeSubmit } from '../hooks/useFakeSubmit'
 import PageHero from '../components/PageHero'
 import './Contact.css'
 
@@ -38,6 +39,7 @@ function Contact({ params }) {
   const c = t.contact
   const [role, setRole] = useState(roleIds.includes(params.get('role')) ? params.get('role') : 'parent')
   const [sent, setSent] = useState(null)
+  const [sendState, send] = useFakeSubmit()
   const isLearner = role === 'parent' || role === 'student'
   const kind = isLearner ? 'learner' : 'tutor'
   const levelParam = params.get('level')
@@ -49,8 +51,7 @@ function Contact({ params }) {
     const form = new FormData(e.currentTarget)
     const d = Object.fromEntries([...form.entries()].map(([k, v]) => [k, v.toString().trim()]))
     const email = buildEmail(role, d)
-    setSent(email)
-    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(email.subject)}&body=${encodeURIComponent(email.body)}`
+    send(() => { setSent(email); window.scrollTo({ top: 0, behavior: 'smooth' }) })
   }
 
   const phoneField = (
@@ -91,7 +92,6 @@ function Contact({ params }) {
               <h2 className="t-sub">{c.sent.title}</h2>
               <p>{c.sent.body}</p>
               <p>{c.sent.fallback} <a className="request__mail" href={`mailto:${site.email}`} dir="ltr">{site.email}</a></p>
-              <pre className="request__summary" dir="ltr">{`Subject: ${sent.subject}\n\n${sent.body}`}</pre>
               <button className="btn btn--ghost" onClick={() => setSent(null)}>{c.sent.edit}</button>
             </div>
           ) : (
@@ -169,7 +169,7 @@ function Contact({ params }) {
                 <textarea id="message" name="message" rows="4"  placeholder={isLearner ? c.labels.messagePh : ''} />
               </div>
 
-              <button type="submit" className="btn btn--primary btn--block form__submit">
+              <button type="submit" className="btn btn--primary btn--block form__submit" data-state={sendState === 'idle' ? undefined : sendState} aria-busy={sendState === 'busy'}>
                 {c.submit[kind]} <RiArrowRightLine aria-hidden="true" />
               </button>
             </form>

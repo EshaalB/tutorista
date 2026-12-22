@@ -268,3 +268,27 @@ h1 em, h2 em { font-style: normal; color: var(--cobalt); }
 /* photos keep their true colours; a soft brand shade rises from the bottom instead */
 .shade { position: relative; isolation: isolate; }
 .shade::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to top, rgb(27 44 59 / 55%) 0%, rgb(27 44 59 / 12%) 40%, transparent 70%); }
+
+/* one fade-and-rise as things scroll in, on every page; --i staggers siblings */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion='off']) [data-reveal] { transition: opacity .6s var(--ease), transform .6s var(--ease); transition-delay: calc(var(--i, 0) * 70ms); }
+  html:not([data-motion='off']) [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(20px); }
+}
+
+/* pending and done states for buttons that "send" something */
+.btn[data-state] { pointer-events: none; }
+.btn[data-state] > * , .btn[data-state] { color: transparent; }
+.btn[data-state]::after {
+  content: ''; position: absolute; left: 50%; top: 50%; width: 20px; height: 20px; margin: -10px 0 0 -10px;
+  border-radius: 50%; border: 2px solid var(--btn-ink); border-right-color: transparent;
+  animation: btn-spin .6s linear infinite;
+}
+.btn[data-state='done'] { --btn-bg: var(--cobalt-900); }
+.btn[data-state='done']::after {
+  width: 18px; height: 10px; margin: -7px 0 0 -9px; border-radius: 0; border: 0;
+  border-left: 2.5px solid #fff; border-bottom: 2.5px solid #fff; transform: rotate(-45deg) scale(1);
+  animation: btn-tick .3s var(--ease) both;
+}
+@keyframes btn-spin { to { transform: rotate(360deg); } }
+@keyframes btn-tick { from { opacity: 0; transform: rotate(-45deg) scale(.6); } }
+@media (prefers-reduced-motion: reduce) { .btn[data-state='busy']::after { animation-duration: 1.6s; } }

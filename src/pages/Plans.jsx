@@ -27,7 +27,7 @@ export default function Plans() {
                 .map(row => ({ label: row.label, v: row.values[i] }))
                 .filter(x => x.v !== false)
               return (
-                <li key={plan.id} className={`plancard ${featured ? 'is-featured' : ''}`}>
+                <li key={plan.id} className={`plancard ${featured ? 'is-featured' : ''}`} data-reveal style={{ '--i': i }}>
                   <div className="plancard__head">
                     <h2>{plan.name}</h2>
                     {plan.badge && <span className="plancard__badge">{plan.badge}</span>}

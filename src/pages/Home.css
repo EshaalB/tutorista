@@ -183,11 +183,6 @@ html[data-motion='off'] .marquee__group + .marquee__group { display: none; }
 
 @media (max-width: 1100px) {
 }
-/* ===== motion: one fade-and-rise as things scroll in, quick lifts on hover ===== */
-@media (prefers-reduced-motion: no-preference) {
-  html:not([data-motion='off']) [data-reveal] { transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
-  html:not([data-motion='off']) [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(28px); }
-}
 
 /* ===== mobile: a shorter hero and steps you swipe through ===== */
 @media (max-width: 760px) {
@@ -244,3 +239,5 @@ html[data-motion='off'] .marquee__group + .marquee__group { display: none; }
   .phero__stats span { font-size: 0.8125rem; }
   .phero__search { max-width: none; }
 }
+
+.institutes__label { margin: 0 auto 20px; padding-inline: 20px; max-width: 60ch; text-align: center; font-size: 0.9375rem; color: var(--muted); }
