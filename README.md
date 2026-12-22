@@ -69,9 +69,10 @@ The site targets WCAG 2.2 AA. It respects the visitor's reduced-motion and colou
 
 | Asset | Source | Licence |
 | --- | --- | --- |
-| Newsreader, Schibsted Grotesk, Gulzar | Google Fonts | SIL Open Font License 1.1 (see `public/fonts/OFL-*.txt`) |
-| Background videos | Pexels | Pexels License |
-| Photography | Unsplash | Unsplash License |
+| Satoshi | Indian Type Foundry, via Fontshare | ITF Free Font License (see `public/fonts/LICENSE-satoshi.txt`) |
+| Figtree, Gulzar | Google Fonts | SIL Open Font License 1.1 (see `public/fonts/OFL-figtree.txt`) |
+| Photography: hero, tutors, how-it-works steps | Pexels | Pexels License |
+| Other photography | Unsplash | Unsplash License |
 | Exam board and university logos | The institutions' public logo files | Trademarks of their owners, used only to name the exams students prepare for. Tutorista is not affiliated with them. |
 | Logo and founder photos | Tutorista | All rights reserved |
 
