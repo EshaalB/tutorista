@@ -16,6 +16,7 @@ export default {
 
   subjectsPage: { title: 'Subjects we teach', lead: 'Pick a subject to request a tutor for it. Not listed? Ask anyway, we may still have someone.' },
   nav: {
+    legal: 'Legal',
     currency: 'Currency', currencyHint: 'Other currencies are estimates. You pay in rupees.',
     home: 'Home', tutors: 'Our tutors', contact: 'Contact', help: 'Questions and help', main: 'Main', subjects: 'Subjects', how: 'How it works', plans: 'Plans', about: 'About', teach: 'Teach with us', find: 'Find a tutor', login: 'Log in', signup: 'Sign up',
     search: 'Search subjects', searchLabel: 'Search subjects and pages', searchHint: 'Try “physics”, “MDCAT” or “fees”',
@@ -467,7 +468,7 @@ export default {
     },
     submit: { learner: 'Send request', tutor: 'Send application', other: 'Send message' },
     next: {
-      one: ['You send this form.', 'It opens as an email from your own address.'],
+      one: ['You send this form.', 'It takes a minute and reaches us straight away.'],
       twoLearner: ['We reply by email', 'with tutors who fit, and their rates.'],
       twoTutor: ['We reply by email', 'to arrange your subject test and interview.'],
       three: ['You decide.', 'Nothing is booked or charged until you say so.'],

@@ -15,7 +15,8 @@ function useOverlay() {
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
-  return top && Boolean(pathname)
+  // pages without a photo hero keep the solid nav
+  return top && !['/privacy', '/terms', '/contact'].includes(pathname)
 }
 
 // The logo, Log in, and one menu button: four dots that fold into a cross when the

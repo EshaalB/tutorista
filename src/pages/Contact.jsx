@@ -5,7 +5,6 @@ import { site, catalog, subjectInfo } from '../content/site'
 import { useLang, dictionaries } from '../i18n'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { useFakeSubmit } from '../hooks/useFakeSubmit'
-import PageHero from '../components/PageHero'
 import './Contact.css'
 
 const roleIds = ['parent', 'student', 'tutor']
@@ -62,29 +61,33 @@ function Contact({ params }) {
   )
 
   return (
-    <>
-    <PageHero compact title={c.title[kind]} lead={c.lead[kind]} img={role === 'tutor' ? '/img/join-tutor.webp' : '/img/join-student.webp'}>
-      <div className="reqswitch" role="tablist" aria-label={c.who}>
-        {['learner', 'tutor'].map(k => (
-          <button key={k} type="button" role="tab" aria-selected={kind === k} className={kind === k ? 'is-on' : ''}
-            onClick={() => { setRole(k === 'tutor' ? 'tutor' : 'parent'); setSent(null) }}>
-            {c.switch[k]}
-          </button>
-        ))}
+    <section className="reqsplit">
+      <div className="reqsplit__media">
+        <img src={role === 'tutor' ? '/img/join-tutor.webp' : '/img/join-student.webp'} alt="" />
+        <div className="reqsplit__next">
+          <p className="reqsplit__next-title">{c.nextTitle}</p>
+          <ol>
+            {[c.next.one, role === 'tutor' ? c.next.twoTutor : c.next.twoLearner, c.next.three].map(([strong, rest]) => (
+              <li key={strong}><strong>{strong}</strong> <span>{rest}</span></li>
+            ))}
+          </ol>
+        </div>
       </div>
-      <ul className="quick" aria-label={c.kicker.other}>
-        {site.whatsapp && (
-          <li><a className="btn btn--outline-light quick__item" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noreferrer">
-            <RiWhatsappLine aria-hidden="true" /> {c.quick.whatsapp}
-          </a></li>
-        )}
-        <li><a className="btn btn--outline-light quick__item" href={`mailto:${site.email}`}>
-          <RiMailLine aria-hidden="true" /> <span dir="ltr">{site.email}</span>
-        </a></li>
-      </ul>
-    </PageHero>
-    <section className="section request">
-      <div className="container request__body">
+
+      <div className="reqsplit__panel">
+        <p className="reqsplit__kicker"><i aria-hidden="true" />{c.switch[kind]}</p>
+        <h1 className="reqsplit__title">{c.title[kind]}</h1>
+        <p className="reqsplit__lead">{c.lead[kind]}</p>
+
+        <div className="reqswitch" role="tablist" aria-label={c.who}>
+          {['learner', 'tutor'].map(k => (
+            <button key={k} type="button" role="tab" aria-selected={kind === k} className={kind === k ? 'is-on' : ''}
+              onClick={() => { setRole(k === 'tutor' ? 'tutor' : 'parent'); setSent(null) }}>
+              {c.switch[k]}
+            </button>
+          ))}
+        </div>
+
         <div id="request-form" className="request__card">
           {sent ? (
             <div className="request__sent" role="status">
@@ -176,17 +179,12 @@ function Contact({ params }) {
           )}
         </div>
 
-        <aside className="request__aside">
-          <h2 className="request__aside-title">{c.nextTitle}</h2>
-          <ol className="request__next">
-            {[c.next.one, role === 'tutor' ? c.next.twoTutor : c.next.twoLearner, c.next.three].map(([strong, rest]) => (
-              <li key={strong}><strong>{strong}</strong> <span>{rest}</span></li>
-            ))}
-          </ol>
-          <p className="request__privacy"><Link to="/privacy">{c.privacy}</Link></p>
-        </aside>
+        <p className="reqsplit__alt">
+          {site.whatsapp && <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noreferrer"><RiWhatsappLine aria-hidden="true" /> {c.quick.whatsapp}</a>}
+          <a href={`mailto:${site.email}`}><RiMailLine aria-hidden="true" /> <span dir="ltr">{site.email}</span></a>
+          <Link to="/privacy">{c.privacy}</Link>
+        </p>
       </div>
     </section>
-    </>
   )
 }
