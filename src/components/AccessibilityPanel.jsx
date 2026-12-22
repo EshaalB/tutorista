@@ -8,7 +8,7 @@ import './AccessibilityPanel.css'
 
 function AccessIcon() {
   return (
-    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
       <circle cx="12" cy="12" r="10" />
       <circle cx="12" cy="7.2" r="1.4" fill="currentColor" stroke="none" />
       <path d="M7 9.8l5 1.2 5-1.2M12 11v3.4M9.6 18l2.4-3.6 2.4 3.6" />

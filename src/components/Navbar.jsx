@@ -4,6 +4,7 @@ import { useLang } from '../i18n'
 import SearchDialog from './SearchDialog'
 import { useAuthModal } from '../auth'
 import './Navbar.css'
+import AccessibilityPanel from './AccessibilityPanel'
 
 // Over the homepage photo the bar is see-through with white text, until you scroll.
 function useOverlay() {
@@ -65,6 +66,7 @@ export default function Navbar() {
           <span className="nav__word" dir="ltr">Tutorista</span>
         </Link>
         <div className="nav__actions">
+          <AccessibilityPanel />
           <button type="button" className="btn nav__login" onClick={() => { close(); auth.open('login') }}>{t.nav.login}</button>
           <button ref={button} type="button" className="nav__menu" aria-expanded={open} aria-controls="site-menu"
             aria-label={open ? t.nav.closeMenu : t.nav.openMenu} onClick={() => setOpen(o => !o)}>

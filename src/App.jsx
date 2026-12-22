@@ -11,7 +11,6 @@ import Plans from './pages/Plans'
 import Subjects from './pages/Subjects'
 import AuthProvider from './auth/AuthModal'
 import { useAuthModal } from './auth'
-import AccessibilityPanel from './components/AccessibilityPanel'
 import Preloader from './components/Preloader'
 import { useReveal } from './hooks/useReveal'
 import Tutors from './pages/Tutors'
@@ -95,7 +94,6 @@ export default function App() {
           <Pages />
           <Footer />
           <FloatingDock />
-          <AccessibilityPanel />
           </AuthProvider>
         </BrowserRouter>
       </PreferencesProvider>
