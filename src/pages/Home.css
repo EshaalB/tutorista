@@ -160,7 +160,7 @@ html[data-motion='off'] .marquee__group + .marquee__group { display: none; }
 .works__card--3 { --r: -1.5deg; --y: 12px; }
 .works__card:hover { transform: rotate(0deg) translateY(var(--y)); }
 .works__bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
-.works__card::after { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: linear-gradient(to top, rgb(27 44 59 / 92%) 0%, rgb(27 44 59 / 55%) 45%, rgb(27 44 59 / 10%) 75%); }
+.works__card::after { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: linear-gradient(to top, rgb(15 24 33 / 96%) 0%, rgb(15 24 33 / 88%) 30%, rgb(15 24 33 / 45%) 58%, rgb(15 24 33 / 15%) 80%), linear-gradient(to bottom, rgb(15 24 33 / 45%) 0%, transparent 22%); }
 .works__num { font-family: ui-monospace, 'Cascadia Mono', monospace; font-size: 0.875rem; color: rgb(255 255 255 / 85%); }
 .works__badge {
   position: absolute; top: -16px; inset-inline-end: 20px; padding: 8px 16px; border-radius: 999px; transform: rotate(4deg);
@@ -168,9 +168,9 @@ html[data-motion='off'] .marquee__group + .marquee__group { display: none; }
 }
 .works__card--2 .works__badge { background: var(--sky); transform: rotate(-5deg); }
 .works__text { margin-top: auto; }
-.works__card h3 { font-family: var(--font-display); font-size: clamp(1.9rem, 1.2rem + 1.6vw, 2.6rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1; text-transform: uppercase; }
+.works__card h3 { font-family: var(--font-display); font-size: clamp(1.9rem, 1.2rem + 1.6vw, 2.6rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1; text-transform: uppercase; color: #fff; text-shadow: 0 1px 12px rgb(0 0 0 / 35%); }
 :lang(ur) .works__card h3 { text-transform: none; letter-spacing: 0; line-height: 1.6; }
-.works__card p { margin-top: 12px; max-width: 36ch; font-size: 0.9875rem; line-height: 1.5; color: rgb(255 255 255 / 86%); }
+.works__card p { margin-top: 12px; max-width: 36ch; font-size: 0.9875rem; line-height: 1.5; color: rgb(255 255 255 / 92%); text-shadow: 0 1px 8px rgb(0 0 0 / 30%); }
 @media (max-width: 860px) { .works__line { display: none; } }
 
 /* ===== questions: one clean accordion ===== */
