@@ -69,3 +69,25 @@
   .reqsplit__media { order: 2; }
 }
 :lang(ur) .reqsplit__title { margin-top: 24px; font-size: clamp(2.25rem, 1.4rem + 3vw, 4rem); line-height: 1.6; letter-spacing: 0; }
+
+/* the whole request fits the first screen on a laptop */
+.reqsplit__panel { padding-block: clamp(24px, 3.2vw, 40px) clamp(20px, 2.4vw, 32px); }
+.reqsplit__title { margin-top: 0; font-size: clamp(2.25rem, 1.3rem + 2.6vw, 3.75rem); }
+.reqsplit .reqswitch { margin: 18px 0 18px; }
+.reqsplit .form { gap: 14px; }
+.reqsplit .field { gap: 6px; }
+.reqsplit .form__roles legend { margin-bottom: 6px; }
+.reqsplit .form__seg span { min-height: 38px; padding-block: 6px; }
+.reqsplit .field :is(input, select) { min-height: 46px; padding-block: 10px; }
+.reqsplit .field textarea { min-height: 72px; }
+.reqsplit .form__submit { min-height: 50px; margin-top: 2px; }
+.reqsplit__alt { margin-top: 16px; }
+.reqsplit .request__card { margin-top: 0; }
+.reqsplit .form { gap: 12px; }
+.reqsplit .field :is(input, select) { min-height: 44px; }
+.reqsplit .field textarea { min-height: 64px; }
+.reqsplit .reqswitch { margin: 16px 0 14px; }
+/* the other ways to reach us sit on the photo, under the steps */
+.reqsplit__next .reqsplit__alt { margin-top: 18px; }
+.reqsplit__next .reqsplit__alt a { color: rgb(255 255 255 / 72%); }
+.reqsplit__next .reqsplit__alt a:hover { color: #fff; }

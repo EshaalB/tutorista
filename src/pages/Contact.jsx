@@ -71,13 +71,16 @@ function Contact({ params }) {
               <li key={strong}><strong>{strong}</strong> <span>{rest}</span></li>
             ))}
           </ol>
+          <p className="reqsplit__alt">
+          {site.whatsapp && <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noreferrer"><RiWhatsappLine aria-hidden="true" /> {c.quick.whatsapp}</a>}
+          <a href={`mailto:${site.email}`}><RiMailLine aria-hidden="true" /> <span dir="ltr">{site.email}</span></a>
+          <Link to="/privacy">{c.privacy}</Link>
+          </p>
         </div>
       </div>
 
       <div className="reqsplit__panel">
-        <p className="reqsplit__kicker"><i aria-hidden="true" />{c.switch[kind]}</p>
         <h1 className="reqsplit__title">{c.title[kind]}</h1>
-        <p className="reqsplit__lead">{c.lead[kind]}</p>
 
         <div className="reqswitch" role="tablist" aria-label={c.who}>
           {['learner', 'tutor'].map(k => (
@@ -101,7 +104,7 @@ function Contact({ params }) {
             <form onSubmit={handleSubmit} className="form">
               {isLearner && (
                 <fieldset className="form__roles">
-                  <legend className="form__label">{c.who}</legend>
+                  <legend className="sr-only">{c.who}</legend>
                   <div className="form__seg">
                     {learnerRoles.map(r => (
                       <label key={r}>
@@ -169,7 +172,7 @@ function Contact({ params }) {
                 <label htmlFor="message" className="form__label">
                   <>{c.labels.anything} <span>{c.labels.optional}</span></>
                 </label>
-                <textarea id="message" name="message" rows="4"  placeholder={isLearner ? c.labels.messagePh : ''} />
+                <textarea id="message" name="message" rows="2" placeholder={isLearner ? c.labels.messagePh : ''} />
               </div>
 
               <button type="submit" className="btn btn--primary btn--block form__submit" data-state={sendState === 'idle' ? undefined : sendState} aria-busy={sendState === 'busy'}>
@@ -179,11 +182,6 @@ function Contact({ params }) {
           )}
         </div>
 
-        <p className="reqsplit__alt">
-          {site.whatsapp && <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noreferrer"><RiWhatsappLine aria-hidden="true" /> {c.quick.whatsapp}</a>}
-          <a href={`mailto:${site.email}`}><RiMailLine aria-hidden="true" /> <span dir="ltr">{site.email}</span></a>
-          <Link to="/privacy">{c.privacy}</Link>
-        </p>
       </div>
     </section>
   )
