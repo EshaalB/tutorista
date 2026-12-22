@@ -15,7 +15,7 @@ export default {
     notFound: { title: 'Page not found' },
   },
 
-  subjectsPage: { title: 'Subjects we teach', lead: 'Pick a subject to request a tutor for it. Not listed? Ask anyway, we may still have someone.' },
+  subjectsPage: { title: 'Subjects we teach', lead: 'Pick a subject to request a tutor for it. Not listed? Ask anyway, we may still have someone.', search: 'Search subjects', hint: 'Try Physics, MDCAT or IELTS', none: 'Nothing matched that.', ask: 'Ask us for it anyway' },
   faqPage: {
     title: 'Questions and answers',
     lead: 'Fees, lessons, tutors and safety, answered plainly.',
@@ -254,6 +254,21 @@ export default {
           "stars": 5
         }
       ]
+    },
+    shortlist: {
+      title: 'Your shortlist, the same day',
+      lead: 'Tell us the subject, board and exam date. We reply with tutors who teach exactly that, and what each one charges.',
+      points: ['Only tutors for your board and level', 'Rates shown, nothing added on top', 'Pick one, or ask us for others'],
+      cta: 'Request a tutor',
+      label: 'Example of a shortlist',
+      sent: 'Sent today, 4:12 pm',
+      heading: 'Shortlist for Zainab',
+      request: 'O Level Mathematics · Cambridge · exam in May',
+      best: 'Best fit',
+      trial: 'Free trial',
+      slots: ['Tue 6 pm', 'Thu 7 pm'],
+      choose: 'Choose', perHour: '/hr',
+      more: 'One more tutor in your email',
     },
     works: {
       title: 'How Tutorista works',

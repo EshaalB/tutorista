@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import { RiArrowRightLine, RiCheckLine } from 'react-icons/ri'
 import { useMoney } from '../hooks/useMoney'
-import PageHero from '../components/PageHero'
 import { requestLink } from '../content/site'
 import { useLang } from '../i18n'
 import { useAuthModal } from '../auth'
@@ -17,10 +16,12 @@ export default function Plans() {
 
   return (
     <div>
-      <PageHero title={p.titleA} soft={p.titleB} lead={p.lead} img="/img/join-student.webp" />
-
       <section className="section plans">
         <div className="container">
+          <header className="plans-open">
+            <h1>{p.titleA} <span>{p.titleB}</span></h1>
+            <p>{p.lead}</p>
+          </header>
           <ul className="plancards">
             {p.items.map((plan, i) => {
               const featured = plan.id === 'monthly'

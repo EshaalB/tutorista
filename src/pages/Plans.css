@@ -34,3 +34,11 @@
 @media (max-width: 960px) { .plancards { grid-template-columns: minmax(0, 1fr); } }
 
 /* questions */
+
+/* the page opens on the prices: a short title, then the cards straight away */
+.plans { padding-top: calc(var(--nav-h) + clamp(40px, 7vw, 96px)); }
+.plans-open { max-width: 760px; margin-bottom: clamp(32px, 5vw, 56px); }
+.plans-open h1 { font-size: var(--step-4); font-weight: 600; letter-spacing: -0.045em; line-height: 1; }
+.plans-open h1 span { color: var(--muted); }
+.plans-open p { margin-top: 16px; max-width: 52ch; font-size: var(--step-1); color: var(--muted); }
+:lang(ur) .plans-open h1 { letter-spacing: 0; line-height: 1.6; }

@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
-  RiArrowRightLine, RiArrowDownSLine, RiStarFill,
+  RiArrowRightLine, RiArrowDownSLine, RiStarFill, RiCheckLine,
   RiGraduationCapLine, RiTranslate2, RiSearchLine,
 } from 'react-icons/ri'
 import { useLang } from '../i18n'
 import SearchDialog from '../components/SearchDialog'
-import { examLogos, requestLink } from '../content/site'
+import { examLogos, requestLink, subjectName, tutors } from '../content/site'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { useMoney } from '../hooks/useMoney'
 import './Home.css'
@@ -155,6 +155,56 @@ function Works({ data }) {
 // One clean list of questions that open in place (after Maqsad).
 // What parents and students say: a score up top, then cards in columns. The first
 // review is the long one and gets the dark card. On phones the cards swipe sideways.
+// What a family gets back after a request, built in code: two tutors who teach the
+// exact subject and board, their rate and a trial slot, the best fit marked.
+function Shortlist({ data }) {
+  const money = useMoney()
+  const { lang } = useLang()
+  const picks = ['ayesha', 'usman'].map(id => tutors.find(x => x.id === id))
+  const initials = (n) => n.split(' ').map(w => w[0]).join('')
+  return (
+    <section className="section shortlist" aria-labelledby="shortlist-title">
+      <div className="container shortlist__grid">
+        <div className="shortlist__text" data-reveal>
+          <h2 id="shortlist-title">{data.title}</h2>
+          <p>{data.lead}</p>
+          <ul>{data.points.map(p => <li key={p}><RiCheckLine aria-hidden="true" />{p}</li>)}</ul>
+          <Link to={requestLink()} className="btn btn--primary">{data.cta} <RiArrowRightLine aria-hidden="true" /></Link>
+        </div>
+        <figure className="slcard" aria-label={data.label} data-reveal style={{ '--i': 1 }}>
+          <div className="slcard__top">
+            <span className="slcard__brand">Tutorista</span>
+            <span className="slcard__sent">{data.sent}</span>
+          </div>
+          <p className="slcard__heading">{data.heading}</p>
+          <p className="slcard__req">{data.request}</p>
+          <ul className="slcard__list">
+            {picks.map((x, i) => (
+              <li key={x.id} className={`slrow ${i === 0 ? 'is-best' : ''}`}>
+                <span className="slrow__avatar" aria-hidden="true" dir="ltr">{initials(x.name)}</span>
+                <div className="slrow__who">
+                  <p className="slrow__name"><bdi>{x.name}</bdi>{i === 0 && <span className="slrow__best">{data.best}</span>}</p>
+                  <p className="slrow__cred">{x.cred[lang] ?? x.cred.en}</p>
+                  <p className="slrow__facts">
+                    <span><RiStarFill aria-hidden="true" />{x.rating.toFixed(1)}</span>
+                    <span>{x.subjects.map(s => subjectName(s, lang)).join(' · ')}</span>
+                    <span>{data.trial}: {data.slots[i]}</span>
+                  </p>
+                </div>
+                <div className="slrow__end">
+                  <p className="slrow__rate"><bdi dir="ltr">{money(`Rs ${x.rate.toLocaleString('en')}`)}</bdi> <small>{data.perHour}</small></p>
+                  <span className="slrow__choose" aria-hidden="true">{data.choose}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p className="slcard__more">{data.more}</p>
+        </figure>
+      </div>
+    </section>
+  )
+}
+
 function Reviews({ data }) {
   const initials = (n) => n.split(' ').map(w => w[0]).join('').slice(0, 2)
   return (
@@ -207,6 +257,7 @@ export default function Home() {
         <div className="container"><p className="intro__text" data-reveal><IntroText text={h.intro} /></p></div>
       </section>
       <Works data={h.works} />
+      <Shortlist data={h.shortlist} />
       <Reviews data={h.reviews} />
       <Join data={h.join} />
     </div>
