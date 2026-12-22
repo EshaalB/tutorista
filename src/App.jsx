@@ -8,6 +8,7 @@ import About from './pages/About'
 import Contact from './pages/Contact'
 import Legal from './pages/Legal'
 import Plans from './pages/Plans'
+import Subjects from './pages/Subjects'
 import AuthProvider from './auth/AuthModal'
 import { useAuthModal } from './auth'
 import AccessibilityPanel from './components/AccessibilityPanel'
@@ -59,6 +60,7 @@ function Pages() {
         <Route path="/" element={<Home />} />
         <Route path="/services" element={<Navigate to="/plans" replace />} />
         <Route path="/plans" element={<Plans />} />
+        <Route path="/subjects" element={<Subjects />} />
         <Route path="/about" element={<About />} />
         <Route path="/login" element={<OpenAuth mode="login" />} />
         <Route path="/signup" element={<OpenAuth mode="signup" />} />

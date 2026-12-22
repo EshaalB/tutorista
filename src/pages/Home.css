@@ -17,6 +17,7 @@
 .phero::before {
   content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background:
+    linear-gradient(180deg, rgb(27 44 59 / 70%) 0%, rgb(27 44 59 / 0%) 24%),
     linear-gradient(90deg, rgb(28 40 62 / 55%) 0%, rgb(28 40 62 / 18%) 42%, rgb(28 40 62 / 0%) 62%),
     linear-gradient(0deg, rgb(28 40 62 / 45%) 0%, rgb(28 40 62 / 0%) 30%),
     rgb(70 100 150 / 18%);
@@ -94,12 +95,12 @@ html[data-motion='off'] .marquee__group + .marquee__group { display: none; }
 .join__switch button { min-height: 40px; padding: 8px 20px; border-radius: 999px; font-weight: 500; color: var(--ink); transition: background-color .2s var(--ease), color .2s var(--ease); }
 .join__switch button.is-on { background: var(--ink); color: #fff; }
 .join__bodies { display: grid; }
-.join__body { grid-area: 1 / 1; display: grid; gap: 20px; align-content: start; opacity: 0; visibility: hidden; transition: opacity .3s var(--ease), visibility 0s .3s; }
+.join__body { grid-area: 1 / 1; display: grid; gap: 20px; grid-template-rows: auto auto 1fr auto auto; align-items: start; opacity: 0; visibility: hidden; transition: opacity .3s var(--ease), visibility 0s .3s; }
 .join__body.is-on { opacity: 1; visibility: visible; transition: opacity .3s var(--ease); }
 @keyframes join-fade { from { opacity: 0; } }
-.join__title { font-size: clamp(2.6rem, 1.6rem + 3.4vw, 4.75rem); font-weight: 600; letter-spacing: -0.05em; line-height: .98; color: var(--ink); }
-:lang(ur) .join__title { letter-spacing: 0; line-height: 1.6; }
-.join__text { max-width: 46ch; color: var(--ink); line-height: 1.55; }
+.join__title { min-height: 1.96em; font-size: clamp(2.6rem, 1.6rem + 3.4vw, 4.75rem); font-weight: 600; letter-spacing: -0.05em; line-height: .98; color: var(--ink); }
+:lang(ur) .join__title { letter-spacing: 0; line-height: 1.6; min-height: 3.2em; }
+.join__text { min-height: calc(1.55em * 3); max-width: 46ch; color: var(--ink); line-height: 1.55; }
 .join__points { display: grid; gap: 6px; padding-inline-start: 22px; list-style: disc; font-family: var(--font-display); font-size: var(--step-1); font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
 .join__cta { width: 100%; background: var(--ink); color: #fff; }
 .join__cta { --fill: var(--sky); --fill-ink: var(--ink); }
@@ -244,4 +245,20 @@ html[data-motion='off'] .marquee__group + .marquee__group { display: none; }
   .works__grid::-webkit-scrollbar { display: none; }
   .works__card { scroll-snap-align: start; min-height: 560px; }
   .works__card h3 { font-size: 1.9rem; }
+}
+
+/* ===== what Tutorista is, in one paragraph ===== */
+.intro__text { max-width: 34ch; font-family: var(--font-display); font-size: var(--step-3); font-weight: 500; letter-spacing: -0.03em; line-height: 1.2; color: var(--ink); }
+:lang(ur) .intro__text { letter-spacing: 0; line-height: 1.9; }
+
+/* ===== photos wipe in from the left (Pheratech) ===== */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion='off']) .phero__media img { animation: wipe-in 1.2s var(--ease) .1s both; }
+  html[data-intro='on'] .phero__media img { animation-play-state: paused; }
+  html:not([data-motion='off']) :is(.join__media, .call) img { transition: clip-path 1s var(--ease) .15s; }
+  html:not([data-motion='off']) :is(.join__card, .works__card):not(.is-in) :is(.join__media, .call) img { clip-path: inset(0 100% 0 0); }
+}
+@keyframes wipe-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@media (max-width: 760px) {
+  .phero__media.shade::after { background: linear-gradient(to top, rgb(27 44 59 / 88%) 0%, rgb(27 44 59 / 55%) 45%, rgb(27 44 59 / 10%) 75%); }
 }

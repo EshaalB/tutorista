@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
-import { RiSearchLine, RiQuestionLine } from 'react-icons/ri'
-import { catalog, requestLink } from '../content/site'
+import { RiSearchLine } from 'react-icons/ri'
+import { requestLink } from '../content/site'
 import { useLang, languages } from '../i18n'
 import SearchDialog from './SearchDialog'
 import { useAuthModal } from '../auth'
@@ -46,15 +46,14 @@ export default function Navbar() {
   useEffect(() => {
     if (!open) return
     const onKey = (e) => { if (e.key === 'Escape') { setOpen(false); button.current?.focus() } }
-    const onDown = (e) => { if (!panel.current?.contains(e.target) && !button.current?.contains(e.target)) setOpen(false) }
     document.addEventListener('keydown', onKey)
-    document.addEventListener('pointerdown', onDown)
-    return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('pointerdown', onDown) }
+    return () => { document.removeEventListener('keydown', onKey); }
   }, [open])
 
   const close = () => setOpen(false)
   const links = [
     ['/', t.nav.home],
+    ['/subjects', t.nav.subjects],
     [requestLink(), t.nav.find],
     ['/plans', t.nav.plans],
     ['/about', t.nav.about],
@@ -77,24 +76,19 @@ export default function Navbar() {
         </div>
       </div>
 
-      <div className="menu" id="site-menu" ref={panel} inert={!open} onClick={(e) => e.target.closest('a') && close()}>
-        <nav aria-label={t.nav.main}>
-          <ul className="menu__links">
-            {links.map(([to, label], i) => (
-              <li key={label} style={{ '--i': i }}><NavLink to={to} end>{label}</NavLink></li>
-            ))}
-          </ul>
-        </nav>
-        <p className="menu__label">{t.nav.subjects}</p>
-        <ul className="menu__levels">
-          {catalog.map(c => (
-            <li key={c.id}><Link to={requestLink({ level: c.id })}>{t.levels[c.id].label}</Link></li>
-          ))}
-        </ul>
-        <div className="menu__tools">
-          <button type="button" onClick={() => { close(); setSearching(true) }}><RiSearchLine aria-hidden="true" /> {t.nav.search}</button>
-          <Link to="/plans#faq"><RiQuestionLine aria-hidden="true" /> {t.nav.help}</Link>
-          <button type="button" lang={other.htmlLang} onClick={() => setLang(other.id)}>{other.name}</button>
+      <div className="menu" id="site-menu" inert={!open} onClick={(e) => { if (e.target.closest('a') || !e.target.closest('.menu__inner')) close() }}>
+        <div className="container menu__inner" ref={panel}>
+          <nav aria-label={t.nav.main}>
+            <ul className="menu__links">
+              {links.map(([to, label], i) => (
+                <li key={label} style={{ '--i': i }}><NavLink to={to} end>{label}</NavLink></li>
+              ))}
+            </ul>
+          </nav>
+          <div className="menu__tools" style={{ '--i': links.length }}>
+            <button type="button" onClick={() => { close(); setSearching(true) }}><RiSearchLine aria-hidden="true" /> {t.nav.search}</button>
+            <button type="button" lang={other.htmlLang} onClick={() => setLang(other.id)}>{other.name}</button>
+          </div>
         </div>
       </div>
 

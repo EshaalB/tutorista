@@ -232,6 +232,9 @@ export default function Home() {
     <div>
       <Hero h={h.hero} stats={h.about.stats.slice(0, 3)} />
       <Institutes label={h.marquee} />
+      <section className="section intro" aria-label="Tutorista">
+        <div className="container"><p className="intro__text" data-reveal>{h.intro}</p></div>
+      </section>
       <Works data={h.works} />
       <Join data={h.join} />
       <Questions data={h.faq} items={t.how.faq.items} />

@@ -1,5 +1,6 @@
 export default {
   meta: {
+    subjects: { title: 'Subjects', desc: 'Every subject and exam Tutorista tutors teach: O and A Levels, Matric and FSc, entry tests, and languages.' },
     home: { title: null, desc: 'Tutorista finds you a tested, verified one-to-one online tutor for O and A Levels, Matric, FSc and entry tests. Fees shown upfront, pay per lesson.' },
     how: { title: 'How it works', desc: 'How Tutorista works: sending a request, the five checks every tutor passes, subjects, fees and common questions.' },
     about: { title: 'About us', desc: 'Why Tutorista exists: tutors chosen on merit, quality teaching at a fair price, and the team behind it.' },
@@ -12,6 +13,7 @@ export default {
     notFound: { title: 'Page not found' },
   },
 
+  subjectsPage: { title: 'Subjects we teach', lead: 'Pick a subject to request a tutor for it. Not listed? Ask anyway, we may still have someone.' },
   nav: {
     home: 'Home', help: 'Questions and help', main: 'Main', subjects: 'Subjects', how: 'How it works', plans: 'Plans', about: 'About', teach: 'Teach with us', find: 'Find a tutor', login: 'Log in', signup: 'Sign up',
     search: 'Search subjects', searchLabel: 'Search subjects and pages', searchHint: 'Try “physics”, “MDCAT” or “fees”',
@@ -67,8 +69,8 @@ export default {
       ],
       kicker: 'For O & A Levels, Matric, FSc and entry tests',
       heroAlt: 'A student in a white hijab reading at her desk',
-      titleA: 'Quality tutoring online,',
-      titleB: 'at a fee families can afford',
+      titleA: 'Quality tutoring,',
+      titleB: 'online and affordable',
       lead: 'Verified one-to-one tutors for O and A Levels, Matric, FSc and entry tests. See each tutor’s qualifications and rate before you book.',
       cta: 'Find your tutor',
       secondary: 'How it works',
@@ -134,6 +136,7 @@ export default {
       ],
     },
     faq: { title: 'FAQs', titleA: 'Got questions? We’ve got', titleEm: 'answers', more: 'See all questions' },
+    intro: 'Tutorista is an online tutoring platform for students in Pakistan. We match each student with a checked, one-to-one tutor for their exact board and exam, show every fee before you book, and teach every lesson live online, so good teaching costs less and reaches every city.',
     join: {
       label: 'Join Tutorista as',
       student: {
