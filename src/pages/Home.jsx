@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   RiArrowRightLine, RiArrowDownSLine, RiStarFill,
@@ -10,6 +10,14 @@ import { useMotionAllowed } from '../a11y'
 import { examLogos, requestLink } from '../content/site'
 import { usePageMeta } from '../hooks/usePageMeta'
 import './Home.css'
+
+// The intro sentence with small rounded photos set into the line where [1], [2], [3] sit.
+const introPics = { 1: '/img/live-lesson.webp', 2: '/img/join-tutor.webp', 3: '/img/join-student.webp' }
+function IntroText({ text }) {
+  return text.split(/\[(\d)\]/).map((part, i) => (i % 2
+    ? <img key={i} className="intro__pic" src={introPics[part]} alt="" loading="lazy" style={{ '--k': part }} />
+    : part))
+}
 
 // Sections and cards marked data-reveal fade and rise once as they scroll into view.
 // With motion off (Lite mode or the OS setting) everything is simply shown.
@@ -28,7 +36,7 @@ function useReveal() {
 
 // One calm photo, the promise on the quiet side of it, one action, and four small
 // figures along the bottom edge. The details come further down the page.
-function Hero({ h, stats }) {
+function Hero({ h }) {
   return (
     <section className="phero" aria-labelledby="hero-title">
       <div className="phero__media shade" aria-hidden="true">
@@ -44,9 +52,12 @@ function Hero({ h, stats }) {
             <Link to={requestLink()} className="btn phero__btn phero__btn--main">{h.cta} <RiArrowRightLine aria-hidden="true" /></Link>
           </div>
         </div>
-        <ul className="phero__stats">
-          {stats.map(st => (
-            <li key={st.label}><strong dir="ltr"><CountUp value={st.num} /></strong><span>{st.label}</span></li>
+        <ul className="phero__proofs">
+          {h.proofs.map(pr => (
+            <li key={pr.unit}>
+              <strong><span dir="ltr">{pr.num}</span> <em>{pr.unit}</em></strong>
+              <span>{pr.label}</span>
+            </li>
           ))}
         </ul>
       </div>
@@ -117,36 +128,6 @@ function Join({ data }) {
       </div>
     </section>
   )
-}
-
-// Counts a figure like "85%" or "30+" up from zero the first time it scrolls into view.
-function CountUp({ value }) {
-  const motionOk = useMotionAllowed()
-  const ref = useRef(null)
-  const match = value.match(/^(\D*)(\d+)(.*)$/)
-  const [n, setN] = useState(match && motionOk ? 0 : null)
-
-  useEffect(() => {
-    if (!match || !motionOk || !ref.current) return
-    const target = Number(match[2])
-    let raf
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return
-      io.disconnect()
-      const t0 = performance.now()
-      const tick = (now) => {
-        const p = Math.min(1, (now - t0) / 900)
-        setN(Math.round(target * (1 - Math.pow(1 - p, 3))))
-        if (p < 1) raf = requestAnimationFrame(tick)
-      }
-      raf = requestAnimationFrame(tick)
-    }, { threshold: 0.6 })
-    io.observe(ref.current)
-    return () => { io.disconnect(); cancelAnimationFrame(raf) }
-  }, [value, motionOk]) // eslint-disable-line react-hooks/exhaustive-deps
-
-  if (!match || n === null) return <span ref={ref}>{value}</span>
-  return <span ref={ref} aria-label={value}><span aria-hidden="true">{match[1]}{n}{match[3]}</span></span>
 }
 
 // How it works as three cards, each with a small picture of that step (after Preply).
@@ -230,10 +211,10 @@ export default function Home() {
 
   return (
     <div>
-      <Hero h={h.hero} stats={h.about.stats.slice(0, 3)} />
+      <Hero h={h.hero} />
       <Institutes label={h.marquee} />
       <section className="section intro" aria-label="Tutorista">
-        <div className="container"><p className="intro__text" data-reveal>{h.intro}</p></div>
+        <div className="container"><p className="intro__text" data-reveal><IntroText text={h.intro} /></p></div>
       </section>
       <Works data={h.works} />
       <Join data={h.join} />

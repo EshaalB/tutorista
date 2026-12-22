@@ -38,12 +38,13 @@ export default function Preloader() {
       if (k < 1) raf = requestAnimationFrame(tick)
       else {
         setStage('open')
-        delete document.documentElement.dataset.intro
+        document.documentElement.dataset.intro = 'reveal'
         setTimeout(() => setStage('done'), 700)
+        setTimeout(() => { delete document.documentElement.dataset.intro }, 1800)
       }
     }
     raf = requestAnimationFrame(tick)
-    return () => { cancelAnimationFrame(raf); delete document.documentElement.dataset.intro }
+    return () => cancelAnimationFrame(raf)
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   if (stage === 'done') return null

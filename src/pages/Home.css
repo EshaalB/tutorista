@@ -142,14 +142,6 @@ html[data-motion='off'] .marquee__group + .marquee__group { display: none; }
 }
 
 /* ===== hero figures ===== */
-.phero__stats {
-  display: grid; grid-template-columns: repeat(4, minmax(0, auto)); justify-content: start; gap: 0;
-  margin-top: clamp(40px, 6vw, 64px); padding-block: 24px 32px;
-}
-.phero__stats li { display: grid; gap: 2px; padding-inline: 28px; }
-.phero__stats li:first-child { padding-inline-start: 0; border: 0; }
-.phero__stats strong { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.6rem, 1.2rem + 1vw, 2.1rem); letter-spacing: -0.03em; line-height: 1.1; color: #fff; font-variant-numeric: tabular-nums; }
-.phero__stats span { font-size: 0.875rem; color: rgb(255 255 255 / 70%); }
 
 /* ===== how Tutorista works: three outlined cards ===== */
 .works__title { font-size: var(--step-4); font-weight: 600; letter-spacing: -0.045em; line-height: 1; }
@@ -216,11 +208,6 @@ html[data-motion='off'] .marquee__group + .marquee__group { display: none; }
   .works__card { min-height: 0; }
   .works__visual { max-width: 460px; }
 }
-@media (max-width: 760px) {
-  .phero__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 0; padding-bottom: 88px; }
-  .phero__stats li:nth-child(3) { padding-inline-start: 0; border: 0; }
-}
-
 /* ===== motion: one fade-and-rise as things scroll in, quick lifts on hover ===== */
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-motion='off']) [data-reveal] { transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
@@ -233,11 +220,6 @@ html[data-motion='off'] .marquee__group + .marquee__group { display: none; }
 @media (max-width: 760px) {
   .phero { min-height: 600px; }
   .phero__inner { padding-top: calc(var(--nav-h) + 160px); }
-  .phero__stats { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-bottom: 88px; }
-  .phero__stats li, .phero__stats li:nth-child(3) { padding-inline: 12px; }
-  .phero__stats li:first-child { padding-inline-start: 0; border: 0; }
-  .phero__stats strong { font-size: 1.5rem; }
-  .phero__stats span { font-size: 0.75rem; }
   .works__grid {
     grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 86%; overflow-x: auto;
     scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
@@ -248,17 +230,32 @@ html[data-motion='off'] .marquee__group + .marquee__group { display: none; }
 }
 
 /* ===== what Tutorista is, in one paragraph ===== */
-.intro__text { max-width: 34ch; font-family: var(--font-display); font-size: var(--step-3); font-weight: 500; letter-spacing: -0.03em; line-height: 1.2; color: var(--ink); }
-:lang(ur) .intro__text { letter-spacing: 0; line-height: 1.9; }
+.intro__text { max-width: 22ch; margin-inline: auto; text-align: center; font-family: var(--font-display); font-size: clamp(2rem, 1.2rem + 3vw, 4rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1.12; color: var(--ink); }
+:lang(ur) .intro__text { max-width: 30ch; letter-spacing: 0; line-height: 2; font-size: clamp(1.6rem, 1rem + 2.4vw, 3rem); }
+.intro__pic { display: inline-block; width: 2.3em; height: .95em; margin-inline: .12em; border-radius: 999px; object-fit: cover; vertical-align: -0.1em; box-shadow: 0 0 0 3px var(--paper); transform: rotate(calc((var(--k) - 2) * -3deg)); }
 
 /* ===== photos wipe in from the left (Pheratech) ===== */
 @media (prefers-reduced-motion: no-preference) {
-  html:not([data-motion='off']) .phero__media img { animation: wipe-in 1.2s var(--ease) .1s both; }
-  html[data-intro='on'] .phero__media img { animation-play-state: paused; }
+  html[data-intro='reveal'] .phero__media img { animation: wipe-from-right 1.2s var(--ease) both; }
   html:not([data-motion='off']) :is(.join__media, .call) img { transition: clip-path 1s var(--ease) .15s; }
   html:not([data-motion='off']) :is(.join__card, .works__card):not(.is-in) :is(.join__media, .call) img { clip-path: inset(0 100% 0 0); }
 }
+@keyframes wipe-from-right { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
 @keyframes wipe-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 @media (max-width: 760px) {
   .phero__media.shade::after { background: linear-gradient(to top, rgb(27 44 59 / 88%) 0%, rgb(27 44 59 / 55%) 45%, rgb(27 44 59 / 10%) 75%); }
+}
+
+/* ===== hero proof: three solid cards, inside the page margin ===== */
+.phero__proofs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: clamp(40px, 6vw, 64px); margin-bottom: clamp(24px, 4vw, 40px); }
+.phero__proofs li { display: grid; gap: 6px; align-content: start; padding: 20px 22px; border-radius: 18px; background: rgb(247 244 243 / 94%); color: var(--ink); }
+.phero__proofs strong { display: flex; align-items: baseline; gap: 8px; font-family: var(--font-display); font-weight: 600; font-size: clamp(2rem, 1.4rem + 1.6vw, 2.75rem); letter-spacing: -0.04em; line-height: 1; }
+.phero__proofs em { font-style: normal; font-size: 1.05rem; font-weight: 500; letter-spacing: -0.01em; color: var(--sky-600); }
+.phero__proofs li > span { font-size: 0.9375rem; line-height: 1.45; color: var(--muted); }
+:lang(ur) .phero__proofs strong { letter-spacing: 0; }
+@media (max-width: 760px) {
+  .phero__proofs { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-bottom: 32px; }
+  .phero__proofs li { grid-template-columns: auto 1fr; align-items: center; gap: 14px; padding: 14px 18px; }
+  .phero__proofs strong { min-width: 72px; font-size: 1.75rem; flex-direction: column; gap: 0; }
+  .phero__proofs em { font-size: 0.8125rem; }
 }

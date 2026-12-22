@@ -17,12 +17,12 @@
 
 .nav__actions { margin-inline-start: auto; display: flex; align-items: center; gap: 10px; }
 .nav__login { min-height: 44px; padding: 8px 22px; font-size: 0.9375rem; color: var(--ink); box-shadow: inset 0 0 0 1.5px currentColor; --fill: var(--ink); --fill-ink: #fff; }
-.nav--overlay .nav__login { color: #fff; --fill: #fff; --fill-ink: var(--ink); }
+.nav--overlay .nav__login { color: var(--ink); background: var(--ivory); box-shadow: none; --fill: var(--sky); --fill-ink: var(--ink); }
 
 /* four dots in a square; open, each stretches toward the middle and the set forms a cross */
 .nav__menu { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: var(--ink); background: var(--tint); transition: background-color .2s var(--ease), color .2s var(--ease); }
 .nav__menu:hover { background: var(--tint-2); }
-.nav--overlay .nav__menu { color: #fff; background: rgb(255 255 255 / 14%); }
+.nav--overlay .nav__menu { color: var(--ink); background: var(--ivory); }
 .nav__menu[aria-expanded='true'] { color: #fff; background: var(--cobalt-900); }
 .nav__dots { position: relative; width: 20px; height: 20px; }
 .nav__dots i {

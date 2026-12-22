@@ -82,6 +82,11 @@ export default {
         freeNum: 'Rs 0',
         freeText: 'to request a tutor. You pay per lesson after that.',
       },
+      proofs: [
+        { num: '5', unit: 'checks', label: 'Every tutor passes five checks before teaching' },
+        { num: '20+', unit: 'subjects', label: 'O & A Levels, Matric, FSc and entry tests' },
+        { num: '1:1', unit: 'live online', label: 'Lessons from home, anywhere in Pakistan' },
+      ],
       stats: [
         { num: '20+', label: 'Subjects and tests' },
         { num: 'O/A Levels, Matric, FSc', label: 'and entry tests' },
@@ -136,7 +141,7 @@ export default {
       ],
     },
     faq: { title: 'FAQs', titleA: 'Got questions? We’ve got', titleEm: 'answers', more: 'See all questions' },
-    intro: 'Tutorista is an online tutoring platform for students in Pakistan. We match each student with a checked, one-to-one tutor for their exact board and exam, show every fee before you book, and teach every lesson live online, so good teaching costs less and reaches every city.',
+    intro: 'Tutorista is online tutoring [1] for students across Pakistan, with checked tutors [2], fees shown first and every lesson live from home [3]',
     join: {
       label: 'Join Tutorista as',
       student: {
