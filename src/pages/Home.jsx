@@ -155,6 +155,45 @@ function Works({ data }) {
 }
 
 // One clean list of questions that open in place (after Maqsad).
+// What parents and students say: a score up top, then cards in columns. The first
+// review is the long one and gets the dark card. On phones the cards swipe sideways.
+function Reviews({ data }) {
+  const initials = (n) => n.split(' ').map(w => w[0]).join('').slice(0, 2)
+  return (
+    <section className="section reviews" aria-labelledby="reviews-title">
+      <div className="container">
+        <div className="reviews__head" data-reveal>
+          <h2 id="reviews-title" className="sec-title">{data.title} <span>{data.soft}</span></h2>
+          <div className="reviews__score">
+            <strong dir="ltr">{data.score}</strong>
+            <div>
+              <span className="reviews__stars" aria-hidden="true">{[0, 1, 2, 3, 4].map(i => <RiStarFill key={i} />)}</span>
+              <span>{data.scoreLabel}</span>
+            </div>
+          </div>
+        </div>
+
+        <ul className="reviews__list">
+          {data.items.map((r, i) => (
+            <li key={r.name} className={`review ${i === 0 ? 'review--lead' : ''}`} data-reveal style={{ '--i': i % 3 }}>
+              <div className="review__top">
+                <span className="reviews__stars" role="img" aria-label={`${r.stars}/5`}>{[0, 1, 2, 3, 4].map(s => <RiStarFill key={s} />)}</span>
+                <span className="review__subject">{r.subject}</span>
+              </div>
+              <blockquote><p>{r.text}</p></blockquote>
+              <div className="review__who">
+                <span className="review__avatar" aria-hidden="true" dir="ltr">{initials(r.name)}</span>
+                <p><strong dir="ltr">{r.name}</strong><span>{r.who} · {r.place}</span></p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p className="reviews__note">{data.note}</p>
+      </div>
+    </section>
+  )
+}
+
 function Questions({ data, items }) {
   return (
     <section className="section faqs" aria-labelledby="q-title">
@@ -180,6 +219,7 @@ export default function Home() {
         <div className="container"><p className="intro__text" data-reveal><IntroText text={h.intro} /></p></div>
       </section>
       <Works data={h.works} />
+      <Reviews data={h.reviews} />
       <Join data={h.join} />
       <Questions data={h.faq} items={t.how.faq.items} />
     </div>

@@ -164,6 +164,64 @@ export default {
         link: 'How our checks work',
       },
     },
+    reviews: {
+      "title": "Parents and students",
+      "soft": "in their own words",
+      "score": "4.9",
+      "scoreLabel": "average from 1,240 reviews",
+      "more": "Find a tutor",
+      "note": "Reviews shown are examples for this concept site.",
+      "items": [
+        {
+          "name": "Farah Naveed",
+          "who": "Mother of an O Level student",
+          "place": "Lahore",
+          "subject": "O Level Physics",
+          "text": "Hassan dreaded physics. After six weeks with Ayesha he asks for extra past papers on weekends. His mock went from a D to a B, and I get a short note after every lesson, so I always know where he stands.",
+          "stars": 5
+        },
+        {
+          "name": "Ahmed Raza",
+          "who": "A Level student",
+          "place": "Karachi",
+          "subject": "A Level Maths",
+          "text": "My tutor marks my working, not just the answer. That changed how I study.",
+          "stars": 5
+        },
+        {
+          "name": "Saima Khalid",
+          "who": "Mother of two",
+          "place": "Dubai, UAE",
+          "subject": "Urdu and Islamiyat",
+          "text": "We live in Dubai and wanted the children to keep up with Pakistani curriculum Urdu. Lessons fit around their school day here, and the fee is a fraction of local tutors.",
+          "stars": 5
+        },
+        {
+          "name": "Hira Javed",
+          "who": "MDCAT candidate",
+          "place": "Multan",
+          "subject": "MDCAT Biology",
+          "text": "Daily practice and a mock every Sunday. I finally stopped panicking at the timer.",
+          "stars": 5
+        },
+        {
+          "name": "Imran Sheikh",
+          "who": "Father of a Matric student",
+          "place": "Faisalabad",
+          "subject": "Matric Chemistry",
+          "text": "Sana explains in Urdu first, then in exam English. My daughter understands it now instead of memorising it.",
+          "stars": 5
+        },
+        {
+          "name": "Zainab Ali",
+          "who": "IELTS candidate",
+          "place": "London, UK",
+          "subject": "IELTS",
+          "text": "Went from band 6 to 7.5 in two months. Maryam gave me honest feedback on every essay, and evening slots worked with my job.",
+          "stars": 5
+        }
+      ]
+    },
     works: {
       title: 'How Tutorista works',
       steps: [
