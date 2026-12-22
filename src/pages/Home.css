@@ -34,7 +34,6 @@
 .phero__title span { display: block; }
 .phero__soft { color: rgb(255 255 255 / 66%); }
 :lang(ur) .phero__title { line-height: 1.6; letter-spacing: 0; }
-.phero__lead strong { display: block; font-weight: 600; color: #fff; }
 .phero__lead { margin-top: 24px; max-width: 40ch; font-size: var(--step-1); line-height: 1.55; color: rgb(255 255 255 / 78%); }
 .phero__actions { display: flex; flex-wrap: nowrap; align-items: center; gap: 10px; width: min(100%, 600px); margin-top: 36px; }
 @media (max-width: 520px) { .phero__actions { flex-wrap: wrap; } .phero__actions .phero__search { flex-basis: 100%; } }
