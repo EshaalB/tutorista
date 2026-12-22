@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
-import { RiSearchLine } from 'react-icons/ri'
 import { requestLink } from '../content/site'
 import { useLang, languages } from '../i18n'
 import SearchDialog from './SearchDialog'
@@ -86,7 +85,6 @@ export default function Navbar() {
             </ul>
           </nav>
           <div className="menu__tools" style={{ '--i': links.length }}>
-            <button type="button" onClick={() => { close(); setSearching(true) }}><RiSearchLine aria-hidden="true" /> {t.nav.search}</button>
             <button type="button" lang={other.htmlLang} onClick={() => setLang(other.id)}>{other.name}</button>
           </div>
         </div>

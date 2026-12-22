@@ -2,10 +2,11 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   RiArrowRightLine, RiArrowDownSLine, RiStarFill,
-  RiGraduationCapLine, RiTranslate2,
+  RiGraduationCapLine, RiTranslate2, RiSearchLine,
 } from 'react-icons/ri'
 import { useLang } from '../i18n'
 import Accordion from '../components/Accordion'
+import SearchDialog from '../components/SearchDialog'
 import { useMotionAllowed } from '../a11y'
 import { examLogos, requestLink } from '../content/site'
 import { usePageMeta } from '../hooks/usePageMeta'
@@ -37,6 +38,8 @@ function useReveal() {
 // One calm photo, the promise on the quiet side of it, one action, and four small
 // figures along the bottom edge. The details come further down the page.
 function Hero({ h }) {
+  const [searching, setSearching] = useState(false)
+  const [query, setQuery] = useState('')
   return (
     <section className="phero" aria-labelledby="hero-title">
       <div className="phero__media shade" aria-hidden="true">
@@ -50,14 +53,17 @@ function Hero({ h }) {
           <p className="phero__lead">{h.lead}</p>
           <div className="phero__actions">
             <Link to={requestLink()} className="btn phero__btn phero__btn--main">{h.cta} <RiArrowRightLine aria-hidden="true" /></Link>
+            <form className="phero__search" role="search" onSubmit={(e) => { e.preventDefault(); setQuery(e.currentTarget.q.value.trim()); setSearching(true) }}>
+              <RiSearchLine aria-hidden="true" />
+              <input name="q" type="search" aria-label={h.searchLabel} placeholder={h.searchHint} autoComplete="off" />
+              <button type="submit" className="phero__search-go">{h.searchGo}</button>
+            </form>
           </div>
+          {searching && <SearchDialog initialQuery={query} onClose={() => setSearching(false)} />}
         </div>
-        <ul className="phero__proofs">
+        <ul className="phero__stats">
           {h.proofs.map(pr => (
-            <li key={pr.unit}>
-              <strong><span dir="ltr">{pr.num}</span> <em>{pr.unit}</em></strong>
-              <span>{pr.label}</span>
-            </li>
+            <li key={pr.label}><strong dir="ltr">{pr.num}</strong> <span>{pr.label}</span></li>
           ))}
         </ul>
       </div>
@@ -130,61 +136,32 @@ function Join({ data }) {
   )
 }
 
-// How it works as three cards, each with a small picture of that step (after Preply).
+// After Dovv Studio: big tilted cards on a dark band, joined by a loose line, each with a
+// photo of that step behind it and a sticker on its corner.
+const stepPics = ['/img/join-tutor.webp', '/img/live-lesson.webp', '/img/pk-notes.webp']
 function Works({ data }) {
-  const scores = [54, 61, 66, 73, 81]
   return (
     <section className="section works" aria-labelledby="works-title">
       <div className="container">
         <h2 id="works-title" className="works__title" data-reveal>{data.title}</h2>
-        <ol className="works__grid">
-          {data.steps.map((step, i) => (
-            <li key={step.title} className={`works__card works__card--${i + 1}`} data-reveal style={{ '--i': i }}>
-              <span className="works__num" aria-hidden="true">{i + 1}</span>
-              <h3>{step.title}</h3>
-              <p>{step.body}</p>
-              <div className="works__visual" aria-hidden="true">
-                {i === 0 && (
-                  <div className="tcards">
-                    {data.tutors.map(tu => (
-                      <div key={tu.name} className="tcard">
-                        <span className="tcard__avatar">{tu.name.split(' ').map(w => w[0]).join('')}</span>
-                        <span className="tcard__body">
-                          <strong dir="ltr">{tu.name}</strong>
-                          <small><RiGraduationCapLine /> {tu.subject}</small>
-                          <small><RiTranslate2 /> {tu.langs}</small>
-                        </span>
-                        <span className="tcard__meta">
-                          <b><RiStarFill /> {tu.rating}</b>
-                          <small>{tu.rate}</small>
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                )}
-                {i === 1 && (
-                  <div className="call shade">
-                    <img src="/img/live-lesson.webp" alt="" loading="lazy" />
-                    <span className="call__live">{data.live}</span>
-                  </div>
-                )}
-                {i === 2 && (
-                  <div className="progress">
-                    <p className="progress__label">{data.paper}</p>
-                    <div className="progress__bars">
-                      {scores.map((v, k) => (
-                        <span key={k} className="progress__bar" style={{ '--v': v }}>
-                          <b>{v}%</b>
-                          <small>{data.weeks[k]}</small>
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-            </li>
-          ))}
-        </ol>
+        <div className="works__track">
+          <svg className="works__line" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M-20 120 C 120 40, 200 220, 330 170 S 520 40, 640 130 S 860 260, 960 140 S 1140 60, 1240 150" />
+          </svg>
+          <ol className="works__grid">
+            {data.steps.map((step, i) => (
+              <li key={step.title} className={`works__card works__card--${i + 1}`} data-reveal style={{ '--i': i }}>
+                <img className="works__bg" src={stepPics[i]} alt="" loading="lazy" />
+                <span className="works__badge">{step.badge}</span>
+                <span className="works__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <div className="works__text">
+                  <h3>{step.title}</h3>
+                  <p>{step.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   )

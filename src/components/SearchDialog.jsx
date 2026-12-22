@@ -39,11 +39,11 @@ function useIndex() {
   }, [t, lang])
 }
 
-export default function SearchDialog({ onClose }) {
+export default function SearchDialog({ onClose, initialQuery = '' }) {
   const { t } = useLang()
   const navigate = useNavigate()
   const dialogRef = useRef(null)
-  const [query, setQuery] = useState('')
+  const [query, setQuery] = useState(initialQuery)
   const [active, setActive] = useState(0)
   const { subjects, pages } = useIndex()
 

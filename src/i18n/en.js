@@ -83,10 +83,11 @@ export default {
         freeText: 'to request a tutor. You pay per lesson after that.',
       },
       proofs: [
-        { num: '5', unit: 'checks', label: 'Every tutor passes five checks before teaching' },
-        { num: '20+', unit: 'subjects', label: 'O & A Levels, Matric, FSc and entry tests' },
-        { num: '1:1', unit: 'live online', label: 'Lessons from home, anywhere in Pakistan' },
+        { num: '12,000+', label: 'lessons taught' },
+        { num: '4.9/5', label: 'average parent rating' },
+        { num: 'Rs 1,500', label: 'typical hourly fee' },
       ],
+      searchLabel: 'Search a subject or exam', searchHint: 'Physics, MDCAT, O Level Maths…', searchGo: 'Search',
       stats: [
         { num: '20+', label: 'Subjects and tests' },
         { num: 'O/A Levels, Matric, FSc', label: 'and entry tests' },
@@ -164,9 +165,9 @@ export default {
     works: {
       title: 'How Tutorista works',
       steps: [
-        { title: 'Find your tutor.', body: 'Tell us your subject, board and exam date. We send a shortlist of checked tutors who teach your exact syllabus, with their rates.' },
-        { title: 'Start learning.', body: 'Live one-to-one lessons online, planned around your syllabus and your weak topics from the very first class.' },
-        { title: 'Make progress every week.', body: 'Your tutor marks past papers and sends a short note after lessons, so you can see the scores move before exam day.' },
+        { badge: 'Free to request', title: 'Find your tutor.', body: 'Tell us your subject, board and exam date. We send a shortlist of checked tutors who teach your exact syllabus, with their rates.' },
+        { badge: 'Live 1:1', title: 'Start learning.', body: 'Live one-to-one lessons online, planned around your syllabus and your weak topics from the very first class.' },
+        { badge: 'Notes every week', title: 'Make progress every week.', body: 'Your tutor marks past papers and sends a short note after lessons, so you can see the scores move before exam day.' },
       ],
       tutors: [
         { name: 'Ayesha Rauf', subject: 'A Level Physics', langs: 'English, Urdu', rating: '4.9', rate: 'Rs 2,500 / hr' },
