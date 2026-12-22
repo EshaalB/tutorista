@@ -11,7 +11,7 @@ export default function Subjects() {
   usePageMeta(t.meta.subjects)
   return (
     <>
-    <PageHero title={t.subjectsPage.title} lead={t.subjectsPage.lead} img="/img/pk-notes.webp" />
+    <PageHero title={t.subjectsPage.title} lead={t.subjectsPage.lead} img="/img/subjects-hero.webp" />
     <section className="section subjects">
       <div className="container">
         <div className="subjects__levels">

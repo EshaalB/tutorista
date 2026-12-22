@@ -123,7 +123,7 @@ function Join({ data }) {
 
 // After Dovv Studio: big tilted cards on a dark band, joined by a loose line, each with a
 // photo of that step behind it and a sticker on its corner.
-const stepPics = ['/img/join-tutor.webp', '/img/live-lesson.webp', '/img/pk-notes.webp']
+const stepPics = ['/img/join-tutor.webp', '/img/live-lesson.webp', '/img/step-progress.webp']
 function Works({ data }) {
   return (
     <section className="section works" aria-labelledby="works-title">
