@@ -72,10 +72,10 @@ export default {
       ],
       kicker: 'For O & A Levels, Matric, FSc and entry tests',
       heroAlt: 'A student in a white hijab reading at her desk',
-      titleA: 'Quality tutoring,',
-      titleB: 'online and affordable',
-      leadStrong: 'Pakistan’s most trusted online tutors.',
-      lead: 'Every tutor tested before they teach, every fee shown upfront, from O Levels to MDCAT.',
+      titleA: 'Tutors tested first,',
+      titleB: 'fees shown upfront',
+      leadStrong: 'Live one-to-one lessons with a tutor who knows your syllabus,',
+      lead: 'from O Levels and FSc to MDCAT.',
       cta: 'Find a tutor',
       secondary: 'How it works',
       search: { label: 'Find a tutor', level: 'Level', subject: 'Subject', anyLevel: 'Any level', anySubject: 'Any subject', go: 'Find tutors' },
@@ -87,9 +87,9 @@ export default {
         freeText: 'to request a tutor. You pay per lesson after that.',
       },
       proofs: [
-        { num: '12,000+', label: 'lessons taught' },
-        { num: '4.9/5', label: 'average parent rating' },
-        { num: 'Rs 1,500', label: 'typical hourly fee' },
+        { num: '5', label: 'checks before anyone teaches' },
+        { num: 'Rs 0', label: 'to request a tutor' },
+        { num: '85%', label: 'of each fee goes to the tutor' },
       ],
       searchLabel: 'Search subjects and exams', searchHint: 'Try O Level Physics', searchGo: 'Search',
       stats: [
@@ -133,8 +133,8 @@ export default {
         { quote: 'Can I sit in on my child’s lessons?', answer: 'Yes. Parents can join any lesson from their own phone or laptop.', tag: 'Parents' },
       ],
     },
-    faq: { title: 'FAQs', titleA: 'Got questions? We’ve got', titleEm: 'answers', more: 'See all questions' },
-    intro: 'Tutorista is online tutoring [1] for students across Pakistan, with checked tutors [2], fees shown first and every lesson live from home [3]',
+    faq: { title: 'FAQs', titleA: 'What parents ask before booking', more: 'See all questions' },
+    intro: 'Tutorista is online tutoring for students across Pakistan, with checked tutors, fees shown first and every lesson live from home',
     join: {
       label: 'Join Tutorista as',
       student: {
@@ -221,9 +221,9 @@ export default {
     works: {
       title: 'How Tutorista works',
       steps: [
-        { badge: 'Free to request', title: 'Find your tutor.', body: 'Tell us your subject, board and exam date. We send a shortlist of checked tutors who teach your exact syllabus, with their rates.' },
-        { badge: 'Live 1:1', title: 'Start learning.', body: 'Live one-to-one lessons online, planned around your syllabus and your weak topics from the very first class.' },
-        { badge: 'Notes every week', title: 'Make progress every week.', body: 'Your tutor marks past papers and sends a short note after lessons, so you can see the scores move before exam day.' },
+        { badge: 'Free to request', title: 'Find your tutor', body: 'Tell us your subject, board and exam date. We send a shortlist of checked tutors who teach your exact syllabus, with their rates.' },
+        { badge: 'Live 1:1', title: 'Start learning', body: 'Live one-to-one lessons online, planned around your syllabus and your weak topics from the very first class.' },
+        { badge: 'Notes every week', title: 'Make progress every week', body: 'Your tutor marks past papers and sends a short note after lessons, so you can see the scores move before exam day.' },
       ],
       tutors: [
         { name: 'Ayesha Rauf', subject: 'A Level Physics', langs: 'English, Urdu', rating: '4.9', rate: 'Rs 2,500 / hr' },

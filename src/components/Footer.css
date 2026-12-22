@@ -15,7 +15,7 @@
 .footer__mark { display: flex; align-items: center; gap: clamp(16px, 3vw, 40px); margin-top: clamp(56px, 9vw, 120px); }
 .footer__tile { flex: none; display: grid; place-items: center; width: clamp(56px, 15vw, 220px); aspect-ratio: 1; border-radius: 22%; background: var(--ivory); }
 .footer__tile img { width: 76%; height: auto; }
-.footer__word { min-width: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(3rem, 17vw, 17.5rem); letter-spacing: -0.06em; line-height: .8; color: var(--ivory); }
+.footer__word { min-width: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(3rem, 9vw, 8.5rem); letter-spacing: -0.05em; line-height: .85; color: var(--ivory); }
 
 .footer__bottom { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; margin-top: clamp(32px, 5vw, 48px); font-size: 0.875rem; color: rgb(247 244 243 / 70%); }
 .footer__bottom span:nth-child(2) { text-align: center; }

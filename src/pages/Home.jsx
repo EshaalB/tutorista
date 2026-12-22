@@ -13,14 +13,6 @@ import { useMoney } from '../hooks/useMoney'
 import './Home.css'
 import { srcSet } from '../lib/img'
 
-// The intro sentence with small rounded photos set into the line where [1], [2], [3] sit.
-const introPics = { 1: '/img/live-lesson.webp', 2: '/img/join-tutor.webp', 3: '/img/join-student.webp' }
-function IntroText({ text }) {
-  return text.split(/\[(\d)\]/).map((part, i) => (i % 2
-    ? <img key={i} className="intro__pic" src={introPics[part].replace('.webp', '-400.webp')} alt="" loading="lazy" style={{ '--k': part }} />
-    : part))
-}
-
 // One calm photo, the promise on the quiet side of it, one action, and four small
 // figures along the bottom edge. The details come further down the page.
 function Hero({ h }) {
@@ -135,15 +127,11 @@ function Works({ data }) {
       <div className="container">
         <h2 id="works-title" className="works__title" data-reveal>{data.title}</h2>
         <div className="works__track">
-          <svg className="works__line" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M-20 120 C 120 40, 200 220, 330 170 S 520 40, 640 130 S 860 260, 960 140 S 1140 60, 1240 150" />
-          </svg>
           <ol className="works__grid">
             {data.steps.map((step, i) => (
               <li key={step.title} className={`works__card works__card--${i + 1}`} data-reveal style={{ '--i': i }}>
                 <img className="works__bg" src={stepPics[i]} srcSet={srcSet(stepPics[i])} sizes="(max-width: 760px) 86vw, 33vw" alt="" loading="lazy" />
                 <span className="works__badge">{step.badge}</span>
-                <span className="works__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                 <div className="works__text">
                   <h3>{step.title}</h3>
                   <p>{step.body}</p>
@@ -181,7 +169,6 @@ function Reviews({ data }) {
             <li key={r.name} className={`review review--${i % 6}`} data-reveal style={{ '--i': i % 3 }}>
               <span className="review__sticker">{r.subject}</span>
               <div className="review__top">
-                <span className="review__num" dir="ltr">{String(i + 1).padStart(2, '0')}</span>
                 <span className="reviews__stars" role="img" aria-label={`${r.stars}/5`}>{[0, 1, 2, 3, 4].map(s => <RiStarFill key={s} />)}</span>
               </div>
               <p className="review__result">{r.result}</p>
@@ -203,7 +190,7 @@ function Questions({ data, items }) {
   return (
     <section className="section faqs" aria-labelledby="q-title">
       <div className="container faqs__inner">
-        <h2 id="q-title" className="faqs__title" data-reveal>{data.titleA} <em>{data.titleEm}</em></h2>
+        <h2 id="q-title" className="faqs__title" data-reveal>{data.titleA}</h2>
         <div className="faqs__list" data-reveal><Accordion items={items.slice(0, 6)} marker /></div>
         <Link to="/plans#faq" className="link-arrow faqs__more">{data.more} <RiArrowRightLine aria-hidden="true" /></Link>
       </div>
@@ -222,7 +209,7 @@ export default function Home() {
       <Hero h={h.hero} />
       <Institutes label={h.marquee} />
       <section className="section intro" aria-label="Tutorista">
-        <div className="container"><p className="intro__text" data-reveal><IntroText text={h.intro} /></p></div>
+        <div className="container"><p className="intro__text" data-reveal>{h.intro}</p></div>
       </section>
       <Works data={h.works} />
       <Reviews data={h.reviews} />
