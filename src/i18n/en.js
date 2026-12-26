@@ -53,6 +53,7 @@ export default {
     more: { title: 'Still have a question?', body: 'Ask us directly. We reply within one working day.', cta: 'Ask us' },
   },
   nav: {
+    menu: 'Menu',
     faq: 'FAQs',
     legal: 'Legal',
     currency: 'Currency', currencyHint: 'Other currencies are estimates. You pay in rupees.',
@@ -343,6 +344,7 @@ export default {
   tutorsPage: {
     title: 'Meet the tutors', soft: 'before you book',
     lead: 'Every tutor passed our subject test and a demo lesson. See their degree, rating, rate and timings, then ask for the one you like.',
+    checked: 'Five checks passed',
     all: 'All', filter: 'Filter by level',
     rating: 'rating', reviews: 'reviews', lessons: 'lessons', years: 'yrs teaching', yrs: 'yrs exp.', perHour: '/ hour', speaks: 'Speaks', free: 'Free', request: 'Request', profile: 'Verified',
     note: 'Tutors shown are examples for this concept site.',

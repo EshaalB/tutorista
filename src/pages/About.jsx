@@ -15,7 +15,7 @@ export default function About() {
 
   return (
     <div>
-      <PageHero title={a.hero.titleA} soft={a.hero.titleB} lead={a.hero.p1} img="/img/join-tutor.webp" />
+      <PageHero title={a.hero.titleA} soft={a.hero.titleB} lead={a.hero.p1} img="/img/about-teacher.webp" />
 
       <section className="section about-intro">
         <div className="container"><p className="bigline">{a.hero.p2}</p></div>
@@ -23,7 +23,7 @@ export default function About() {
 
       <section className="section story">
         <div className="container story__grid">
-          <img className="story__media" src="/img/live-lesson.webp" srcSet={srcSet('/img/live-lesson.webp')} sizes="(max-width: 860px) 100vw, 40vw" alt={a.story.alt} loading="lazy" />
+          <img className="story__media" src="/img/about-class.webp" srcSet={srcSet('/img/about-class.webp')} sizes="(max-width: 860px) 100vw, 40vw" alt={a.story.alt} loading="lazy" />
           <div>
             <h2 className="sec-title">{a.story.title}</h2>
             <p className="story__body">{a.story.body}</p>

@@ -3,6 +3,7 @@ import { NavLink, Link, useLocation } from 'react-router-dom'
 import { useLang } from '../i18n'
 import SearchDialog from './SearchDialog'
 import { useAuthModal } from '../auth'
+import { requestLink } from '../content/site'
 import './Navbar.css'
 import AccessibilityPanel from './AccessibilityPanel'
 
@@ -20,14 +21,16 @@ function useOverlay() {
   return top && !['/privacy', '/terms', '/contact', '/faq', '/plans', '/subjects'].includes(pathname)
 }
 
-// The logo, Log in, and one menu button: four dots that fold into a cross when the
-// menu card opens.
+// The logo, the main pages in a row on wide screens, and one menu button: four dots that
+// fold into a cross when the menu opens. Find a tutor joins the bar once the page scrolls
+// past the hero, which has its own.
 export default function Navbar() {
   const { t } = useLang()
   const [open, setOpen] = useState(false)
   const [searching, setSearching] = useState(false)
   const overlay = useOverlay()
   const auth = useAuthModal()
+  const { pathname } = useLocation()
   const button = useRef(null)
   const panel = useRef(null)
 
@@ -66,7 +69,15 @@ export default function Navbar() {
         <Link to="/" className="nav__brand" aria-label="Tutorista" onClick={close}>
           <span className="nav__word" dir="ltr">Tutorista</span>
         </Link>
+        <nav className="nav__row" aria-label={t.nav.main} inert={open}>
+          <ul>
+            {links.filter(([to]) => !['/', '/contact'].includes(to)).map(([to, label]) => (
+              <li key={to}><NavLink to={to} end>{label}</NavLink></li>
+            ))}
+          </ul>
+        </nav>
         <div className="nav__actions">
+          {!overlay && pathname !== '/contact' && !open && <Link to={requestLink()} className="btn btn--primary nav__cta">{t.nav.find}</Link>}
           <AccessibilityPanel />
           <button ref={button} type="button" className="nav__menu" aria-expanded={open} aria-controls="site-menu"
             aria-label={open ? t.nav.closeMenu : t.nav.openMenu} onClick={() => setOpen(o => !o)}>
@@ -77,7 +88,7 @@ export default function Navbar() {
 
       <div className="menu" id="site-menu" inert={!open} onClick={(e) => { if (e.target.closest('a') || !e.target.closest('.menu__inner')) close() }}>
         <div className="container menu__inner" ref={panel}>
-          <nav aria-label={t.nav.main}>
+          <nav aria-label={t.nav.menu}>
             <ul className="menu__links">
               {links.map(([to, label], i) => (
                 <li key={label} style={{ '--i': i }}><NavLink to={to} end>{label}</NavLink></li>

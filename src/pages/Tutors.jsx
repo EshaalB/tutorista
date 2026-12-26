@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { RiStarFill, RiArrowRightLine } from 'react-icons/ri'
+import { RiStarFill, RiArrowRightLine, RiCheckLine } from 'react-icons/ri'
 import { catalog, requestLink, subjectName, tutors } from '../content/site'
 import { useLang } from '../i18n'
 import { usePageMeta } from '../hooks/usePageMeta'
@@ -26,7 +26,7 @@ export default function Tutors() {
 
   return (
     <>
-      <PageHero title={p.title} soft={p.soft} lead={p.lead} img="/img/live-lesson.webp" />
+      <PageHero title={p.title} soft={p.soft} lead={p.lead} img="/img/join-tutor.webp" />
       <section className="section tutors">
         <div className="container">
           <div className="tutors__filter" role="group" aria-label={p.filter}>
@@ -39,28 +39,24 @@ export default function Tutors() {
 
           <ul className="tcards">
             {shown.map((x, i) => (
-              <li key={x.id} className={`tcard tcard--${i % 3}`} data-reveal style={{ '--i': i % 4 }}>
-                <img className="tcard__img" src={x.pic} srcSet={srcSet(x.pic)} sizes="(max-width: 340px) 100vw, (max-width: 700px) 50vw, 300px" alt="" loading="lazy" decoding="async" />
-                <div className="tcard__tags">
-                  <span className="tcard__level">{t.levels[levelOf(x)].tag || t.levels[levelOf(x)].label}</span>
-                  <span className="tcard__badge"><bdi>{money(`Rs ${num(x.rate, 'en')}`)}</bdi><small>{p.perHour}</small></span>
-                </div>
-
+              <li key={x.id} className="tcard" data-reveal style={{ '--i': i % 3 }}>
+                <img className="tcard__img" src={x.pic} srcSet={srcSet(x.pic)} sizes="(max-width: 700px) 120px, (max-width: 1000px) 50vw, 370px" alt="" width="1200" height="1500" loading="lazy" decoding="async" />
                 <div className="tcard__body">
-                  <h2 dir="ltr">{x.name}</h2>
+                  <div className="tcard__head">
+                    <h2><bdi>{x.name}</bdi></h2>
+                    <p className="tcard__rate"><bdi dir="ltr">{money(`Rs ${num(x.rate, 'en')}`)}</bdi> <small>{p.perHour}</small></p>
+                  </div>
                   <p className="tcard__cred">{x.cred[lang] ?? x.cred.en}</p>
+                  <p className="tcard__checks"><i aria-hidden="true"><RiCheckLine /></i>{p.checked}</p>
+                  <p className="tcard__teaches">{t.levels[levelOf(x)].tag || t.levels[levelOf(x)].label}: {subjectsOf(x).map(s => subjectName(s, lang)).join(lang === 'ur' ? '، ' : ', ')}</p>
                   <p className="tcard__facts">
                     <span><RiStarFill aria-hidden="true" />{x.rating.toFixed(1)}</span>
                     <span>{num(x.lessons, lang)} {p.lessons}</span>
-                    <span>{subjectsOf(x).map(s => subjectName(s, lang)).join(' · ')}</span>
+                    <span>{num(x.years, lang)} {p.yrs}</span>
                   </p>
-                  <div className="tcard__foot">
-                    <Link to={requestLink({ level: levelOf(x), subject: subjectsOf(x)[0] })} className="btn btn--light tcard__cta"
-                      aria-label={`${p.request}: ${x.name}`}>
-                      {p.request} <RiArrowRightLine aria-hidden="true" />
-                    </Link>
-                    <span className="tcard__exp"><strong>{num(x.years, lang)}</strong> {p.yrs}</span>
-                  </div>
+                  <Link to={requestLink({ level: levelOf(x), subject: subjectsOf(x)[0] })} className="btn btn--ghost tcard__cta" aria-label={`${p.request}: ${x.name}`}>
+                    {p.request} <RiArrowRightLine aria-hidden="true" />
+                  </Link>
                 </div>
               </li>
             ))}

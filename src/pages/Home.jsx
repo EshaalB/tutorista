@@ -14,7 +14,7 @@ import './Home.css'
 import { srcSet } from '../lib/img'
 
 // The intro sentence with small rounded photos set into the line where [1], [2], [3] sit.
-const introPics = { 1: '/img/live-lesson.webp', 2: '/img/join-tutor.webp', 3: '/img/join-student.webp' }
+const introPics = { 1: '/img/intro-student.webp', 2: '/img/tutor-maryam.webp', 3: '/img/intro-laptop.webp' }
 function IntroText({ text }) {
   return text.split(/\[(\d)\]/).map((part, i) => (i % 2
     ? <img key={i} className="intro__pic" src={introPics[part].replace('.webp', '-400.webp')} alt="" loading="lazy" style={{ '--k': part }} />
@@ -130,7 +130,7 @@ function Join({ data }) {
 
 // After Dovv Studio: big tilted cards on a dark band, joined by a loose line, each with a
 // photo of that step behind it and a sticker on its corner.
-const stepPics = ['/img/join-tutor.webp', '/img/live-lesson.webp', '/img/step-progress.webp']
+const stepPics = ['/img/step-request.webp', '/img/live-lesson.webp', '/img/step-progress.webp']
 function Works({ data }) {
   return (
     <section className="section works" aria-labelledby="works-title">
@@ -195,9 +195,9 @@ function Reviews({ data }) {
 
         <ul className="reviews__list">
           {data.items.map((r, i) => (
-            <li key={r.name} className={`review review--${i % 6}`} data-reveal style={{ '--i': i % 3 }}>
-              <span className="review__sticker">{r.subject}</span>
+            <li key={r.name} className={`review ${i === 0 ? 'review--lead' : ''}`} data-reveal style={{ '--i': i % 3 }}>
               <div className="review__top">
+                <span className="review__subject">{r.subject}</span>
                 <span className="reviews__stars" role="img" aria-label={`${r.stars}/5`}>{[0, 1, 2, 3, 4].map(s => <RiStarFill key={s} />)}</span>
               </div>
               <p className="review__result">{r.result}</p>

@@ -2,7 +2,7 @@
 .checks { --peek: 60px; --from: calc(var(--nav-h) + 24px); background: var(--ivory); }
 .checks__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
 .checks__text { position: sticky; top: calc(var(--from) + 24px); }
-.checks__text h2 { font-size: var(--step-3); font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; }
+.checks__text h2 { font-size: var(--h2); font-weight: 500; letter-spacing: -0.04em; line-height: 1.06; }
 .checks__text > p { margin-top: 16px; max-width: 44ch; font-size: 1.0625rem; color: var(--muted); }
 .checks__text .btn { margin-top: 28px; }
 .checks__text .checks__note { font-size: 0.8125rem; }
@@ -22,10 +22,10 @@
 .check__result img { width: 56px; height: 56px; flex: none; border-radius: 12px; object-fit: cover; object-position: 50% 20%; }
 .check__result span { display: grid; justify-items: start; gap: 2px; font-size: 0.875rem; color: var(--muted); }
 .check__result strong { font-size: 1.0625rem; font-weight: 600; color: var(--ink); }
-/* the last check is the one that lets a tutor teach */
-.check:last-child { background: var(--cobalt-900); }
+/* the last check is the one that lets a tutor teach, so it turns green */
+.check:last-child { background: var(--emerald); }
 .check:last-child :is(.check__head, .check__result strong) { color: #fff; }
-.check:last-child :is(.check__body > p:first-child, .check__result span) { color: rgb(255 255 255 / 80%); }
+.check:last-child :is(.check__body > p:first-child, .check__result span) { color: rgb(255 255 255 / 90%); }
 .check:last-child .check__result { background: rgb(255 255 255 / 10%); }
 :lang(ur) :is(.checks__text h2, .check__head) { letter-spacing: 0; line-height: 1.6; }
 :lang(ur) .check__result :is(span, strong) { line-height: 1.8; }

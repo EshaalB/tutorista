@@ -5,7 +5,7 @@
 .principles { padding-top: 0; }
 .principles__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: clamp(28px, 4vw, 48px); }
 .principles__list li { display: grid; gap: 10px; align-content: start; padding: clamp(24px, 3vw, 32px); border-radius: 20px; background: var(--paper); }
-.principles__num { font-family: ui-monospace, 'Cascadia Mono', monospace; font-size: 0.875rem; color: var(--sky-600); }
+.principles__num { font-family: ui-monospace, 'Cascadia Mono', monospace; font-size: 0.875rem; color: var(--cobalt); }
 .principles__list h3 { font-size: var(--step-2); font-weight: 600; letter-spacing: -0.03em; }
 .principles__list p { color: var(--muted); }
 @media (max-width: 860px) { .story__grid { grid-template-columns: minmax(0, 1fr); } }

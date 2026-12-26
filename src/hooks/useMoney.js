@@ -14,8 +14,8 @@ export function useMoney() {
   const cur = currencies.find(c => c.id === prefs.currency) ?? currencies[0]
   return (text) => {
     if (cur.id === 'PKR') return text
-    return String(text).replace(/Rs\s?([\d,]+)/g, (_, n) => {
-      const v = Number(n.replace(/,/g, '')) * cur.rate
+    return String(text).replace(/Rs\s?([\d,]+)|([\d,]+)\s?روپے/g, (_, a, b) => {
+      const v = Number((a ?? b).replace(/,/g, '')) * cur.rate
       if (!v) return `${cur.label}0`
       const r = v < 20 ? Math.round(v * 2) / 2 : Math.round(v)
       return `≈ ${cur.label}${r.toLocaleString('en')}`
