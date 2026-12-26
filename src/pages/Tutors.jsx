@@ -19,7 +19,10 @@ export default function Tutors() {
   const p = t.tutorsPage
   usePageMeta(t.meta.tutors)
   const [level, setLevel] = useState('all')
-  const shown = level === 'all' ? tutors : tutors.filter(x => x.level === level)
+  const shown = level === 'all' ? tutors : tutors.filter(x => x.teaches[level])
+  // under a level filter, show what the tutor teaches at that level
+  const levelOf = (x) => (level === 'all' ? x.level : level)
+  const subjectsOf = (x) => (level === 'all' ? x.subjects : x.teaches[level])
 
   return (
     <>
@@ -39,7 +42,7 @@ export default function Tutors() {
               <li key={x.id} className={`tcard tcard--${i % 3}`} data-reveal style={{ '--i': i % 4 }}>
                 <img className="tcard__img" src={x.pic} srcSet={srcSet(x.pic)} sizes="(max-width: 340px) 100vw, (max-width: 700px) 50vw, 300px" alt="" loading="lazy" decoding="async" />
                 <div className="tcard__tags">
-                  <span className="tcard__level">{t.levels[x.level].tag || t.levels[x.level].label}</span>
+                  <span className="tcard__level">{t.levels[levelOf(x)].tag || t.levels[levelOf(x)].label}</span>
                   <span className="tcard__badge"><bdi>{money(`Rs ${num(x.rate, 'en')}`)}</bdi><small>{p.perHour}</small></span>
                 </div>
 
@@ -49,10 +52,10 @@ export default function Tutors() {
                   <p className="tcard__facts">
                     <span><RiStarFill aria-hidden="true" />{x.rating.toFixed(1)}</span>
                     <span>{num(x.lessons, lang)} {p.lessons}</span>
-                    <span>{x.subjects.map(s => subjectName(s, lang)).join(' · ')}</span>
+                    <span>{subjectsOf(x).map(s => subjectName(s, lang)).join(' · ')}</span>
                   </p>
                   <div className="tcard__foot">
-                    <Link to={requestLink({ level: x.level, subject: x.subjects[0] })} className="btn btn--light tcard__cta"
+                    <Link to={requestLink({ level: levelOf(x), subject: subjectsOf(x)[0] })} className="btn btn--light tcard__cta"
                       aria-label={`${p.request}: ${x.name}`}>
                       {p.request} <RiArrowRightLine aria-hidden="true" />
                     </Link>

@@ -110,10 +110,10 @@ export default {
       ],
       kicker: 'For O & A Levels, Matric, FSc and entry tests',
       heroAlt: 'A student in a white hijab reading at her desk',
-      titleA: 'Expert tutors,',
-      titleB: 'safe and affordable',
-      leadStrong: 'Live one-to-one lessons with a tutor who knows your syllabus,',
-      lead: 'from O Levels and FSc to MDCAT.',
+      titleA: 'Tutors picked on merit,',
+      titleB: 'not on who you know',
+      leadStrong: 'Every tutor passes five checks before teaching.',
+      lead: 'Choose a subject to see their degree and their rate before you book.',
       cta: 'Find a tutor',
       secondary: 'How it works',
       search: { label: 'Find a tutor', level: 'Level', subject: 'Subject', anyLevel: 'Any level', anySubject: 'Any subject', go: 'Find tutors' },
@@ -124,13 +124,13 @@ export default {
         freeNum: 'Rs 0',
         freeText: 'to request a tutor. You pay per lesson after that.',
       },
-      proofsNote: 'Example figures for this concept site',
+      proofsNote: 'Tutors and figures are examples for this concept site',
       proofs: [
         { num: '12,000+', label: 'lessons taught' },
         { num: '4.9/5', label: 'average parent rating' },
-        { num: 'Rs 1,500', label: 'typical hourly fee' },
+        { num: 'Rs 1,500', label: 'lowest hourly fee' },
       ],
-      searchLabel: 'Search subjects and exams', searchHint: 'Try O Level Physics', searchGo: 'Search',
+      picker: { label: 'Try it: tutors for your subject', level: 'Level', subject: 'Subject', checks: 'Five checks passed', perHour: '/hr', all: 'See every subject' },
       stats: [
         { num: '20+', label: 'Subjects and tests' },
         { num: 'O/A Levels, Matric, FSc', label: 'and entry tests' },
@@ -255,21 +255,6 @@ export default {
           "stars": 5
         }
       ]
-    },
-    shortlist: {
-      title: 'Your shortlist, within a working day',
-      lead: 'Tell us the subject, board and exam date. We reply with tutors who teach exactly that, and what each one charges.',
-      points: ['Only tutors for your board and level', 'Rates shown, nothing added on top', 'Pick one, or ask us for others'],
-      cta: 'Request a tutor',
-      label: 'Example of a shortlist',
-      sent: 'Sent today, 4:12 pm',
-      heading: 'Shortlist for Zainab',
-      request: 'O Level Mathematics · Cambridge · exam in May',
-      best: 'Best fit',
-      trial: 'First lesson',
-      slots: ['Tue 6 pm', 'Thu 7 pm'],
-      choose: 'Choose', perHour: '/hr',
-      more: 'One more tutor in your email',
     },
     works: {
       title: 'How Tutorista works',

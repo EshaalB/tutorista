@@ -1,0 +1,47 @@
+/* the shortlist you can try: level, subject, then two tutors who teach it */
+.picker { padding: 16px; border-radius: 24px; background: var(--paper); color: var(--ink); box-shadow: 0 30px 60px -24px rgb(15 24 33 / 60%); }
+.picker__levels { display: flex; gap: 4px; padding: 4px; border-radius: var(--r-pill); background: var(--sky-100); }
+.picker button { min-height: 40px; border-radius: var(--r-pill); font-size: 0.875rem; font-weight: 500; white-space: nowrap; transition: background-color .15s var(--ease), color .15s var(--ease); }
+.picker__levels button { flex: 1 1 auto; padding: 0 10px; }
+.picker button[aria-pressed='true'] { background: var(--cobalt-900); color: #fff; }
+.picker__subjects { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.picker__subjects button { padding: 0 14px; background: var(--ivory); }
+.picker button[aria-pressed='false']:hover { background: var(--tint-2); }
+.picker :focus-visible { outline-color: var(--focus); }
+
+.picker__list { display: grid; gap: 8px; margin-top: 12px; }
+.prow { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 14px 10px 10px; border-radius: 16px; background: var(--ivory); transition: background-color .15s var(--ease); }
+:dir(rtl) .prow { padding: 10px 10px 10px 14px; }
+.prow:hover { background: var(--sky-100); }
+.prow img { width: 52px; height: 52px; border-radius: 12px; object-fit: cover; object-position: 50% 20%; }
+.prow__who, .prow__end { display: grid; gap: 2px; min-width: 0; }
+.prow__name { justify-self: start; font-weight: 600; line-height: 1.3; }
+.prow__cred, .prow__checks, .prow__star { font-size: 0.8125rem; line-height: 1.4; color: var(--muted); }
+/* gold has one job on the site: it marks what we have verified */
+.prow__checks { display: flex; align-items: center; gap: 6px; color: var(--ink); }
+.prow__checks i { display: grid; place-items: center; width: 16px; height: 16px; flex: none; border-radius: 50%; background: var(--gold); }
+.prow__checks svg { width: 12px; height: 12px; }
+.prow__end { justify-items: end; }
+.prow__rate { font-family: var(--font-display); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.prow__rate small { font-family: var(--font-body); font-weight: 400; font-size: 0.8125rem; color: var(--muted); }
+.prow__star { display: inline-flex; align-items: center; gap: 4px; }
+.picker__all { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; margin: 6px 6px -6px; font-size: 0.875rem; font-weight: 500; color: var(--cobalt); }
+.picker__all:hover { text-decoration: underline; text-underline-offset: 3px; }
+:dir(rtl) .picker__all svg { transform: scaleX(-1); }
+:lang(ur) :is(.prow__name, .prow__cred, .prow__checks, .prow__star) { line-height: 1.8; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion='off']) .picker__list li { animation: prow-in .3s var(--ease) calc(var(--i) * 50ms) both; }
+}
+@keyframes prow-in { from { opacity: 0; transform: translateY(6px); } }
+@media (max-width: 480px) {
+  .picker { padding: 12px; border-radius: 20px; }
+  .picker__levels button { padding: 0 6px; font-size: 0.8125rem; }
+  .picker__subjects { display: grid; grid-template-columns: 1fr 1fr; }
+  .picker__subjects button { padding: 0 10px; }
+}
+/* very narrow phones: the rate goes under the name instead of squeezing it */
+@media (max-width: 359px) {
+  .prow { grid-template-columns: auto minmax(0, 1fr); }
+  .prow__end { grid-column: 2; display: flex; align-items: center; justify-content: space-between; }
+}
