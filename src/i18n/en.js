@@ -112,8 +112,8 @@ export default {
       heroAlt: 'A student in a white hijab reading at her desk',
       titleA: 'Tutors picked on merit,',
       titleB: 'not on who you know',
-      leadStrong: 'Every tutor passes five checks before teaching.',
-      lead: 'Choose a subject to see their degree and their rate before you book.',
+      leadStrong: 'Live one-to-one lessons with a tutor who knows your syllabus,',
+      lead: 'from O Levels and FSc to MDCAT.',
       cta: 'Find a tutor',
       secondary: 'How it works',
       search: { label: 'Find a tutor', level: 'Level', subject: 'Subject', anyLevel: 'Any level', anySubject: 'Any subject', go: 'Find tutors' },
@@ -124,13 +124,13 @@ export default {
         freeNum: 'Rs 0',
         freeText: 'to request a tutor. You pay per lesson after that.',
       },
-      proofsNote: 'Tutors and figures are examples for this concept site',
+      proofsNote: 'Example figures for this concept site',
       proofs: [
         { num: '12,000+', label: 'lessons taught' },
         { num: '4.9/5', label: 'average parent rating' },
         { num: 'Rs 1,500', label: 'lowest hourly fee' },
       ],
-      picker: { label: 'Try it: tutors for your subject', level: 'Level', subject: 'Subject', checks: 'Five checks passed', perHour: '/hr', all: 'See every subject' },
+      searchLabel: 'Search subjects and exams', searchHint: 'Try O Level Physics', searchGo: 'Search',
       stats: [
         { num: '20+', label: 'Subjects and tests' },
         { num: 'O/A Levels, Matric, FSc', label: 'and entry tests' },
@@ -256,6 +256,14 @@ export default {
         }
       ]
     },
+    shortlist: {
+      title: 'Your shortlist, within a working day',
+      lead: 'Tell us the subject, board and exam date. We reply with tutors who teach exactly that, and what each one charges.',
+      points: ['Only tutors for your board and level', 'Rates shown, nothing added on top', 'Pick one, or ask us for others'],
+      cta: 'Request a tutor',
+      picker: { label: 'Try it: tutors for your subject', level: 'Level', subject: 'Subject', checks: 'Five checks passed', perHour: '/hr', all: 'See every subject' },
+      note: 'Tutors shown are examples for this concept site.',
+    },
     works: {
       title: 'How Tutorista works',
       steps: [
@@ -302,11 +310,17 @@ export default {
       ],
     },
     checks: {
-      kicker: 'How a tutor gets on Tutorista',
-      title: 'Five checks. No shortcuts, no',
-      titleEm: 'sifarish',
-      videoAlt: 'A student studying on her laptop',
-      link: 'Read the full process',
+      title: 'Five checks before anyone teaches',
+      lead: 'The same steps for every tutor, whatever their degree or who they know. Here is how one tutor got through them.',
+      cta: 'Meet the tutors',
+      note: 'Ayesha Malik is an example tutor for this concept site.',
+      items: [
+        { title: 'Identity', desc: 'We match the CNIC to the person who turns up to teach.', result: 'Photo and CNIC match' },
+        { title: 'Qualifications', desc: 'We confirm every degree and certificate.', result: 'MSc Physics, LUMS' },
+        { title: 'Subject test', desc: 'A written test in every subject and level they want to teach.', result: '91 out of 100 in A Level Physics' },
+        { title: 'Interview', desc: 'They explain a topic to us, and we listen for how clear it is.', result: 'Explained electric fields simply' },
+        { title: 'Trial lesson', desc: 'A supervised lesson with a real student before they go live.', result: 'Passed, now teaching' },
+      ],
     },
     compare: {
       kicker: 'Why a tutor',

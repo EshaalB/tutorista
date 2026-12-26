@@ -1,5 +1,5 @@
 /* the shortlist you can try: level, subject, then two tutors who teach it */
-.picker { padding: 16px; border-radius: 24px; background: var(--paper); color: var(--ink); box-shadow: 0 30px 60px -24px rgb(15 24 33 / 60%); }
+.picker { padding: 16px; border-radius: 24px; background: var(--paper); color: var(--ink); box-shadow: 0 30px 60px -30px rgb(27 44 59 / 28%), 0 2px 6px rgb(27 44 59 / 6%); }
 .picker__levels { display: flex; gap: 4px; padding: 4px; border-radius: var(--r-pill); background: var(--sky-100); }
 .picker button { min-height: 40px; border-radius: var(--r-pill); font-size: 0.875rem; font-weight: 500; white-space: nowrap; transition: background-color .15s var(--ease), color .15s var(--ease); }
 .picker__levels button { flex: 1 1 auto; padding: 0 10px; }

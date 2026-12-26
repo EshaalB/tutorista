@@ -36,16 +36,10 @@
 :lang(ur) .phero__title { line-height: 1.6; letter-spacing: 0; }
 .phero__lead { margin-top: 24px; max-width: 40ch; font-size: var(--step-1); line-height: 1.55; color: rgb(255 255 255 / 78%); }
 .phero__actions { display: flex; flex-wrap: nowrap; align-items: center; gap: 10px; width: min(100%, 600px); margin-top: 36px; }
+@media (max-width: 520px) { .phero__actions { flex-wrap: wrap; } .phero__actions .phero__search { flex-basis: 100%; } }
 .phero__btn--main { --btn-bg: #fff; --btn-ink: var(--ink); --btn-fill: var(--cobalt); --btn-fill-ink: #fff; flex: none; padding-inline: 24px; }
 .phero :focus-visible { outline-color: #fff; }
 
-
-/* wide screens: words on the left, the shortlist low on the right so the face stays clear */
-@media (min-width: 961px) {
-  .phero { min-height: max(720px, min(100svh, 900px)); }
-  .phero__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 460px); column-gap: clamp(32px, 4vw, 64px); }
-  .phero .picker { grid-column: 2; grid-row: 1 / 3; align-self: end; margin-bottom: clamp(28px, 4vw, 44px); }
-}
 
 /* one gentle entrance for the text */
 @media (prefers-reduced-motion: no-preference) {
@@ -211,11 +205,26 @@ html[data-motion='off'] .marquee__group + .marquee__group { display: none; }
 .phero__stats strong { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.6rem, 1.2rem + 1vw, 2.1rem); letter-spacing: -0.04em; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
 .phero__stats span { font-size: 0.9375rem; color: rgb(255 255 255 / 78%); }
 .phero__stats .phero__stats-note { grid-column: 1 / -1; font-size: 0.8125rem; color: rgb(255 255 255 / 78%); }
-@media (max-width: 960px) { .phero .picker { width: min(100%, 560px); margin-top: 32px; } }
+.phero__search {
+  display: flex; align-items: center; gap: 10px; flex: 0 1 340px; min-width: 0; min-height: 46px; padding: 3px 3px 3px 16px;
+  border-radius: 999px; background: rgb(255 255 255 / 12%); color: #fff; transition: background-color .2s var(--ease);
+}
+:dir(rtl) .phero__search { padding: 3px 16px 3px 3px; }
+.phero__search:hover { background: rgb(255 255 255 / 18%); }
+.phero__search:focus-within { background: rgb(255 255 255 / 22%); outline: 2px solid #fff; outline-offset: 2px; }
+.phero__search > svg { flex: none; width: 16px; height: 16px; opacity: .8; }
+.phero__search input { flex: 1; min-width: 0; height: 38px; border: 0; background: none; color: #fff; font: inherit; font-size: 0.9375rem; outline: none; }
+.phero__search input::placeholder { color: rgb(255 255 255 / 70%); }
+.phero__search input::-webkit-search-cancel-button { filter: invert(1); }
+.phero__search-go { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: rgb(255 255 255 / 16%); color: #fff; transition: background-color .2s var(--ease), color .2s var(--ease); }
+.phero__search-go svg { width: 20px; height: 20px; }
+:dir(rtl) .phero__search-go svg { transform: scaleX(-1); }
+.phero__search-go:hover { background: #fff; color: var(--ink); }
 @media (max-width: 760px) {
   .phero__stats { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 12px; margin-bottom: 32px; }
   .phero__stats strong { font-size: 1.375rem; }
   .phero__stats span { font-size: 0.8125rem; }
+  .phero__search { max-width: none; }
 }
 
 .institutes__label { margin: 0 auto 20px; padding-inline: 20px; max-width: 60ch; text-align: center; font-size: 0.9375rem; color: var(--muted); }
@@ -276,3 +285,14 @@ html[data-motion='off'] .marquee__group + .marquee__group { display: none; }
   .join__points { display: none; }
   .join__panel { gap: 16px; padding: 22px 20px 24px; }
 }
+
+/* ===== shortlist: what a family gets back, built in code ===== */
+.shortlist__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+.shortlist__text h2 { font-size: var(--step-3); font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; }
+.shortlist__text > p { margin-top: 16px; max-width: 44ch; font-size: 1.0625rem; color: var(--muted); }
+.shortlist__text ul { display: grid; gap: 10px; margin: 24px 0 28px; }
+.shortlist__text li { display: flex; align-items: center; gap: 10px; color: var(--ink); }
+.shortlist__text li svg { flex: none; width: 20px; height: 20px; padding: 3px; border-radius: 50%; background: var(--sky-100); color: var(--cobalt); }
+:lang(ur) .shortlist__text h2 { letter-spacing: 0; line-height: 1.6; }
+.shortlist__note { margin-top: 14px; font-size: 0.8125rem; color: var(--muted); }
+@media (max-width: 900px) { .shortlist__grid { grid-template-columns: minmax(0, 1fr); } }

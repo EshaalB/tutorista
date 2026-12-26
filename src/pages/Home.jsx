@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
-  RiArrowRightLine, RiStarFill,
+  RiArrowRightLine, RiCheckLine, RiSearchLine, RiStarFill,
 } from 'react-icons/ri'
 import { useLang } from '../i18n'
+import SearchDialog from '../components/SearchDialog'
+import CheckStack from '../components/CheckStack'
 import ShortlistPicker from '../components/ShortlistPicker'
 import { examLogos, requestLink } from '../content/site'
 import { usePageMeta } from '../hooks/usePageMeta'
@@ -19,10 +21,12 @@ function IntroText({ text }) {
     : part))
 }
 
-// The promise on the quiet side of the photo, and under the student's face a shortlist
-// you can try: pick a subject and see who teaches it, what they studied and their rate.
+// One calm photo, the promise on the quiet side of it, one action, and four small
+// figures along the bottom edge. The details come further down the page.
 function Hero({ h }) {
   const money = useMoney()
+  const [searching, setSearching] = useState(false)
+  const [query, setQuery] = useState('')
   return (
     <section className="phero" aria-labelledby="hero-title">
       <div className="phero__media shade" aria-hidden="true">
@@ -36,9 +40,14 @@ function Hero({ h }) {
           <p className="phero__lead">{h.leadStrong} {h.lead}</p>
           <div className="phero__actions">
             <Link to={requestLink()} className="btn phero__btn phero__btn--main">{h.cta} <RiArrowRightLine aria-hidden="true" /></Link>
+            <form className="phero__search" role="search" onSubmit={(e) => { e.preventDefault(); setQuery(e.currentTarget.q.value.trim()); setSearching(true) }}>
+              <RiSearchLine aria-hidden="true" />
+              <input name="q" type="search" aria-label={h.searchLabel} placeholder={h.searchHint} autoComplete="off" />
+              <button type="submit" className="phero__search-go" aria-label={h.searchGo}><RiArrowRightLine aria-hidden="true" /></button>
+            </form>
           </div>
+          {searching && <SearchDialog initialQuery={query} onClose={() => setSearching(false)} />}
         </div>
-        <ShortlistPicker data={h.picker} />
         <ul className="phero__stats">
           {h.proofs.map(pr => (
             <li key={pr.label}><strong dir="ltr">{money(pr.num)}</strong> <span>{pr.label}</span></li>
@@ -146,6 +155,26 @@ function Works({ data }) {
   )
 }
 
+// What a family gets back. The card works: pick a subject and see who teaches it.
+function Shortlist({ data }) {
+  return (
+    <section className="section shortlist" aria-labelledby="shortlist-title">
+      <div className="container shortlist__grid">
+        <div className="shortlist__text" data-reveal>
+          <h2 id="shortlist-title">{data.title}</h2>
+          <p>{data.lead}</p>
+          <ul>{data.points.map(p => <li key={p}><RiCheckLine aria-hidden="true" />{p}</li>)}</ul>
+          <Link to={requestLink()} className="btn btn--primary">{data.cta} <RiArrowRightLine aria-hidden="true" /></Link>
+        </div>
+        <div data-reveal style={{ '--i': 1 }}>
+          <ShortlistPicker data={data.picker} />
+          <p className="shortlist__note">{data.note}</p>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 // What parents and students say: a score up top, then cards in columns. The first
 // review is the long one and gets the dark card. On phones the cards swipe sideways.
 function Reviews({ data }) {
@@ -199,7 +228,9 @@ export default function Home() {
       <section className="section intro" aria-label="Tutorista">
         <div className="container"><p className="intro__text" data-reveal><IntroText text={h.intro} /></p></div>
       </section>
+      <CheckStack data={h.checks} />
       <Works data={h.works} />
+      <Shortlist data={h.shortlist} />
       <Reviews data={h.reviews} />
       <Join data={h.join} />
     </div>
