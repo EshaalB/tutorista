@@ -62,7 +62,11 @@
 
 @media (max-width: 960px) {
   .reqsplit { grid-template-columns: minmax(0, 1fr); }
-  .reqsplit__media { position: relative; top: 0; height: clamp(260px, 62vw, 420px); }
+  /* the photo, then the steps under it on navy, so nothing is cut off or hard to read */
+  .reqsplit__media { position: relative; top: 0; height: auto; background: var(--cobalt-900); }
+  .reqsplit__media img { height: clamp(240px, 58vw, 400px); object-position: 50% 30%; }
+  .reqsplit__media::after { display: none; }
+  .reqsplit__next { position: static; padding: 28px clamp(20px, 4vw, 56px) 36px; }
   .reqsplit__next ol { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .reqsplit__next li { grid-template-columns: 28px 1fr; }
   .reqsplit__next li span { grid-column: 2; }

@@ -51,6 +51,7 @@ function Hero({ h }) {
           {h.proofs.map(pr => (
             <li key={pr.label}><strong dir="ltr">{money(pr.num)}</strong> <span>{pr.label}</span></li>
           ))}
+          <li className="phero__stats-note">{h.proofsNote}</li>
         </ul>
       </div>
     </section>
@@ -59,7 +60,7 @@ function Hero({ h }) {
 
 // Boards, universities and tests in a slow marquee that fades out at the edges. The list
 // is drawn twice so the loop is seamless; the copy is hidden from screen readers.
-function Institutes({ label }) {
+function Institutes({ label, note }) {
   const row = (copy) => (
     <ul className="marquee__group" aria-hidden={copy || undefined}>
       {examLogos.map(l => (
@@ -76,6 +77,7 @@ function Institutes({ label }) {
       <div className="marquee">
         <div className="marquee__track">{row(false)}{row(true)}</div>
       </div>
+      <p className="institutes__note">{note}</p>
     </section>
   )
 }
@@ -156,7 +158,7 @@ function Works({ data }) {
 // What parents and students say: a score up top, then cards in columns. The first
 // review is the long one and gets the dark card. On phones the cards swipe sideways.
 // What a family gets back after a request, built in code: two tutors who teach the
-// exact subject and board, their rate and a trial slot, the best fit marked.
+// exact subject and board, their rate and a first-lesson slot, the best fit marked.
 function Shortlist({ data }) {
   const money = useMoney()
   const { lang } = useLang()
@@ -252,7 +254,7 @@ export default function Home() {
   return (
     <div>
       <Hero h={h.hero} />
-      <Institutes label={h.marquee} />
+      <Institutes label={h.marquee} note={h.marqueeNote} />
       <section className="section intro" aria-label="Tutorista">
         <div className="container"><p className="intro__text" data-reveal><IntroText text={h.intro} /></p></div>
       </section>

@@ -69,7 +69,9 @@
   html:not([data-motion='off']) .marquee:hover .marquee__track { animation-play-state: paused; }
 }
 @keyframes marquee { to { transform: translateX(-50%); } }
-:dir(rtl) .marquee__track { animation-direction: reverse; }
+/* in Urdu the track overflows to the left, so it has to travel right */
+@keyframes marquee-rtl { to { transform: translateX(50%); } }
+html:not([data-motion='off']):dir(rtl) .marquee__track { animation-name: marquee-rtl; }
 /* with motion off, one still row that wraps */
 html[data-motion='off'] .marquee, html[data-motion='off'] .marquee__track { -webkit-mask-image: none; mask-image: none; width: auto; }
 html[data-motion='off'] .marquee__group { flex-wrap: wrap; justify-content: center; padding: 0; gap: 24px 40px; }
@@ -200,6 +202,7 @@ html[data-motion='off'] .marquee__group + .marquee__group { display: none; }
 .phero__stats li { display: grid; gap: 2px; }
 .phero__stats strong { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 1.4rem + 1.4vw, 2.6rem); letter-spacing: -0.04em; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
 .phero__stats span { font-size: 0.9375rem; color: rgb(255 255 255 / 78%); }
+.phero__stats .phero__stats-note { flex-basis: 100%; font-size: 0.8125rem; color: rgb(255 255 255 / 78%); }
 .phero__search {
   display: flex; align-items: center; gap: 10px; flex: 0 1 340px; min-width: 0; min-height: 46px; padding: 3px 3px 3px 16px;
   border-radius: 999px; background: rgb(255 255 255 / 12%); color: #fff; transition: background-color .2s var(--ease);

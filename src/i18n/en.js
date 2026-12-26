@@ -22,7 +22,7 @@ export default {
     topics: 'Topics',
     groups: [
       { id: 'fees', h: 'Fees and payment', items: [
-        { q: 'How much does a tutor cost?', a: 'Tutors set their own rates based on experience, subject and level, usually between Rs 1,200 and Rs 2,500 an hour. You see the rate before you book and nothing is added on top.' },
+        { q: 'How much does a tutor cost?', a: 'Tutors set their own rates based on experience, subject and level, usually between Rs 1,500 and Rs 2,500 an hour. You see the rate before you book and nothing is added on top.' },
         { q: 'Is it free to request a tutor?', a: 'Yes. Sending a request and getting a shortlist costs nothing. You only pay for the lessons you book.' },
         { q: 'How do I pay?', a: 'EasyPaisa, JazzCash, debit or credit card, or bank transfer. You pay per lesson, or per month if you choose a monthly plan.' },
         { q: 'Is there a contract?', a: 'No. Book one lesson before an exam, a weekly slot for the year, or anything in between. Stop whenever you like.' },
@@ -50,7 +50,7 @@ export default {
         { q: 'How much do tutors keep?', a: 'You set your own rate and keep 85% of every fee. The 15% service fee covers finding students, payments and support. Applying is free.' },
       ] },
     ],
-    more: { title: 'Still have a question?', body: 'Ask us directly. We usually reply within a few hours.', cta: 'Ask us' },
+    more: { title: 'Still have a question?', body: 'Ask us directly. We reply within one working day.', cta: 'Ask us' },
   },
   nav: {
     faq: 'FAQs',
@@ -124,6 +124,7 @@ export default {
         freeNum: 'Rs 0',
         freeText: 'to request a tutor. You pay per lesson after that.',
       },
+      proofsNote: 'Example figures for this concept site',
       proofs: [
         { num: '12,000+', label: 'lessons taught' },
         { num: '4.9/5', label: 'average parent rating' },
@@ -197,7 +198,7 @@ export default {
       "score": "4.9",
       "scoreLabel": "average from 1,240 reviews",
       "more": "Find a tutor",
-      "note": "Reviews shown are examples for this concept site.",
+      "note": "Reviews and ratings shown are examples for this concept site.",
       "items": [
         {
           "name": "Farah Naveed",
@@ -256,7 +257,7 @@ export default {
       ]
     },
     shortlist: {
-      title: 'Your shortlist, the same day',
+      title: 'Your shortlist, within a working day',
       lead: 'Tell us the subject, board and exam date. We reply with tutors who teach exactly that, and what each one charges.',
       points: ['Only tutors for your board and level', 'Rates shown, nothing added on top', 'Pick one, or ask us for others'],
       cta: 'Request a tutor',
@@ -265,7 +266,7 @@ export default {
       heading: 'Shortlist for Zainab',
       request: 'O Level Mathematics · Cambridge · exam in May',
       best: 'Best fit',
-      trial: 'Free trial',
+      trial: 'First lesson',
       slots: ['Tue 6 pm', 'Thu 7 pm'],
       choose: 'Choose', perHour: '/hr',
       more: 'One more tutor in your email',
@@ -275,7 +276,7 @@ export default {
       steps: [
         { badge: 'Free to request', title: 'Find your tutor', body: 'Tell us your subject, board and exam date. We send a shortlist of checked tutors who teach your exact syllabus, with their rates.' },
         { badge: 'Live 1:1', title: 'Start learning', body: 'Live one-to-one lessons online, planned around your syllabus and your weak topics from the very first class.' },
-        { badge: 'Notes every week', title: 'Make progress every week', body: 'Your tutor marks past papers and sends a short note after lessons, so you can see the scores move before exam day.' },
+        { badge: 'Notes after every lesson', title: 'Make progress every week', body: 'Your tutor marks past papers and sends a short note after every lesson, so you can see the scores move before exam day.' },
       ],
       tutors: [
         { name: 'Ayesha Rauf', subject: 'A Level Physics', langs: 'English, Urdu', rating: '4.9', rate: 'Rs 2,500 / hr' },
@@ -287,7 +288,7 @@ export default {
       weeks: ['Wk 1', 'Wk 2', 'Wk 3', 'Wk 4', 'Wk 5'],
     },
     picker: { title: 'Find a tutor in one line', need: 'I need help with', for: 'for', anySubject: 'any subject', anyLevel: 'any level', go: 'Find a tutor' },
-    marquee: 'Our students come from these boards and prepare for these universities',
+    marquee: 'Our tutors teach for these boards, universities and tests',
     marqueeNote: 'Tutorista is not affiliated with these institutions.',
     exams: {
       title: 'Which exam are you preparing for?',
@@ -356,8 +357,8 @@ export default {
     note: 'Rates depend on the tutor, subject and level, and are always shown before you book.',
     items: [
       { id: 'single', name: 'Single lessons', price: 'Rs 1,500', unit: 'per lesson, from', desc: 'For a tricky chapter or the week before an exam.', points: ['Book one lesson at a time', 'Live online, from anywhere', 'Change tutor whenever you like'], cta: 'Start free' },
-      { id: 'monthly', name: 'Monthly', price: 'Rs 10,000', unit: 'per month, from', badge: 'Same tutor all month', desc: 'Eight lessons a month with the same tutor.', points: ['8 lessons, twice a week', 'A progress note every month', 'Pause or stop any month'], cta: 'Choose monthly' },
-      { id: 'sprint', name: 'Exam sprint', price: 'Rs 18,000', unit: 'for 4 weeks, from', desc: 'Daily practice before MDCAT, ECAT or board exams.', points: ['16 focused lessons in 4 weeks', 'Past papers marked by your tutor', 'A mock test in the final week'], cta: 'Plan a sprint' },
+      { id: 'monthly', name: 'Monthly', price: 'Rs 12,000', unit: 'per month, from', badge: 'Same tutor all month', desc: 'Eight lessons a month with the same tutor.', points: ['8 lessons, twice a week', 'A note after every lesson', 'Pause or stop any month'], cta: 'Choose monthly' },
+      { id: 'sprint', name: 'Exam sprint', price: 'Rs 24,000', unit: 'for 4 weeks, from', desc: 'Daily practice before MDCAT, ECAT or board exams.', points: ['16 focused lessons in 4 weeks', 'Past papers marked by your tutor', 'A mock test in the final week'], cta: 'Plan a sprint' },
     ],
     compare: {
       caption: 'The three plans side by side',
@@ -366,7 +367,7 @@ export default {
       rows: [
         { label: 'Lessons', values: ['One at a time', '8 a month, twice a week', '16 in 4 weeks'] },
         { label: 'Same tutor every lesson', values: [false, true, true] },
-        { label: 'Progress note', values: [false, 'Every month', false] },
+        { label: 'Progress note after every lesson', values: [true, true, true] },
         { label: 'Past papers marked by your tutor', values: [false, false, true] },
         { label: 'Mock test in the final week', values: [false, false, true] },
         { label: 'Stop when you like', values: ['After any lesson', 'Any month', 'After the 4 weeks'] },
@@ -508,7 +509,7 @@ export default {
     },
     quick: {
       whatsapp: 'Chat on WhatsApp', whatsappNote: 'Quickest for short questions',
-      email: 'Email us', emailNote: 'We reply within a working day',
+      email: 'Email us', emailNote: 'We reply within one working day',
       form: 'Request a tutor', formNote: 'Two minutes, tutors sent by email',
     },
     nextTitle: 'What happens next',
