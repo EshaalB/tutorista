@@ -192,8 +192,6 @@ html[data-motion='off'] .marquee__group + .marquee__group { display: none; }
 /* ===== photos wipe in from the left (Pheratech) ===== */
 @media (prefers-reduced-motion: no-preference) {
   html[data-intro='reveal'] .phero__media img { animation: wipe-from-right 1.2s var(--ease) both; }
-  html:not([data-motion='off']) .join__media img { transition: clip-path 1s var(--ease) .15s; }
-  html:not([data-motion='off']) .join__card:not(.is-in) .join__media img { clip-path: inset(0 100% 0 0); }
 }
 @keyframes wipe-from-right { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
 @keyframes wipe-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }

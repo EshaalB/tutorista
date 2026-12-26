@@ -2,7 +2,6 @@ import { BrowserRouter, Routes, Route, Link, Navigate, useLocation, useSearchPar
 import { useEffect, lazy, Suspense } from 'react'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
-import FloatingDock from './components/FloatingDock'
 import Home from './pages/Home'
 
 // Home ships in the first bundle; every other page loads when it is first opened.
@@ -16,9 +15,7 @@ const Tutors = lazy(() => import('./pages/Tutors'))
 import AuthProvider from './auth/AuthModal'
 import { useAuthModal } from './auth'
 import Preloader from './components/Preloader'
-import { useReveal } from './hooks/useReveal'
 import PageHero from './components/PageHero'
-import SmoothScroll from './motion/SmoothScroll'
 import LanguageProvider from './i18n/LanguageProvider'
 import PreferencesProvider from './a11y/PreferencesProvider'
 import { usePreferences } from './a11y'
@@ -58,7 +55,6 @@ function NotFound() {
 // Pages remount when the language or Lite mode changes, so every page starts
 // from a clean state in the new language or motion setting.
 function Pages() {
-  useReveal()
   const { lang } = useLang()
   const { prefs } = usePreferences()
   return (
@@ -96,13 +92,11 @@ export default function App() {
         <BrowserRouter>
           <AuthProvider>
           <Preloader />
-          <SmoothScroll />
           <ScrollToTop />
           <SkipLink />
           <Navbar />
           <Pages />
           <Footer />
-          <FloatingDock />
           </AuthProvider>
         </BrowserRouter>
       </PreferencesProvider>

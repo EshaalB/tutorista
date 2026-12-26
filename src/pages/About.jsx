@@ -36,7 +36,7 @@ export default function About() {
           <h2 className="sec-title">{a.principles.title}</h2>
           <ol className="principles__list">
             {a.principles.items.map((p, i) => (
-              <li key={p.title} data-reveal style={{ '--i': i }}>
+              <li key={p.title}>
                 <span className="principles__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                 <h3>{p.title}</h3>
                 <p>{p.desc}</p>

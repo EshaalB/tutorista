@@ -73,7 +73,7 @@ function AuthDialog({ mode, setMode, plan, onClose }) {
     <dialog ref={ref} className="am" aria-labelledby={titleId}
       onCancel={(e) => { e.preventDefault(); onClose() }}
       onClick={(e) => { if (e.target === ref.current) onClose() }}>
-      <div className="am__panel" data-lenis-prevent>
+      <div className="am__panel">
         <button type="button" className="am__close" onClick={onClose} aria-label={t.nav.close}><RiCloseLine aria-hidden="true" /></button>
         <div className="am__tabs" role="tablist">
           {['login', 'signup'].map(m => (

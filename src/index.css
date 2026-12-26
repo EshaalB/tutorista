@@ -264,12 +264,6 @@ h1 em, h2 em { font-style: normal; color: var(--cobalt); }
 .shade { position: relative; isolation: isolate; }
 .shade::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to top, rgb(27 44 59 / 55%) 0%, rgb(27 44 59 / 12%) 40%, transparent 70%); }
 
-/* one fade-and-rise as things scroll in, on every page; --i staggers siblings */
-@media (prefers-reduced-motion: no-preference) {
-  html:not([data-motion='off']) [data-reveal] { transition: opacity .6s var(--ease), transform .6s var(--ease); transition-delay: calc(var(--i, 0) * 70ms); }
-  html:not([data-motion='off']) [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(20px); }
-}
-
 /* pending and done states for buttons that "send" something */
 .btn[data-state] { pointer-events: none; }
 .btn[data-state] > * , .btn[data-state] { color: transparent; }

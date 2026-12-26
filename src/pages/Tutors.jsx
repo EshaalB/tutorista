@@ -38,8 +38,8 @@ export default function Tutors() {
           </div>
 
           <ul className="tcards">
-            {shown.map((x, i) => (
-              <li key={x.id} className="tcard" data-reveal style={{ '--i': i % 3 }}>
+            {shown.map(x => (
+              <li key={x.id} className="tcard">
                 <img className="tcard__img" src={x.pic} srcSet={srcSet(x.pic)} sizes="(max-width: 700px) 120px, (max-width: 1000px) 50vw, 370px" alt="" width="1200" height="1500" loading="lazy" decoding="async" />
                 <div className="tcard__body">
                   <div className="tcard__head">

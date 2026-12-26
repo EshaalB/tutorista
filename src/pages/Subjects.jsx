@@ -36,8 +36,8 @@ export default function Subjects() {
         <div className="container">
           {levels.length ? (
             <div className="subjects__levels">
-              {levels.map((c, i) => (
-                <section key={c.id} className="subjects__level" aria-labelledby={`lvl-${c.id}`} data-reveal style={{ '--i': i }}>
+              {levels.map(c => (
+                <section key={c.id} className="subjects__level" aria-labelledby={`lvl-${c.id}`}>
                   <h2 id={`lvl-${c.id}`}>{t.levels[c.id].label}</h2>
                   <p>{t.levels[c.id].blurb}</p>
                   <ul>

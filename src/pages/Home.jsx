@@ -5,8 +5,6 @@ import {
 } from 'react-icons/ri'
 import { useLang } from '../i18n'
 import SearchDialog from '../components/SearchDialog'
-import CheckStack from '../components/CheckStack'
-import LessonProof from '../components/LessonProof'
 import ShortlistPicker from '../components/ShortlistPicker'
 import { examLogos, requestLink } from '../content/site'
 import { usePageMeta } from '../hooks/usePageMeta'
@@ -91,7 +89,7 @@ function Join({ data }) {
   return (
     <section className="section join" aria-labelledby="join-title">
       <div className="container">
-        <div className="join__card" data-reveal>
+        <div className="join__card">
           <div className="join__media shade" aria-hidden="true">
             <img key={role} className="join__img" src={role === 'student' ? '/img/join-student.webp' : '/img/join-tutor.webp'} srcSet={srcSet(role === 'student' ? '/img/join-student.webp' : '/img/join-tutor.webp')} sizes="(max-width: 860px) 100vw, 42vw" alt="" loading="lazy" />
           </div>
@@ -136,11 +134,11 @@ function Works({ data }) {
   return (
     <section className="section works" aria-labelledby="works-title">
       <div className="container">
-        <h2 id="works-title" className="works__title" data-reveal>{data.title}</h2>
+        <h2 id="works-title" className="works__title">{data.title}</h2>
         <div className="works__track">
           <ol className="works__grid">
             {data.steps.map((step, i) => (
-              <li key={step.title} className={`works__card works__card--${i + 1}`} data-reveal style={{ '--i': i }}>
+              <li key={step.title} className={`works__card works__card--${i + 1}`}>
                 <img className="works__bg" src={stepPics[i]} srcSet={srcSet(stepPics[i])} sizes="(max-width: 760px) 86vw, 33vw" alt="" loading="lazy" />
                 <span className="works__badge">{step.badge}</span>
                 <div className="works__text">
@@ -161,13 +159,13 @@ function Shortlist({ data }) {
   return (
     <section className="section shortlist" aria-labelledby="shortlist-title">
       <div className="container shortlist__grid">
-        <div className="shortlist__text" data-reveal>
+        <div className="shortlist__text">
           <h2 id="shortlist-title">{data.title}</h2>
           <p>{data.lead}</p>
           <ul>{data.points.map(p => <li key={p}><RiCheckLine aria-hidden="true" />{p}</li>)}</ul>
           <Link to={requestLink()} className="btn btn--primary">{data.cta} <RiArrowRightLine aria-hidden="true" /></Link>
         </div>
-        <div data-reveal style={{ '--i': 1 }}>
+        <div>
           <ShortlistPicker data={data.picker} />
           <p className="shortlist__note">{data.note}</p>
         </div>
@@ -183,7 +181,7 @@ function Reviews({ data }) {
   return (
     <section className="section reviews" aria-labelledby="reviews-title">
       <div className="container">
-        <div className="reviews__head" data-reveal>
+        <div className="reviews__head">
           <h2 id="reviews-title" className="sec-title">{data.title} <span>{data.soft}</span></h2>
           <div className="reviews__score">
             <strong dir="ltr">{data.score}</strong>
@@ -196,7 +194,7 @@ function Reviews({ data }) {
 
         <ul className="reviews__list">
           {data.items.map((r, i) => (
-            <li key={r.name} className={`review ${i === 0 ? 'review--lead' : ''}`} data-reveal style={{ '--i': i % 3 }}>
+            <li key={r.name} className={`review ${i === 0 ? 'review--lead' : ''}`}>
               <div className="review__top">
                 <span className="review__subject">{r.subject}</span>
                 <span className="reviews__stars" role="img" aria-label={`${r.stars}/5`}>{[0, 1, 2, 3, 4].map(s => <RiStarFill key={s} />)}</span>
@@ -227,11 +225,9 @@ export default function Home() {
       <Hero h={h.hero} />
       <Institutes label={h.marquee} note={h.marqueeNote} />
       <section className="section intro" aria-label="Tutorista">
-        <div className="container"><p className="intro__text" data-reveal><IntroText text={h.intro} /></p></div>
+        <div className="container"><p className="intro__text"><IntroText text={h.intro} /></p></div>
       </section>
-      <CheckStack data={h.checks} />
       <Works data={h.works} />
-      <LessonProof data={h.proof} />
       <Shortlist data={h.shortlist} />
       <Reviews data={h.reviews} />
       <Join data={h.join} />

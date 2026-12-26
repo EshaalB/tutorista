@@ -1,32 +1,12 @@
 import { useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
-import { RiArrowRightLine, RiMailSendLine, RiWhatsappLine, RiMailLine } from 'react-icons/ri'
+import { useSearchParams } from 'react-router-dom'
+import { RiArrowRightLine, RiMailSendLine } from 'react-icons/ri'
 import { site, catalog, subjectInfo } from '../content/site'
-import { useLang, dictionaries } from '../i18n'
+import { useLang } from '../i18n'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { useFakeSubmit } from '../hooks/useFakeSubmit'
-import './Contact.css'
 import { srcSet } from '../lib/img'
-
-const roleIds = ['parent', 'student', 'tutor']
-const learnerRoles = ['parent', 'student']
-const subjectOptions = Object.keys(subjectInfo)
-const en = dictionaries.en
-
-// The email always goes out in English so the team reads every request the same way.
-function buildEmail(role, d) {
-  const rows = [
-    ['I am', en.contact.roles[role]],
-    ['Name', d.name], ['Email', d.email], ['Phone', d.phone],
-    ['Level', d.level && (en.levels[d.level]?.label ?? en.levels[d.level])], ['Subject', d.subject],
-        ['Subjects taught', d.teaches], ['Qualifications', d.qualifications],
-    ['Message', d.message],
-  ].filter(([, v]) => v)
-  const subject = role === 'tutor' ? `Tutor application: ${d.name}`
-    : role === 'other' ? `Message from ${d.name}`
-      : `Tutor request: ${[rows.find(r => r[0] === 'Level')?.[1], d.subject].filter(Boolean).join(' ')}`
-  return { subject, body: rows.map(([k, v]) => `${k}: ${v}`).join('\n') }
-}
+import './Contact.css'
 
 // Remount when the query changes so menu links can re-prefill an open form.
 export default function ContactRoute() {
@@ -34,155 +14,82 @@ export default function ContactRoute() {
   return <Contact key={params.toString()} params={params} />
 }
 
+function Field({ id, label, optional, children, ...input }) {
+  return (
+    <div className="field">
+      <label htmlFor={id}>{label} {optional && <span>{optional}</span>}</label>
+      {children ?? <input id={id} name={id} {...input} />}
+    </div>
+  )
+}
+
+// One short form. ponytail: concept site, so submitting only shows the thank-you;
+// post the FormData from handleSubmit when there is a backend.
 function Contact({ params }) {
   const { t } = useLang()
   const c = t.contact
-  const [role, setRole] = useState(roleIds.includes(params.get('role')) ? params.get('role') : 'parent')
-  const [sent, setSent] = useState(null)
-  const [sendState, send] = useFakeSubmit()
-  const isLearner = role === 'parent' || role === 'student'
-  const kind = isLearner ? 'learner' : 'tutor'
-  const levelParam = params.get('level')
+  const [kind, setKind] = useState(params.get('role') === 'tutor' ? 'tutor' : 'learner')
+  const [sent, setSent] = useState(false)
+  const [state, send] = useFakeSubmit()
+  const tutor = kind === 'tutor'
+  const img = tutor ? '/img/join-tutor.webp' : '/img/join-student.webp'
+  const level = params.get('level')
 
-  usePageMeta({ title: role === 'tutor' ? t.meta.contact.tutorTitle : t.meta.contact.title, desc: t.meta.contact.desc })
+  usePageMeta({ title: tutor ? t.meta.contact.tutorTitle : t.meta.contact.title, desc: t.meta.contact.desc })
 
-  const handleSubmit = (e) => {
-    e.preventDefault()
-    const form = new FormData(e.currentTarget)
-    const d = Object.fromEntries([...form.entries()].map(([k, v]) => [k, v.toString().trim()]))
-    const email = buildEmail(role, d)
-    send(() => { setSent(email); window.scrollTo({ top: 0, behavior: 'smooth' }) })
-  }
-
-  const phoneField = (
-    <div className="field">
-      <label htmlFor="phone" className="form__label">{c.labels.phone} <span>{c.labels.optional}</span></label>
-      <input id="phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" dir="ltr" />
-    </div>
-  )
+  const handleSubmit = (e) => { e.preventDefault(); send(() => setSent(true)) }
 
   return (
-    <section className="reqsplit">
-      <div className="reqsplit__media">
-        <img src={role === 'tutor' ? '/img/join-tutor.webp' : '/img/join-student.webp'} srcSet={srcSet(role === 'tutor' ? '/img/join-tutor.webp' : '/img/join-student.webp')} sizes="(max-width: 960px) 100vw, 50vw" alt="" />
-        <div className="reqsplit__next">
-          <p className="reqsplit__next-title">{c.nextTitle}</p>
-          <ol>
-            {[c.next.one, role === 'tutor' ? c.next.twoTutor : c.next.twoLearner, c.next.three].map(([strong, rest]) => (
-              <li key={strong}><strong>{strong}</strong> <span>{rest}</span></li>
-            ))}
-          </ol>
-          <p className="reqsplit__alt">
-          {site.whatsapp && <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noreferrer"><RiWhatsappLine aria-hidden="true" /> {c.quick.whatsapp}</a>}
-          <a href={`mailto:${site.email}`}><RiMailLine aria-hidden="true" /> <span dir="ltr">{site.email}</span></a>
-          <Link to="/privacy">{c.privacy}</Link>
-          </p>
-        </div>
-      </div>
-
-      <div className="reqsplit__panel">
-        <h1 className="reqsplit__title">{c.title[kind]}</h1>
-
-        <div className="reqswitch" role="tablist" aria-label={c.who}>
-          {['learner', 'tutor'].map(k => (
-            <button key={k} type="button" role="tab" aria-selected={kind === k} className={kind === k ? 'is-on' : ''}
-              onClick={() => { setRole(k === 'tutor' ? 'tutor' : 'parent'); setSent(null) }}>
-              {c.switch[k]}
-            </button>
-          ))}
-        </div>
-
-        <div id="request-form" className="request__card">
-          {sent ? (
-            <div className="request__sent" role="status">
-              <RiMailSendLine className="request__sent-icon" aria-hidden="true" />
-              <h2 className="t-sub">{c.sent.title}</h2>
-              <p>{c.sent.body}</p>
-              <p>{c.sent.fallback} <a className="request__mail" href={`mailto:${site.email}`} dir="ltr">{site.email}</a></p>
-              <button className="btn btn--ghost" onClick={() => setSent(null)}>{c.sent.edit}</button>
+    <section className="contact">
+      <img className="contact__photo" src={img} srcSet={srcSet(img)} sizes="50vw" alt="" />
+      <div className="contact__panel">
+        {sent ? (
+          <div className="contact__sent" role="status">
+            <RiMailSendLine aria-hidden="true" />
+            <h1>{c.sent.title}</h1>
+            <p>{c.sent.body}</p>
+            <button type="button" className="btn btn--ghost" onClick={() => setSent(false)}>{c.sent.again}</button>
+          </div>
+        ) : (
+          <>
+            <h1>{c.title[kind]}</h1>
+            <div className="contact__switch" role="group" aria-label={c.who}>
+              {['learner', 'tutor'].map(k => (
+                <button key={k} type="button" aria-pressed={kind === k} onClick={() => setKind(k)}>{c.switch[k]}</button>
+              ))}
             </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="form">
-              {isLearner && (
-                <fieldset className="form__roles">
-                  <legend className="sr-only">{c.who}</legend>
-                  <div className="form__seg">
-                    {learnerRoles.map(r => (
-                      <label key={r}>
-                        <input type="radio" name="role" value={r} checked={role === r} onChange={() => setRole(r)} />
-                        <span>{c.roles[r]}</span>
-                      </label>
-                    ))}
-                  </div>
-                </fieldset>
-              )}
-
-              <div className="form__row">
-                <div className="field">
-                  <label htmlFor="name" className="form__label">{role === 'parent' ? c.labels.nameParent : c.labels.name}</label>
-                  <input id="name" name="name" autoComplete="name" required />
-                </div>
-                <div className="field">
-                  <label htmlFor="email" className="form__label">{c.labels.email}</label>
-                  <input id="email" name="email" type="email" autoComplete="email" dir="ltr" required />
-                </div>
-              </div>
-
-              {isLearner && (
+            <form onSubmit={handleSubmit}>
+              <Field id="name" label={c.labels.name} autoComplete="name" required />
+              <Field id="email" label={c.labels.email} type="email" autoComplete="email" dir="ltr" required />
+              {tutor ? (
                 <>
-                  <div className="form__row">
-                    <div className="field">
-                      <label htmlFor="level" className="form__label">{c.labels.level}</label>
-                      <select id="level" name="level" defaultValue={catalog.some(x => x.id === levelParam) ? levelParam : ''} required>
-                        <option value="" disabled>{c.labels.levelPlaceholder}</option>
-                        {catalog.map(x => <option key={x.id} value={x.id}>{t.levels[x.id].label}</option>)}
-                        <option value="university">{t.levels.university}</option>
-                        <option value="other">{t.levels.other}</option>
-                      </select>
-                    </div>
-                    <div className="field">
-                      <label htmlFor="subject" className="form__label">{c.labels.subject}</label>
-                      <input id="subject" name="subject" list="subject-list" defaultValue={params.get('subject') || ''} required />
-                      <datalist id="subject-list">
-                        {subjectOptions.map(s => <option key={s} value={s} />)}
-                      </datalist>
-                    </div>
-                  </div>
-
-                  {phoneField}
+                  <Field id="teaches" label={c.labels.teaches} required />
+                  <Field id="qualifications" label={c.labels.qualifications} required />
+                </>
+              ) : (
+                <>
+                  <Field id="level" label={c.labels.level}>
+                    <select id="level" name="level" defaultValue={catalog.some(x => x.id === level) ? level : ''} required>
+                      <option value="" disabled>{c.labels.levelPlaceholder}</option>
+                      {catalog.map(x => <option key={x.id} value={x.id}>{t.levels[x.id].label}</option>)}
+                      <option value="university">{t.levels.university}</option>
+                      <option value="other">{t.levels.other}</option>
+                    </select>
+                  </Field>
+                  <Field id="subject" label={c.labels.subject} list="subject-list" defaultValue={params.get('subject') || ''} required />
+                  <datalist id="subject-list">{Object.keys(subjectInfo).map(s => <option key={s} value={s} />)}</datalist>
                 </>
               )}
-
-              {role === 'tutor' && (
-                <>
-                  <div className="field">
-                    <label htmlFor="teaches" className="form__label">{c.labels.teaches}</label>
-                    <input id="teaches" name="teaches" placeholder={c.labels.teachesPh} required />
-                  </div>
-                  <div className="form__row">
-                    <div className="field">
-                      <label htmlFor="qualifications" className="form__label">{c.labels.qualifications}</label>
-                      <input id="qualifications" name="qualifications" required />
-                    </div>
-                    {phoneField}
-                  </div>
-                </>
-              )}
-
-              <div className="field">
-                <label htmlFor="message" className="form__label">
-                  <>{c.labels.anything} <span>{c.labels.optional}</span></>
-                </label>
-                <textarea id="message" name="message" rows="2" placeholder={isLearner ? c.labels.messagePh : ''} />
-              </div>
-
-              <button type="submit" className="btn btn--primary btn--block form__submit" data-state={sendState === 'idle' ? undefined : sendState} aria-busy={sendState === 'busy'}>
+              <Field id="message" label={c.labels.anything} optional={c.labels.optional}>
+                <textarea id="message" name="message" rows="3" />
+              </Field>
+              <button type="submit" className="btn btn--primary" data-state={state === 'idle' ? undefined : state} aria-busy={state === 'busy'}>
                 {c.submit[kind]} <RiArrowRightLine aria-hidden="true" />
               </button>
             </form>
-          )}
-        </div>
-
+            <p className="contact__or">{c.or} <a href={`mailto:${site.email}`} dir="ltr">{site.email}</a></p>
+          </>
+        )}
       </div>
     </section>
   )
