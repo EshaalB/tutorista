@@ -6,6 +6,7 @@ import {
 import { useLang } from '../i18n'
 import SearchDialog from '../components/SearchDialog'
 import CheckStack from '../components/CheckStack'
+import LessonProof from '../components/LessonProof'
 import ShortlistPicker from '../components/ShortlistPicker'
 import { examLogos, requestLink } from '../content/site'
 import { usePageMeta } from '../hooks/usePageMeta'
@@ -230,6 +231,7 @@ export default function Home() {
       </section>
       <CheckStack data={h.checks} />
       <Works data={h.works} />
+      <LessonProof data={h.proof} />
       <Shortlist data={h.shortlist} />
       <Reviews data={h.reviews} />
       <Join data={h.join} />

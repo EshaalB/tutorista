@@ -257,6 +257,26 @@ export default {
         }
       ]
     },
+    proof: {
+      title: 'See how every lesson went',
+      lead: 'Your tutor marks the working, not only the answer. Then a short note goes home, so parents know what to ask about.',
+      paperLabel: 'Example of a marked past paper question',
+      marks: '{got} out of {of} marks',
+      comments: ['Clear working. Keep writing the formula first.', 'Right number, but where is the unit? Add N.', 'Think about friction and air resistance. They push back on the car.'],
+      note: {
+        title: 'Hassan’s note after lesson 12',
+        sent: 'Sent to his mother, Thursday 7:10 pm',
+        rows: [
+          ['We covered', 'Forces and acceleration, with one past paper question.'],
+          ['Going well', 'He shows every step now, and picks the right formula on his own.'],
+          ['To work on', 'Units in the final answer, and explaining in words.'],
+          ['Before Tuesday', 'Two short questions on friction. About 20 minutes.'],
+        ],
+        scores: 'Past paper scores',
+        weeks: [['Week 1', '52%'], ['Week 3', '61%'], ['Week 6', '71%']],
+      },
+      example: 'This paper, note and scores are examples for this concept site.',
+    },
     shortlist: {
       title: 'Your shortlist, within a working day',
       lead: 'Tell us the subject, board and exam date. We reply with tutors who teach exactly that, and what each one charges.',
